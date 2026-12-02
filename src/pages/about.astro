@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import StepwellTimeline, { type TimelineItem } from '../components/StepwellTimeline.astro';
 import KolamDivider from '../components/KolamDivider.astro';
 import { SOCIAL_LINKS } from '../consts';
@@ -65,6 +66,7 @@ const RECOGNITION = [
 
 <BaseLayout
   title="About"
+  backdrop={BACKDROPS.about}
   description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations."
   jsonLdType="ProfilePage"
 >

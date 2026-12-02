@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import ReadCard from '../components/ReadCard.astro';
 import { getCollection } from 'astro:content';
 import { normalizeTagSlug, getTagDotClass } from '../utils/tags';
@@ -45,6 +46,7 @@ const topTopics = Object.entries(tagCounts)
 
 <BaseLayout
   title="Reads"
+  backdrop={BACKDROPS.reads}
   description="Curated papers, articles, and links on AI, ML systems, and engineering with personal notes by Jay Shah."
 >
   <header class="reveal mb-10">

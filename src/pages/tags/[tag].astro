@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../../utils/backdrops';
 import IndexRow from '../../components/IndexRow.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ReadCard from '../../components/ReadCard.astro';
@@ -53,6 +54,7 @@ function formatShortMonthYear(date: Date): string {
 
 <BaseLayout
   title={`#${tag}`}
+  backdrop={BACKDROPS.tags}
   description={`Browse ${summaryParts.join(', ')} about ${tag} by Jay Shah.`}
 >
   <header class="reveal mb-12">
