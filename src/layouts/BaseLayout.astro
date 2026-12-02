@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import MobileNav from '../components/MobileNav.astro';
 import SearchModal from '../components/SearchModal.astro';
 import JsonLd from '../components/JsonLd.astro';
+import type { Backdrop } from '../utils/backdrops';
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_AUTHOR, SOCIAL_LINKS } from '../consts';
 
 interface Props {
@@ -17,6 +18,8 @@ interface Props {
   dateModified?: Date;
   tags?: string[];
   includeDefaultJsonLd?: boolean;
+  /** Halftone print shown behind the page header, fading into the paper. Pick one from utils/backdrops. */
+  backdrop?: Backdrop;
 }
 
 const {
@@ -29,6 +32,7 @@ const {
   dateModified,
   tags,
   includeDefaultJsonLd = true,
+  backdrop,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
@@ -125,8 +129,13 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
     <MobileNav />
     <SearchModal />
 
-    <div class="app-content pt-14 lg:pt-0">
-      <div class="w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16">
+    <div class="app-content relative pt-14 lg:pt-0" data-backdrop={backdrop?.size}>
+      {backdrop && (
+        <div class="page-backdrop" aria-hidden="true" transition:name="page-backdrop" transition:animate="initial">
+          <img src={backdrop.src} alt="" width="1000" height="400" decoding="async" />
+        </div>
+      )}
+      <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
         <div class="w-full max-w-[700px] min-w-0 flex flex-col">
           <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body>
             <slot />

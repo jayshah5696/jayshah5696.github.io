@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import IndexRow from '../components/IndexRow.astro';
 import { getCollection } from 'astro:content';
 
@@ -25,7 +26,7 @@ function formatMonthDay(date: Date): string {
 }
 ---
 
-<BaseLayout title="Archives" description="Chronological archive of Jay Shah's articles and research essays on AI, machine learning, RAG, and systems.">
+<BaseLayout title="Archives" backdrop={BACKDROPS.archives} description="Chronological archive of Jay Shah's articles and research essays on AI, machine learning, RAG, and systems.">
   <header class="reveal mb-12">
     <div class="flex items-baseline justify-between gap-4 flex-wrap">
       <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading">

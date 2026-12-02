@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import IndexRow from '../components/IndexRow.astro';
@@ -23,7 +24,7 @@ function formatShortMonthYear(date: Date): string {
 }
 ---
 
-<BaseLayout jsonLdType="WebSite">
+<BaseLayout jsonLdType="WebSite" backdrop={BACKDROPS.home}>
   <!-- Editorial Hero with Bigger Halo Portrait & Kinetic Role Line -->
   <header class="reveal mb-12 sm:mb-14 pb-8 sm:pb-10 border-b border-terra/15 dark:border-gold/15" style="--index: 0;">
     <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-7">

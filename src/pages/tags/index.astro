@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../../utils/backdrops';
 import { getCollection } from 'astro:content';
 import { projects } from '../../data/projects';
 import { normalizeTagSlug, getTagDotClass } from '../../utils/tags';
@@ -30,7 +31,7 @@ projects.forEach((project) => {
 const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout title="Tags" description="Browse all topics: AI, LLMs, RAG, developer tools, machine learning, and personal essays.">
+<BaseLayout title="Tags" backdrop={BACKDROPS.tags} description="Browse all topics: AI, LLMs, RAG, developer tools, machine learning, and personal essays.">
   <header class="reveal mb-12">
     <div class="flex items-baseline justify-between gap-4 flex-wrap">
       <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading">

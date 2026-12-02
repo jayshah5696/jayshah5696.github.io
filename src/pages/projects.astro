@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import ProjectCard from '../components/ProjectCard.astro';
 import KolamDivider from '../components/KolamDivider.astro';
 import { projects } from '../data/projects';
@@ -8,7 +9,7 @@ import { SOCIAL_LINKS } from '../consts';
 const needsColophonCell = projects.length % 2 === 1;
 ---
 
-<BaseLayout title="Projects" description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah.">
+<BaseLayout title="Projects" backdrop={BACKDROPS.projects} description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah.">
   <header class="reveal mb-12" style="--index: 0;">
     <div class="flex items-baseline justify-between gap-4 flex-wrap">
       <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 import SocialIcon from '../components/SocialIcon.astro';
 import IndexRow from '../components/IndexRow.astro';
 import { SOCIAL_LINKS } from '../consts';
@@ -43,7 +44,7 @@ const PROFILES = [
 ];
 ---
 
-<BaseLayout title="Links" description="Connect with Jay Shah across GitHub, LinkedIn, X, Hugging Face, or Email.">
+<BaseLayout title="Links" backdrop={BACKDROPS.links} description="Connect with Jay Shah across GitHub, LinkedIn, X, Hugging Face, or Email.">
   <div class="max-w-xl">
     <header class="reveal mb-12">
       <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading">

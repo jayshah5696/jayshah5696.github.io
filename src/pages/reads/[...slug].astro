@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pickBackdrop } from '../../utils/backdrops';
 import FormattedDate from '../../components/FormattedDate.astro';
 import TagList from '../../components/TagList.astro';
 import KolamDivider from '../../components/KolamDivider.astro';
@@ -28,7 +29,7 @@ try {
 }
 ---
 
-<BaseLayout title={title} description={`Recommended read: ${title} from ${domain}`} rightSidebar={false}>
+<BaseLayout title={title} backdrop={pickBackdrop(title)} description={`Recommended read: ${title} from ${domain}`} rightSidebar={false}>
   <article>
     <!-- Back to Reads -->
     <header class="mb-10">

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { BACKDROPS } from '../utils/backdrops';
 ---
 
-<BaseLayout title="Page Not Found (404)" description="The requested URL was not found on jayshah.dev.">
-  <div class="py-12 max-w-lg">
+<BaseLayout title="Page Not Found (404)" backdrop={BACKDROPS.notFound} description="The requested URL was not found on jayshah.dev.">
+  <header class="pb-12 max-w-lg">
     <p class="font-mono text-xs text-ink-faint dark:text-silk-faint mb-3 tabular-nums">404</p>
     <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading">
       Page Not Found
@@ -39,5 +40,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <li><a href="/api/docs/" class="hover:text-terra dark:hover:text-terra-light">/api/docs/</a></li>
       </ul>
     </details>
-  </div>
+  </header>
 </BaseLayout>
