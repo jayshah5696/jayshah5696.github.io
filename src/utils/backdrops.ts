@@ -5,29 +5,36 @@
 export interface Backdrop {
   src: string;
   size: 'tall' | 'short';
+  /** Vertical focus of the print, 0 (top) to 100 (bottom). The strip crops around it. */
+  focus: number;
 }
 
 const DIR = '/assets/images/halftone';
-const tall = (name: string): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'tall' });
-const short = (name: string): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'short' });
+const tall = (name: string, focus = 50): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'tall', focus });
+const short = (name: string, focus = 50): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'short', focus });
 
 export const BACKDROPS = {
-  home: tall('home-root-bridge'),
-  blog: tall('blog-connaught-place'),
-  about: tall('about-ladakh-monastery'),
-  projects: tall('projects-kolkata-tram'),
-  reads: tall('reads-kerala-houseboat'),
-  archives: short('archives-temple-tank'),
+  // Focus values keep each print's subject (tram, houseboat, camel...) above the fade.
+  home: tall('home-root-bridge', 80),
+  blog: tall('blog-connaught-place', 40),
+  about: tall('about-ladakh-monastery', 40),
+  projects: tall('projects-kolkata-tram', 100),
+  reads: tall('reads-kerala-houseboat', 100),
+  archives: short('archives-temple-tank', 70),
   links: short('links-peacock'),
-  tags: short('tags-naga-weaving'),
-  notFound: short('notfound-rajasthan-desert'),
+  tags: short('tags-naga-weaving', 95),
+  notFound: short('notfound-rajasthan-desert', 100),
 } satisfies Record<string, Backdrop>;
 
-const POOL = ['post-kerala-hibiscus', 'post-jatayu-hills', 'post-prayer-flags'];
+const POOL: [string, number][] = [
+  ['post-kerala-hibiscus', 95],
+  ['post-jatayu-hills', 35],
+  ['post-prayer-flags', 45],
+];
 
 /** Stable pick from the pool, so a given post or read always gets the same print. */
 export function pickBackdrop(key: string): Backdrop {
   let hash = 0;
   for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-  return short(POOL[hash % POOL.length]);
+  return short(...POOL[hash % POOL.length]);
 }
