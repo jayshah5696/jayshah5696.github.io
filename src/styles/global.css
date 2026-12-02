@@ -698,15 +698,15 @@
      PAGE BACKDROP — halftone print behind the page header
      The print fades down into the paper, so the header sits
      on near-clean paper. Dark mode reprints it in indigo.
-     Height comes from --backdrop-h on .app-content.
+     Shape comes from --backdrop-aspect / --backdrop-ratio on .app-content.
      ═══════════════════════════════════════ */
   position: absolute;
   inset-inline: 0;
   top: 3.5rem; /* below the fixed mobile nav */
-  height: var(--backdrop-h);
+  aspect-ratio: var(--backdrop-aspect);
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 24%, rgba(0, 0, 0, 0.18) 48%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
   @media (min-width: 1024px) {
     top: 0;
   }
@@ -716,10 +716,10 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, transparent 0%, rgba(253, 249, 241, 0.3) 24%, rgba(253, 249, 241, 0.85) 48%, #fdf9f1 74%);
+      background: linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(253, 249, 241, 0.45) 80%, #fdf9f1 100%);
     }
     .dark &::after {
-      background: linear-gradient(to bottom, transparent 0%, rgba(21, 17, 30, 0.3) 24%, rgba(21, 17, 30, 0.85) 48%, #15111e 74%);
+      background: linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(21, 17, 30, 0.45) 80%, #15111e 100%);
     }
   }
   & img {
@@ -735,17 +735,20 @@
   }
 }
 
-/* Backdrop heights: tall on section pages, short on utility and long-form pages. */
+/* Backdrop shape: tall shows the whole 5:2 print; short crops it to a strip.
+   --backdrop-ratio is height / width, used for padding (padding % is relative to width). */
 .app-content {
-  --backdrop-h: clamp(220px, 44vw, 480px);
+  --backdrop-aspect: 5 / 2;
+  --backdrop-ratio: 0.4;
 }
 .app-content[data-backdrop='short'] {
-  --backdrop-h: clamp(190px, 30vw, 330px);
+  --backdrop-aspect: 5 / 1.4;
+  --backdrop-ratio: 0.28;
 }
 
 @utility has-backdrop {
   /* Push page content down so the header lands in the faded part of the backdrop. */
-  padding-top: calc(var(--backdrop-h) * 0.6) !important;
+  padding-top: calc(var(--backdrop-ratio) * 100% * 0.86) !important;
   /* Paper halo behind header and side-panel text, so it stays readable over any print. */
   & main header :is(h1, h2, p, span, a, time, li, summary),
   & aside :is(h2, h3, p, span, a, li, button) {
