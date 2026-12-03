@@ -722,6 +722,9 @@
       background: linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(21, 17, 30, 0.45) 80%, #15111e 100%);
     }
   }
+  & picture {
+    display: contents;
+  }
   & img {
     display: block;
     width: 100%;
@@ -735,11 +738,11 @@
   }
 }
 
-/* Backdrop shape: tall shows the whole 5:2 print; short crops it to a strip.
+/* Backdrop shape: both crop the 5:2 print around its focus (see utils/backdrops); short is a thinner strip.
    --backdrop-ratio is height / width, used for padding (padding % is relative to width). */
 .app-content {
-  --backdrop-aspect: 5 / 2;
-  --backdrop-ratio: 0.4;
+  --backdrop-aspect: 5 / 1.6;
+  --backdrop-ratio: 0.32;
 }
 .app-content[data-backdrop='short'] {
   --backdrop-aspect: 5 / 1.4;
@@ -749,18 +752,19 @@
 @utility has-backdrop {
   /* Push page content down so the header lands in the faded part of the backdrop. */
   padding-top: calc(var(--backdrop-ratio) * 100% * 0.86) !important;
-  /* Paper halo behind header and side-panel text, so it stays readable over any print. */
-  & main header :is(h1, h2, p, span, a, time, li, summary),
-  & aside :is(h2, h3, p, span, a, li, button) {
+  /* Paper halo behind the page header and the side panel, so their text stays readable over any print.
+     Only the top-level page header (main > header, main > article > header, ...) and side panels outside main;
+     headers and asides inside post content keep plain text. Children inherit the shadow. */
+  & :is(main > header, main > * > header, aside:not(main aside)) {
     text-shadow: 0 0 6px #fdf9f1, 0 0 14px #fdf9f1, 0 0 24px rgba(253, 249, 241, 0.9);
   }
-  .dark & main header :is(h1, h2, p, span, a, time, li, summary),
-  .dark & aside :is(h2, h3, p, span, a, li, button) {
+  .dark & :is(main > header, main > * > header, aside:not(main aside)) {
     text-shadow: 0 0 6px #15111e, 0 0 14px #15111e, 0 0 24px rgba(21, 17, 30, 0.9);
   }
 }
 
-/* Backdrop crossfade between pages: the old print dissolves while the next one inks in. */
+/* Backdrop crossfade between pages: the old print fades out while the next one fades in.
+   Opacity only, so the browser can run it on the compositor without per-frame blur passes. */
 ::view-transition-group(page-backdrop) {
   animation-duration: 650ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -781,13 +785,11 @@
 @keyframes backdrop-dissolve-out {
   to {
     opacity: 0;
-    filter: blur(6px) saturate(0.4);
   }
 }
 @keyframes backdrop-ink-in {
   from {
     opacity: 0;
-    filter: blur(6px) saturate(0.4);
   }
 }
 @media (prefers-reduced-motion: reduce) {

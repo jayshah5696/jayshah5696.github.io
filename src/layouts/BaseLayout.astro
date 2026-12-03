@@ -132,7 +132,10 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
     <div class="app-content relative pt-14 lg:pt-0" data-backdrop={backdrop?.size}>
       {backdrop && (
         <div class="page-backdrop" aria-hidden="true" transition:name="page-backdrop" transition:animate="initial">
-          <img src={backdrop.src} alt="" width="1000" height="400" decoding="async" />
+          <picture>
+            <source media="(max-width: 640px)" srcset={backdrop.src.replace(/\.webp$/, '-640.webp')} />
+            <img src={backdrop.src} alt="" width="1000" height="400" loading="lazy" decoding="async" style={`object-position: 50% ${backdrop.focus}%`} />
+          </picture>
         </div>
       )}
       <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
