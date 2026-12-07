@@ -96,7 +96,7 @@ function isNavActive(href: string): boolean {
               'group vav-row-hover flex items-center gap-3 px-2.5 py-2.5 text-[15px] font-body',
               isActive
                 ? 'text-terra dark:text-terra-light font-medium'
-                : 'text-ink-light dark:text-silk-muted hover:text-terra dark:hover:text-terra-light',
+                : 'text-ink-light dark:text-silk-muted hover:text-terra dark:hover:text-terra-light focus-visible:text-terra dark:focus-visible:text-terra-light',
             ]}
           >
             <span
@@ -104,11 +104,11 @@ function isNavActive(href: string): boolean {
                 'vav-nav-diamond size-1.5 rounded-[1px] shrink-0',
                 isActive
                   ? 'bg-terra dark:bg-terra-light ring-2 ring-gold/45 dark:ring-gold-light/40'
-                  : 'bg-cream-300/75 dark:bg-night-700 group-hover:bg-terra dark:group-hover:bg-terra-light group-hover:ring-2 group-hover:ring-gold/40 dark:group-hover:ring-gold-light/35',
+                  : 'bg-cream-300/75 dark:bg-night-700 group-hover:bg-terra dark:group-hover:bg-terra-light group-focus-visible:bg-terra dark:group-focus-visible:bg-terra-light group-hover:ring-2 group-hover:ring-gold/40 dark:group-hover:ring-gold-light/35 group-focus-visible:ring-2 group-focus-visible:ring-gold/40 dark:group-focus-visible:ring-gold-light/35',
               ]}
               aria-hidden="true"
             />
-            <span class="group-hover:translate-x-0.5 transition-transform duration-150">
+            <span class="motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5 transition-transform duration-150">
               {label}
             </span>
           </a>

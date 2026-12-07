@@ -112,6 +112,7 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
     <script is:inline>
       // Apply theme immediately to prevent flash (runs before paint)
       ;(function() {
+        document.documentElement.classList.add('has-entrance');
         var t = localStorage.getItem('theme');
         if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
@@ -262,6 +263,7 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
 
       // Re-apply theme after View Transition swap (before new page renders)
       document.addEventListener('astro:after-swap', function() {
+        document.documentElement.classList.add('has-entrance');
         var t = localStorage.getItem('theme');
         if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');

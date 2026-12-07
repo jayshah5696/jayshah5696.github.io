@@ -169,10 +169,10 @@ const topTopics = Object.entries(tagCounts)
                         class="month-accordion-header vav-row-hover w-full flex items-baseline justify-between gap-4 cursor-pointer select-none mb-2 px-2 -mx-2 py-1 group/month text-left"
                         aria-expanded={isCurrentMonth ? 'true' : 'false'}
                       >
-                        <h3 class="font-body font-medium text-sm tracking-wide text-terra dark:text-terra-light group-hover/month:underline underline-offset-4">
+                        <h3 class="font-body font-medium text-sm tracking-wide text-terra dark:text-terra-light group-hover/month:underline group-focus-visible/month:underline underline-offset-4">
                           {group.monthName}
                         </h3>
-                        <span class="font-mono text-xs text-ink-faint dark:text-silk-faint group-hover/month:text-terra dark:group-hover/month:text-terra-light transition-colors duration-150 tabular-nums">
+                        <span class="font-mono text-xs text-ink-faint dark:text-silk-faint group-hover/month:text-terra dark:group-hover/month:text-terra-light group-focus-visible/month:text-terra dark:group-focus-visible/month:text-terra-light transition-colors duration-150 tabular-nums">
                           {group.entries.length}
                         </span>
                       </button>

@@ -89,7 +89,7 @@ function formatShortMonthYear(date: Date): string {
               title={post.data.title}
               subtitle={post.data.description}
               meta={formatShortMonthYear(post.data.date)}
-              badge={post.data.interactive ? 'lab' : undefined}
+              interactive={post.data.interactive}
             />
           ))}
         </ul>

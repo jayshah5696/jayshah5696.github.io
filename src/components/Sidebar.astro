@@ -22,8 +22,14 @@ function isNavActive(href: string): boolean {
   <!-- Whisper-quiet Kolam dot grid -->
   <div class="absolute inset-0 kolam-dots pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Delicate radial Kolam canopy -->
-  <div class="kolam-hero shrink-0 opacity-80" aria-hidden="true"></div>
+  <div class="kolam-hero relative shrink-0 opacity-80" aria-hidden="true">
+    {currentPath === '/' && (
+      <svg viewBox="0 0 256 120" class="absolute inset-0 size-full pointer-events-none" fill="none">
+        <path class="home-logo-trace stroke-gold-dark/45 dark:stroke-gold-light/55" d="M38 110 A90 90 0 0 1 218 110" pathLength="100" />
+        <path class="home-logo-trace stroke-terra/45 dark:stroke-terra-light/55" d="M60 110 A68 68 0 0 1 196 110" pathLength="100" />
+      </svg>
+    )}
+  </div>
 
   <div class="relative flex flex-col flex-1 px-7 py-5">
     <!-- Animated Vav Monogram Identity -->
@@ -53,7 +59,7 @@ function isNavActive(href: string): boolean {
               'group vav-row-hover flex items-center gap-3 px-2.5 -mx-2.5 py-2 text-[15px] font-body',
               isActive
                 ? 'text-terra dark:text-terra-light font-medium'
-                : 'text-ink-light dark:text-silk-muted hover:text-terra dark:hover:text-terra-light',
+                : 'text-ink-light dark:text-silk-muted hover:text-terra dark:hover:text-terra-light focus-visible:text-terra dark:focus-visible:text-terra-light',
             ]}
           >
             <span
@@ -61,11 +67,11 @@ function isNavActive(href: string): boolean {
                 'vav-nav-diamond size-1.5 rounded-[1px] shrink-0',
                 isActive
                   ? 'bg-terra dark:bg-terra-light ring-2 ring-gold/45 dark:ring-gold-light/40'
-                  : 'bg-cream-300/75 dark:bg-night-700 group-hover:bg-terra dark:group-hover:bg-terra-light group-hover:ring-2 group-hover:ring-gold/40 dark:group-hover:ring-gold-light/35',
+                  : 'bg-cream-300/75 dark:bg-night-700 group-hover:bg-terra dark:group-hover:bg-terra-light group-focus-visible:bg-terra dark:group-focus-visible:bg-terra-light group-hover:ring-2 group-hover:ring-gold/40 dark:group-hover:ring-gold-light/35 group-focus-visible:ring-2 group-focus-visible:ring-gold/40 dark:group-focus-visible:ring-gold-light/35',
               ]}
               aria-hidden="true"
             />
-            <span class="group-hover:translate-x-0.5 transition-transform duration-150">
+            <span class="motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5 transition-transform duration-150">
               {label}
             </span>
           </a>
@@ -107,3 +113,23 @@ function isNavActive(href: string): boolean {
     </div>
   </div>
 </aside>
+
+<style>
+  .home-logo-trace { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-logo-trace {
+      stroke-dasharray: 100;
+      animation: trace-home-arc 2.8s ease-out both;
+    }
+
+    .home-logo-trace + .home-logo-trace { animation-delay: 300ms; }
+  }
+
+  @keyframes trace-home-arc {
+    0% { opacity: 0; stroke-dashoffset: 100; }
+    25% { opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { opacity: 0; stroke-dashoffset: 0; }
+  }
+</style>

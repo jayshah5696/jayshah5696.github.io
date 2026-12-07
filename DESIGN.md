@@ -36,13 +36,14 @@ All functional text and tag pills meet WCAG AA (`>= 4.5:1`) in both light and da
 
 ## 4. Layout & Surface Restraint
 
-- **Navigation Shell:** Fixed `260px` left sidebar on desktop (`>= 1024px`) with the animated `JS` Kolam emblem, Pagefind search trigger, vertical nav links, social icons, and theme toggle. Optional `240px` contextual right rail on `/` (`Recent Reads` + `Trending Tags`) and `/blog/` / `/reads/` (`Start Here` + `Trending Tags`).
-- **Cards (`.featured-card`):** Flat hairline border plus a `1px` top-edge inset highlight (`inset 0 1px 0`) for subtle physical edge definition instead of heavy drop shadows. Never nest bordered cards inside cards; separate sub-sections (such as expandable reading notes) with a clean hairline top border.
+- **Navigation shell:** The `256px` desktop sidebar has the animated JS emblem, Search, text links with diamond markers, and the theme toggle. Posts with a table of contents show it in the right rail on wide screens and under the introduction on smaller screens.
+- **Cards (`.featured-card`):** Use a flat hairline border. Keep the featured essay's corner marks. Use spacing and neutral rules for lists and expanded notes. Do not add a colored edge to a control unless it conveys information.
 - **Motifs:** Keep Gujarati stepwell spines (`.stepwell-spine`), diamond bindu nodes (`.kolam-diamond-node`), carved heading bars (`.carved-heading`), and `.kolam-border` dividers consistent across every page.
 
 ## 5. Motion Grammar
 
 - **Easing:** `cubic-bezier(0.23, 1, 0.32, 1)` for interactive transitions and `cubic-bezier(0.16, 1, 0.3, 1)` for entrance reveals.
-- **Durations:** Hover/color states `75ms` to `150ms` with `0s` delay; image scale and accordion reveals `200ms` to `220ms`; entrance reveals `450ms` with `45ms` stagger.
+- **Hover and focus:** Rows and diamond markers highlight with no delay. Keep a visible focus outline. Hover motion must not move the row or change its hit area.
+- **Entrance motion:** The home page has a rotating title and tracing arcs behind the JS emblem. Content must stay readable when JavaScript is off.
 - **No Decorative Noise:** Never use `transition-all`, decorative `animate-pulse` on static status indicators, or fake blinking terminal carets.
 - **Pointer & Reduced Motion Safety:** Gate hover zoom/border emphasis behind `@media (hover: hover) and (pointer: fine)` and disable non-essential motion under `@media (prefers-reduced-motion: reduce)`.

@@ -121,9 +121,16 @@ html.dark {
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-.vav-interactive-root button:hover {
+.vav-interactive-root button:focus-visible {
   border-color: var(--vav-viz-terra);
   color: var(--vav-viz-terra);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vav-interactive-root button:hover {
+    border-color: var(--vav-viz-terra);
+    color: var(--vav-viz-terra);
+  }
 }
 
 .vav-interactive-root button.active,
@@ -132,8 +139,15 @@ html.dark {
   background: var(--vav-viz-terra) !important;
   border-color: var(--vav-viz-terra) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(196, 98, 58, 0.25);
 }
+
+html.dark .vav-interactive-root button:is(.active, [aria-pressed='true'], .primary) {
+  color: var(--vav-viz-bg) !important;
+}
+
+/* Keep data marks. Use spacing and fill, not a colored edge, for notes. */
+.vav-interactive-root :is(.instruction, .proxy-note, .overlap-note) { border-left: 0; }
+.vav-interactive-root .code-diff .diff-label { border-bottom: 0; }
 
 .vav-interactive-root .opening-viz,
 .vav-interactive-root .viz {
@@ -143,14 +157,8 @@ html.dark {
   background: var(--vav-viz-surface);
   border: 1px solid var(--vav-viz-border);
   border-radius: 1rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 20px -2px rgba(0, 0, 0, 0.05);
   content-visibility: auto;
   contain-intrinsic-block-size: auto 720px;
-}
-
-html.dark .vav-interactive-root .opening-viz,
-html.dark .vav-interactive-root .viz {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 30px -4px rgba(0, 0, 0, 0.35);
 }
 
 .vav-interactive-root figcaption b {
@@ -177,7 +185,6 @@ html.dark .vav-interactive-root .viz {
   background: var(--surface, var(--vav-viz-surface));
   border: 1px solid color-mix(in srgb, var(--orange, var(--vav-viz-terra)) 32%, var(--border, var(--vav-viz-border)));
   border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .tldr h2 {
   font-family: var(--font-display, 'Yeseva One', Georgia, serif);
@@ -360,4 +367,11 @@ html.dark .vav-interactive-root .viz {
   }
 }
 
-.vav-interactive-root a { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .vav-interactive-root :is(.cal-summary, .max-transform) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
+}
+
+.vav-interactive-root :is(a, p code) { overflow-wrap: anywhere; }

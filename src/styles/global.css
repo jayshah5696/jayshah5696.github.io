@@ -99,20 +99,6 @@
     background-repeat: no-repeat;
     border-bottom-color: rgba(224, 122, 79, 0.1);
   }
-  & .featured-card {
-    border-color: rgba(232, 196, 98, 0.2);
-    background-color: #191424;
-    box-shadow: inset 0 1px 0 rgba(232, 196, 98, 0.06);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    & .featured-card:hover {
-      border-color: rgba(224, 122, 79, 0.55);
-      background-color: #1e182c;
-      box-shadow:
-        inset 0 1px 0 rgba(232, 196, 98, 0.14),
-        0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-  }
   & .post-card {
     border-bottom-color: #1e1928;
   }
@@ -305,42 +291,28 @@
   border: 1px solid rgba(163, 72, 36, 0.22);
   border-radius: 0px;
   overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --plate-active-border: rgba(163, 72, 36, 0.55);
+  --plate-active-fill: #f7eedb;
   transition:
     border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   background-color: #fbf5e8;
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      border-color: rgba(163, 72, 36, 0.55);
-      background-color: #f7eedb;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 8px 24px rgba(163, 72, 36, 0.07);
-    }
-  }
-  &:active {
-    border-color: rgba(163, 72, 36, 0.45);
-    background-color: #f7eedb;
-  }
+
   .dark & {
     border-color: rgba(232, 196, 98, 0.2);
     background-color: #191424;
-    box-shadow: inset 0 1px 0 rgba(232, 196, 98, 0.06);
+    --plate-active-border: rgba(224, 122, 79, 0.55);
+    --plate-active-fill: #1e182c;
+  }
+  &:is(:active, :has(:focus-visible)) {
+    border-color: var(--plate-active-border);
+    background-color: var(--plate-active-fill);
   }
   @media (hover: hover) and (pointer: fine) {
-    .dark &:hover {
-      border-color: rgba(224, 122, 79, 0.55);
-      background-color: #1e182c;
-      box-shadow:
-        inset 0 1px 0 rgba(232, 196, 98, 0.14),
-        0 10px 30px rgba(0, 0, 0, 0.3);
+    &:hover {
+      border-color: var(--plate-active-border);
+      background-color: var(--plate-active-fill);
     }
-  }
-  .dark &:active {
-    border-color: rgba(224, 122, 79, 0.45);
-    background-color: #1e182c;
   }
 }
 
@@ -404,23 +376,8 @@
   border-bottom-color: rgba(232, 196, 98, 0.15);
 }
 
-.vav-cell::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: linear-gradient(to right, #a34824, #d4a843);
-  opacity: 0;
-  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 5;
-}
-
-.dark .vav-cell::before {
-  background: linear-gradient(to right, #e07a4f, #e8c462);
-}
+.vav-cell:has(:focus-visible) { background-color: rgba(245, 237, 216, 0.65); }
+.dark .vav-cell:has(:focus-visible) { background-color: rgba(34, 27, 49, 0.92); }
 
 @media (hover: hover) and (pointer: fine) {
   .vav-cell:hover {
@@ -428,9 +385,6 @@
   }
   .dark .vav-cell:hover {
     background-color: rgba(34, 27, 49, 0.92);
-  }
-  .vav-cell:hover::before {
-    opacity: 1;
   }
 }
 
@@ -442,15 +396,13 @@
   background-color: rgba(34, 27, 49, 0.95);
 }
 
-.vav-cell:focus-within::before,
-.vav-cell:active::before {
-  opacity: 1;
-}
-
 /* Unified pointer-fine row illumination + tactile touch press (shared across Sidebar, MobileNav, IndexRow, ReadCard, About) */
 .vav-row-hover {
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.vav-row-hover:is(:focus-visible, :has(:focus-visible)) { background-color: rgba(245, 237, 216, 0.52); }
+.dark .vav-row-hover:is(:focus-visible, :has(:focus-visible)) { background-color: rgba(33, 27, 48, 0.8); }
 
 @media (hover: hover) and (pointer: fine) {
   .vav-row-hover:hover {
@@ -470,8 +422,7 @@
 }
 
 /* Keep expanded reading notes calm and free of double-box hover overlap */
-.read-card-item[data-expanded="true"]:hover,
-.read-card-item[data-expanded="true"]:active {
+.read-card-item[data-expanded="true"]:is(:hover, :active, :has(:focus-visible)) {
   background-color: transparent !important;
 }
 
@@ -482,6 +433,11 @@
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:focus-visible .vav-nav-diamond,
+.group:has(:focus-visible) .kolam-diamond-node {
+  transform: rotate(135deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1393,17 +1349,19 @@
 }
 
 @utility reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  transition-property: opacity, transform;
-  transition-duration: 380ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--index, 0) * 35ms);
+  .has-entrance & {
+    opacity: 0.85;
+    transform: translateY(8px);
+    transition-property: opacity, transform;
+    transition-duration: 380ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--index, 0) * 35ms);
 
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0s;
+    &:is(.is-visible, :focus-within) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
   }
 }
 
@@ -1412,9 +1370,7 @@
    while preserving staggered .reveal entrance delays before first paint */
 :is(a, button, article, [role="button"], .featured-card, .vav-cell, .vav-row-hover, .vav-nav-diamond, .stepwell-card, .group, .kolam-diamond-node, li):is(:hover, :focus-visible, :active, .is-visible),
 :is(a, button, article, [role="button"], .featured-card, .vav-cell, .vav-row-hover, .vav-nav-diamond, .stepwell-card, .group, .kolam-diamond-node, li):is(:hover, :focus-visible, :active, .is-visible) *,
-.group:hover *,
-.vav-cell:hover *,
-.vav-row-hover:hover * {
+:is(.group, .vav-cell, .vav-row-hover):is(:hover, :focus-within) * {
   transition-delay: 0s !important;
 }
 
@@ -1477,9 +1433,19 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  :is(a, button, summary):focus-visible {
+    outline: 2px solid #a34824;
+    outline-offset: 2px;
+  }
+
+  .dark :is(a, button, summary):focus-visible { outline-color: #e07a4f; }
 
   body {
     @apply font-body text-ink;

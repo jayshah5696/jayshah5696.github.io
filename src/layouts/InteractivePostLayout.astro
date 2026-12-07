@@ -50,15 +50,15 @@ const {
 } = Astro.props;
 
 const stats = readingTime(body);
-const filteredHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
-const showToc = filteredHeadings.length > 2;
+const sections = headings.filter(h => h.depth === 2);
+const showToc = sections.length > 2;
 ---
 
 <BaseLayout title={title} description={description} image={image} rightSidebar={showToc} jsonLdType="BlogPosting" date={date} tags={tags}>
   
   <!-- Reading progress bar -->
   <div id="reading-progress" class="fixed top-0 left-0 right-0 z-50 h-1 app-progress" aria-hidden="true">
-    <div id="reading-progress-bar" class="h-full w-0 transition-none shadow-sm" style="background: linear-gradient(to right, #c4623a, #d4a843); box-shadow: 0 1px 3px rgba(196,98,58,0.3);"></div>
+    <div id="reading-progress-bar" class="h-full w-0 bg-terra dark:bg-terra-light"></div>
   </div>
 
   <article class="vav-interactive-root w-full min-w-0 py-2">
@@ -68,10 +68,7 @@ const showToc = filteredHeadings.length > 2;
         <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
         <span class="whitespace-nowrap">{stats.text}</span>
         <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
-        <span class="inline-flex items-center gap-1.5 text-mor dark:text-mor-light whitespace-nowrap">
-          <span class="size-1.5 rounded-full bg-mor dark:bg-mor-light" aria-hidden="true" />
-          lab
-        </span>
+        <span class="whitespace-nowrap">Interactive article</span>
       </div>
 
       <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl text-ink dark:text-silk leading-tight carved-heading mb-6">
@@ -113,6 +110,8 @@ const showToc = filteredHeadings.length > 2;
       </nav>
     )}
 
+    {showToc && <CodexScrubber headings={sections} variant="inline" />}
+
     <div class="interactive-content">
       <slot />
     </div>
@@ -122,7 +121,7 @@ const showToc = filteredHeadings.length > 2;
       <Giscus />
     </div>
 
-    <footer class="mt-12 pt-6 pb-16 xl:pb-0">
+    <footer class="mt-12 pt-6">
       <KolamDivider class="mb-6" />
 
       <!-- Prev / Next navigation (Architectural Hairline Lattice) -->
@@ -171,7 +170,7 @@ const showToc = filteredHeadings.length > 2;
   </article>
 
   {showToc && (
-    <CodexScrubber slot="right-sidebar" headings={headings} />
+    <CodexScrubber slot="right-sidebar" headings={sections} variant="sidebar" />
   )}
 
   <script is:inline>

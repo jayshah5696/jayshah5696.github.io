@@ -55,7 +55,7 @@ function formatMonthDay(date: Date): string {
                 href={`/posts/${post.id}/`}
                 title={post.data.title}
                 meta={formatMonthDay(post.data.date)}
-                badge={post.data.interactive ? 'lab' : undefined}
+                interactive={post.data.interactive}
                 spineNode={true}
               />
             ))}
