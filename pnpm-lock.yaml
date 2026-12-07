@@ -26,6 +26,12 @@ importers:
       '@fontsource/fira-code':
         specifier: ^5.0.18
         version: 5.2.7
+      '@fontsource/kavivanar':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/yatra-one':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/yeseva-one':
         specifier: ^5.0.8
         version: 5.2.7
@@ -500,6 +506,12 @@ packages:
 
   '@fontsource/fira-code@5.2.7':
     resolution: {integrity: sha512-tnB9NNund9TwIym8/7DMJe573nlPEQb+fKUV5GL8TBYXjIhDvL0D7mgmNVNQUPhXp+R7RylQeiBdkA4EbOHPGQ==}
+
+  '@fontsource/kavivanar@5.3.1':
+    resolution: {integrity: sha512-IxXtwmuHf2vdE8iedARWopjknqSYCVcryyJ4S6dStqsVa1tjoBpVbyUq9rErg/EkXrr5f1eVa+LmQIyJ05VMlQ==}
+
+  '@fontsource/yatra-one@5.3.1':
+    resolution: {integrity: sha512-j8EdEUzTxSxuNRWZ5a+s+LyLZb6gTW3N1QaYvnCPr16NEiACcLUDp6wQODeSlBmwCMmBDVsYfGXJ6pbqYGBLxw==}
 
   '@fontsource/yeseva-one@5.2.7':
     resolution: {integrity: sha512-gfw5644Oawl6ySvUSH+DO+UBoYigzp4FCNKyd/BSy/md38qf6KDB/5pprnuValNDH5+rO4RYcyfB9FIcD2VrKg==}
@@ -2986,6 +2998,10 @@ snapshots:
   '@fontsource-variable/outfit@5.2.8': {}
 
   '@fontsource/fira-code@5.2.7': {}
+
+  '@fontsource/kavivanar@5.3.1': {}
+
+  '@fontsource/yatra-one@5.3.1': {}
 
   '@fontsource/yeseva-one@5.2.7': {}
 

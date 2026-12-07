@@ -1,6 +1,8 @@
 @import '@fontsource/yeseva-one' layer(base);
 @import '@fontsource-variable/outfit' layer(base);
 @import '@fontsource/fira-code' layer(base);
+@import '@fontsource/kavivanar/latin-400.css' layer(base);
+@import '@fontsource/yatra-one/latin-400.css' layer(base);
 
 /* ── Libron (Open-Source E-Reader / Editorial Serif by Nico Verbruggen) ── */
 @font-face {
@@ -35,10 +37,13 @@
   font-display: swap;
 }
 
+/* Handwritten accents stay narrow: Kavivanar for personal identity lines, Yatra One for top-level main-page headings. */
 :root {
   --font-display: 'Yeseva One', Georgia, serif;
   --font-body: 'Libron', Georgia, serif;
   --font-mono: 'Fira Code', Menlo, monospace;
+  --font-hand: 'Kavivanar', cursive;
+  --font-hand-display: 'Yatra One', cursive;
 }
 
 @import 'tailwindcss';

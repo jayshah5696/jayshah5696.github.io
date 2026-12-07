@@ -11,6 +11,8 @@ export default {
         display: ['var(--font-display)', 'Yeseva One', 'Georgia', 'serif'],
         body: ['var(--font-body)', 'Libron', 'Outfit Variable', 'Outfit', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'Fira Code', 'Menlo', 'monospace'],
+        hand: ['var(--font-hand)', 'Kavivanar', 'cursive'],
+        'hand-display': ['var(--font-hand-display)', 'Yatra One', 'cursive'],
       },
       colors: {
         // Light mode surface
