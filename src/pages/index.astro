@@ -35,11 +35,12 @@ function formatShortMonthYear(date: Date): string {
 
         <p class="mt-5 font-body text-ink-light dark:text-silk-muted text-base sm:text-[17px] leading-relaxed max-w-[46ch]">
           Machine learning engineer in San Francisco.
-          <span class="block mt-0.5">Working on<span class="role-rotator inline-grid align-baseline overflow-hidden ml-[0.28em] pr-1" aria-label="forward-deployed predictive ML, custom embeddings, AI agent evaluations, and open Indic models">
+          <span class="block mt-0.5">Working on<span class="sr-only"> forward-deployed ML, custom embeddings, AI agent evaluations, open Indic models, and my meditation practice.</span><span class="role-rotator inline-grid align-baseline overflow-hidden ml-[0.28em] pr-1" aria-hidden="true">
             <span class="role-slot role-slot-1 italic text-terra dark:text-terra-light">forward-deployed ML.</span>
-            <span class="role-slot role-slot-2 italic text-gold-dark dark:text-gold-light" aria-hidden="true">custom embeddings.</span>
-            <span class="role-slot role-slot-3 italic text-mor dark:text-mor-light" aria-hidden="true">AI agent evals.</span>
-            <span class="role-slot role-slot-4 italic text-kumkum dark:text-kumkum-light" aria-hidden="true">open Indic models.</span>
+            <span class="role-slot role-slot-2 italic text-gold-dark dark:text-gold-light">custom embeddings.</span>
+            <span class="role-slot role-slot-3 italic text-mor dark:text-mor-light">AI agent evals.</span>
+            <span class="role-slot role-slot-4 italic text-kumkum dark:text-kumkum-light">open Indic models.</span>
+            <span class="role-slot role-slot-5 italic text-gold-dark dark:text-gold-light">my meditation practice.</span>
           </span></span>
         </p>
       </div>
@@ -113,7 +114,7 @@ function formatShortMonthYear(date: Date): string {
           indexNum={String(i + 1).padStart(2, '0')}
           title={post.data.title}
           meta={formatShortMonthYear(post.data.date)}
-          badge={post.data.interactive ? 'lab' : undefined}
+          interactive={post.data.interactive}
         />
       ))}
     </ul>
@@ -169,24 +170,25 @@ function formatShortMonthYear(date: Date): string {
     white-space: nowrap;
     opacity: 0;
     transform: translateY(55%);
-    animation: roleCycle 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: roleCycle 15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
   .role-slot-1 { animation-delay: 0s; }
   .role-slot-2 { animation-delay: 3s; }
   .role-slot-3 { animation-delay: 6s; }
   .role-slot-4 { animation-delay: 9s; }
+  .role-slot-5 { animation-delay: 12s; }
 
   @keyframes roleCycle {
     0% {
       opacity: 0;
       transform: translateY(55%);
     }
-    5%, 22% {
+    4%, 17.6% {
       opacity: 1;
       transform: translateY(0%);
     }
-    27%, 100% {
+    21.6%, 100% {
       opacity: 0;
       transform: translateY(-55%);
     }

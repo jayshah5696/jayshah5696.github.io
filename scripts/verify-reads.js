@@ -50,20 +50,20 @@ async function runVerification() {
         document.querySelectorAll('.timeline-month-branch').forEach(b => {
           const month = b.querySelector('h3').textContent.trim();
           const isCardsHidden = b.querySelector('.month-cards-wrapper').classList.contains('hidden');
-          const chevronTransform = b.querySelector('.month-chevron').style.transform;
+          const isExpanded = b.querySelector('.month-accordion-header').getAttribute('aria-expanded') === 'true';
           const isCurrent = b.dataset.currentMonth === 'true';
-          results.push({ month, isCardsHidden, chevronTransform, isCurrent });
+          results.push({ month, isCardsHidden, isExpanded, isCurrent });
         });
         return results;
       })()"
     `).toString().trim());
 
     console.log('Default month states:', defaultState);
-    if (!defaultState[0].isCurrent || defaultState[0].isCardsHidden) {
+    if (!defaultState[0].isCurrent || defaultState[0].isCardsHidden || !defaultState[0].isExpanded) {
       throw new Error(`Current month (${defaultState[0].month}) should be expanded by default!`);
     }
     for (let i = 1; i < defaultState.length; i++) {
-      if (!defaultState[i].isCardsHidden) {
+      if (!defaultState[i].isCardsHidden || defaultState[i].isExpanded) {
         throw new Error(`Past month (${defaultState[i].month}) should be collapsed by default!`);
       }
     }

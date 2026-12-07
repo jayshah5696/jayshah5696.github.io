@@ -52,15 +52,12 @@ const stats = readingTime(body);
           {interactive && (
             <>
               <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
-              <span class="inline-flex items-center gap-1.5 text-mor dark:text-mor-light whitespace-nowrap">
-                <span class="size-1.5 rounded-full bg-mor dark:bg-mor-light" aria-hidden="true" />
-                lab
-              </span>
+              <span class="whitespace-nowrap">Interactive article</span>
             </>
           )}
         </div>
 
-        <HeadingTag class="font-display text-xl sm:text-2xl text-ink dark:text-silk leading-snug group-hover:text-terra dark:group-hover:text-terra-light transition-colors duration-150 text-balance">
+        <HeadingTag class="font-display text-xl sm:text-2xl text-ink dark:text-silk leading-snug group-hover:text-terra dark:group-hover:text-terra-light group-has-[:focus-visible]:text-terra dark:group-has-[:focus-visible]:text-terra-light transition-colors duration-150 text-balance">
           <a href={`/posts/${slug}/`}>
             <span class="absolute inset-0 z-0" aria-hidden="true"></span>
             {title}
