@@ -42,8 +42,8 @@
   --font-display: 'Yeseva One', Georgia, serif;
   --font-body: 'Libron', Georgia, serif;
   --font-mono: 'Fira Code', Menlo, monospace;
-  --font-hand: 'Kavivanar', cursive;
-  --font-hand-display: 'Yatra One', cursive;
+  --font-hand: 'Kavivanar', 'Libron', Georgia, serif;
+  --font-hand-display: 'Yatra One', 'Yeseva One', Georgia, serif;
 }
 
 @import 'tailwindcss';
