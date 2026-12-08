@@ -17,6 +17,8 @@
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/outfit": "^5.0.20",
     "@fontsource/fira-code": "^5.0.18",
+    "@fontsource/kavivanar": "^5.3.1",
+    "@fontsource/yatra-one": "^5.3.1",
     "@fontsource/yeseva-one": "^5.0.8",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.3.1",
