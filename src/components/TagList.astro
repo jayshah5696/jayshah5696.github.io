@@ -14,7 +14,7 @@ const remainingCount = max && tags.length > max ? tags.length - max : 0;
 ---
 
 {tags.length > 0 && (
-  <div class="flex flex-wrap items-center gap-1.5">
+  <div class="flex flex-wrap items-center gap-1.5" data-pagefind-ignore>
     {displayTags.map((tag) => {
       const slug = normalizeTagSlug(tag);
       const indicator = getTagIndicator(tag);

@@ -1,12 +1,12 @@
 ---
-title: "Beyond the Hype- Practical Strategies for Implementing Superior RAG"
+title: "Beyond the Hype: Practical Strategies for Implementing Superior RAG"
 date: 2024-09-03
 image: /assets/images/rag-llm.webp
 tags:
   - gen-ai
   - llm
   - rag
-description: Practical strategies for implementing and optimizing Retrieval Augmented Generation (RAG) in LLM systems.
+description: "How to evaluate a RAG system, grow it from a simple pipeline to a sophisticated one, and fix the failures that most often derail it."
 ---
 
 <img src="/assets/images/rag-llm.webp" alt="applied-rag" width="450" height="450" style="display: block; margin-left: auto; margin-right: auto;"/>

@@ -48,19 +48,19 @@ const showToc = sections.length > 2;
     <div id="reading-progress-bar" class="h-full w-0 bg-terra dark:bg-terra-light"></div>
   </div>
 
-  <article>
+  <article data-pagefind-meta="kind:Essay">
     <header class="reveal mb-10 sm:mb-12">
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums mb-4 sm:mb-5">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums mb-4 sm:mb-5" data-pagefind-ignore>
         <span class="whitespace-nowrap"><FormattedDate date={date} /></span>
         <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
         <span class="whitespace-nowrap">{stats.text}</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk leading-tight text-balance carved-heading">
+      <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk leading-tight text-balance carved-heading" data-pagefind-weight="10">
         {title}
       </h1>
 
-      <p class="mt-6 text-lg text-ink-light dark:text-silk-muted leading-relaxed text-pretty">
+      <p class="mt-6 text-lg text-ink-light dark:text-silk-muted leading-relaxed text-pretty" data-pagefind-weight="6">
         {description}
       </p>
 
@@ -97,7 +97,7 @@ const showToc = sections.length > 2;
 
     {showToc && <CodexScrubber headings={sections} variant="inline" />}
 
-    <div class="prose prose-kolam dark:prose-invert prose-lg max-w-none">
+    <div class="prose prose-kolam dark:prose-invert prose-lg max-w-none" data-pagefind-weight="2">
       <slot />
     </div>
 
@@ -109,7 +109,7 @@ const showToc = sections.length > 2;
 
       <!-- Prev / Next navigation (Architectural Hairline Lattice) -->
       {(prevPost || nextPost) && (
-        <nav class="vav-lattice grid grid-cols-1 sm:grid-cols-2 mb-8" aria-label="Post navigation">
+        <nav class="vav-lattice grid grid-cols-1 sm:grid-cols-2 mb-8" aria-label="Post navigation" data-pagefind-ignore>
           {prevPost ? (
             <a
               href={`/posts/${prevPost.slug}/`}

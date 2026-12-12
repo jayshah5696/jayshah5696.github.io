@@ -4,7 +4,7 @@ import SocialIcon from './SocialIcon.astro';
 import BrandEmblem from './BrandEmblem.astro';
 
 const currentPath = Astro.url.pathname;
-const inlineNavItems = NAV_ITEMS.filter((n) => ['Blog', 'Projects', 'About'].includes(n.label));
+const inlineNavItems = NAV_ITEMS.filter((n) => ['Blog', 'Projects', 'Reads', 'About'].includes(n.label));
 
 function isNavActive(href: string): boolean {
   if (href.startsWith('http')) return false;
@@ -21,7 +21,8 @@ function isNavActive(href: string): boolean {
   <div class="flex items-center justify-between px-4 h-14">
     <a href="/" class="group flex items-center gap-2.5" aria-label={`${SITE_TITLE} Home`}>
       <BrandEmblem size="sm" />
-      <span class="font-body font-bold text-sm text-ink dark:text-silk group-hover:text-terra dark:group-hover:text-terra-light transition-colors duration-150 tracking-tight inline">{SITE_TITLE}</span>
+      {/* Below 420px the four quick links need the room; the emblem alone still links home. */}
+      <span class="font-body font-bold text-sm text-ink dark:text-silk group-hover:text-terra dark:group-hover:text-terra-light transition-colors duration-150 tracking-tight hidden min-[420px]:inline">{SITE_TITLE}</span>
     </a>
 
     <div class="flex items-center gap-2.5 sm:gap-3.5">

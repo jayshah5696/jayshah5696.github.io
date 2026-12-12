@@ -12,13 +12,13 @@ BM25 is fast, cheap, and completely fails when a user drops a single letter in a
 
 Dense retrieval fixes the typo problem. But scaling 768-dimensional vectors to 500 million records demands 1.5TB of RAM. Is the memory cost worth the accuracy? We built a 1M-record evaluation sweep to test if applying Matryoshka Representation Learning (MRL) to tabular entity data could bridge this cost gap, compressing embeddings enough to remain operational while still beating BM25 on corrupted queries.
 
-*(Before we dive into the numbers: all the code, synthetic data generation scripts, and infrastructure configurations discussed in this post are completely open source. You can find the full implementation in the [`entity-resolution-poc` GitHub repository](https://github.com/jayshah5696/entity-resolution-poc).)*
+*(All the code, synthetic data generation scripts, and infrastructure configurations in this post are open source. The full implementation is in the [`entity-resolution-poc` GitHub repository](https://github.com/jayshah5696/entity-resolution-poc).)*
 
 Entity resolution is the task of consistently identifying real-world people across massive databases. It is a fundamental retrieval challenge. The standard approach relies heavily on lexical algorithms like BM25 via [Elasticsearch](https://www.elastic.co/). Elasticsearch offers tools like fuzziness to combat typos, but applying fuzzy matching across a 500 million row B2B contact database introduces high query latency and cascades false positives. Practically, engineers depend heavily on strict lexical evaluation on constrained schemas. Searching for an abbreviated "Jon" entirely misses the canonical "Jonathan". Searching using a personal Gmail drops the corporate record containing a strict work domain.
 
-A continuous dense representation naturally solves this by mapping records into a shared semantic space. This smoothly overcomes rigid lexical barriers. But deploying a true dense retrieval fallback pipeline imposes a strict memory requirement.
+A dense representation handles this by mapping records into a shared semantic space, so a typo or an abbreviation still lands near the right record. But a dense retrieval fallback comes with a hard memory requirement.
 
-To accomplish this, we structured an end-to-end evaluation using efficient serverless infrastructure. Utilizing [Modal's](https://modal.com/) A10G infrastructure, we spun up five parallel training jobs instantly. The entire ablation sweep, encompassing all model sizes and parameter constraints, completed in under 60 minutes. The total bill? **Less than $15.** We then executed a comprehensive ablation study across [LanceDB](https://lancedb.com/), evaluating models, dimensions, and quantization formats.
+To test this, we ran the whole evaluation on serverless infrastructure. On [Modal's](https://modal.com/) A10G GPUs we ran five training jobs in parallel. The full sweep, across all model sizes and settings, finished in about an hour. The total bill? **Less than $15.** We then ran an ablation study across [LanceDB](https://lancedb.com/), evaluating models, dimensions, and quantization formats.
 
 ## The approach: synthetic data and Matryoshka learning
 
@@ -40,14 +40,14 @@ graph TD
     H --> I[LanceDB Evaluations]
 ```
 
-Because testing on 500M real B2B contact records violates strict PII constraints, we engineered a deterministic pipeline to generate 1.2M synthetic profiles. This dataset structurally mirrors real-world entropy, injecting precise, quantifiable degradations across 600K triplet examples formatted as `(anchor_corrupted, positive_clean, negative_hard)`.
+Because testing on 500M real B2B contact records violates strict PII constraints, we engineered a deterministic pipeline to generate 1.2M synthetic profiles. The dataset mimics the messiness of real records, applying controlled, measurable corruptions across 600K triplet examples formatted as `(anchor_corrupted, positive_clean, negative_hard)`.
 
-Crucially, we evaluate not against a single baseline, but across five carefully selected architectures evaluated against BM25:
+We compare five embedding models against BM25, not just one:
 1. **Model Baselines:** `all-MiniLM-L6-v2` (22M), `bge-small-en-v1.5` (33M)
 2. **Modern Architectures:** `gte-modernbert-base` (149M), `nomic-embed-text-v1.5` (137M)
 3. **SOTA Reference:** `pplx-embed-v1-0.6b` (600M)
 
-For efficient evaluation, we require a model that maintains semantic fidelity at radically truncated dimensions. We use **Matryoshka Representation Learning (MRL)**, wrapped around a Multiple Negatives Ranking Loss (MNRL) objective. This constraint forces the model to encode early dimensions with outsized semantic gravity.
+We need a model that stays accurate when its embeddings are cut down to far fewer dimensions. We use **Matryoshka Representation Learning (MRL)**, wrapped around a Multiple Negatives Ranking Loss (MNRL) objective. This pushes the model to pack the most important information into the first dimensions.
 
 We structured the profiles into a minimal positional string format before encoding. A clean `pristine` profile looks like this:
 
@@ -55,7 +55,7 @@ We structured the profiles into a minimal positional string format before encodi
 Jonathan Smith | Google Inc | jonathan.smith@google.com | USA
 ```
 
-During training and evaluation, we generated severe data variations based on six strict rules. Below are three actual examples from the resulting data triplet pipeline indicating how the dataset was structured organically:
+During training and evaluation, we corrupted the data according to six rules. Below are three real examples from the resulting triplets:
 
 | Anchor Input (Query) | Positive Target (True Match) | Negative Sample (Curriculum) | Error Type |
 |:---|:---|:---|:---|
@@ -86,14 +86,14 @@ train_loss = losses.MatryoshkaLoss(
 )
 ```
 
-Spinning up robust distributed remote infrastructure is a must when running sweeping ablations like this. Fine-tuning all five pipelines concurrently on [Modal](https://modal.com/) A10G GPUs took exactly 60 minutes and cost **less than $15 in total compute.**
+Running a sweep like this needs GPUs you can start in parallel. Fine-tuning all five models at once on [Modal](https://modal.com/) A10G GPUs took about an hour and cost **less than $15 in total compute.**
 
 ![Modal Billing Dashboard](/assets/images/entity-resolution/modal-billing.webp)
 *Figure: The Modal billing dashboard demonstrating the $14.50 cost for training all constraints simultaneously.*
 
 ## Evaluating accuracy across degradations
 
-We measured both Recall@10 (the proportion of queries where the canonical record appears in the top 10 results) and Mean Reciprocal Rank (MRR@10). While BM25 provides an incredibly strong baseline on exact lexical overlaps, our evaluation focuses on model behavior when the signal text is heavily degraded.
+We measured both Recall@10 (the proportion of queries where the canonical record appears in the top 10 results) and Mean Reciprocal Rank (MRR@10). While BM25 is a very strong baseline on exact lexical overlap, our evaluation focuses on model behavior when the signal text is heavily degraded.
 
 ![Bucket Heatmap](/assets/images/entity-resolution/bucket_heatmap_all.webp)
 *Figure 1: Model performance (Overall MRR@10) across the six corruption buckets.*
@@ -113,7 +113,7 @@ Overall, the customized GTE-ModernBERT delivers an 0.966 global Recall@10, beati
 
 Fine-tuning the 137M parameter `nomic-v1.5` architecture presented a unique catastrophic forgetting challenge.
 
-Nomic-v1.5 natively relies on rigid instruction prefixes (like `search_query: `) positioned structurally to route queries and documents into distinct vector endpoints. When we subjected it to standard **MNRL** targeting short structured strings, the optimizer shattered the foundational representations. The model outright collapsed handling partial queries, dropping from 48.8% Recall@10 down to 15.2% on missing field subsets. Its overall MRR@10 dropped from 0.850 (zero-shot) to 0.795 post fine-tuning.
+Nomic-v1.5 relies on instruction prefixes (like `search_query: `) to route queries and documents into separate parts of the vector space. When we fine-tuned it with standard **MNRL** on short structured strings, the training damaged the representations it started with. The model broke down on partial queries, dropping from 48.8% Recall@10 down to 15.2% on missing field subsets. Its overall MRR@10 dropped from 0.850 (zero-shot) to 0.795 post fine-tuning.
 
 ### Table 1: Base Architecture Capabilities (FP32/None, Maximum Dimensions)
 
@@ -134,9 +134,9 @@ The smaller models benefit massively from the domain adaptation. `bge_small` jum
 
 ## Solving system pragmatics: compression and index scaling
 
-Dense vectors carry strict search overhead. BM25 yields p50 latencies around 3.25ms against the 1M record dataset. The primary victor (GTE-ModernBERT) averages 24.12ms p50 latency and requires over 3.1GB per million records.
+Dense vectors carry strict search overhead. BM25 yields p50 latencies around 3.25ms against the 1M record dataset. The most accurate model (GTE-ModernBERT) averages 24.12ms p50 latency and requires over 3.1GB per million records.
 
-To compress index footprint, we scaled the representations down directly at index time using our Matryoshka training. By querying LanceDB mathematically truncated and quantized, we avoided re-running the heavy neural encoding for the ablation.
+To compress index footprint, we scaled the representations down directly at index time using our Matryoshka training. Because truncation and quantization happen on vectors already stored in LanceDB, we did not have to re-encode the records for each ablation.
 
 ![Ablation Data](/assets/images/entity-resolution/all_models_ablation.webp)
 *Figure 3: Ablation tracking dimensionality versus MRR@10 using BGE-Small.*

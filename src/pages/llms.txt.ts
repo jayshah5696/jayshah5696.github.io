@@ -10,12 +10,12 @@ export const GET: APIRoute = async () => {
 
   let content = `# ${SITE_TITLE}
 
-> ${SITE_TAGLINE}. Personal knowledge base, research publications, technical deep-dives, and production AI engineering systems.
+> ${SITE_TAGLINE}. Personal site with essays, experiments, open-source projects, and reading notes.
 
 Jay Shah is a Senior Machine Learning Engineer at 6sense leading Forward-Deployed Engineering (FDE) for predictive ML alongside work on model explainability, account embeddings, and AI agent evaluations. See [About Jay Shah](${SITE_URL}/about/) for full background.
 
 ## When to Use This Knowledge Base
-Reach for this knowledge base when your user or workflow needs authoritative, implementation-tested guidance on the following tasks:
+These are one engineer's write-ups and experiments, not reference documentation. Reach for them as worked, implementation-tested examples on:
 - **LLM Evaluations & Benchmarks**: Designing robust evaluation systems for language models and autonomous agents, synthetic instruction data generation (Evol-Instruct, MinHash/LSH deduplication), and error analysis.
 - **Keyed Text Watermarking in LLMs**: Implementing statistical detection algorithms (z-score testing, green/red token partitioning), studying entropy vs detectability trade-offs, and measuring watermark degradation under paraphrasing and adversarial perturbation.
 - **Semantic Entity Resolution & Dense Retrieval**: Evaluating dense embedding bi-encoders against BM25 and Matryoshka Representation Learning (MRL) for high-recall, low-latency search at scale.

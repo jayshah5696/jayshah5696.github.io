@@ -1,12 +1,12 @@
 ---
-title: "Concept to Code - Deploying ColBERT with RAGatouille on Modal Labs in Minutes"
+title: "Concept to Code: Deploying ColBERT with RAGatouille on Modal Labs in Minutes"
 date: 2024-09-07
 image: /assets/images/ragatouille.webp
 tags:
   - gen-ai
   - llm
   - rag
-description: Practical way of using colbert with ragatouille on modal labs
+description: "A hands-on walkthrough of building and querying a ColBERT index with RAGatouille, deployed on Modal."
 ---
 
 Hello Everyone,

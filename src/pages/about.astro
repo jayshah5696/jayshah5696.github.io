@@ -32,21 +32,18 @@ const CAREER_ITEMS: TimelineItem[] = [
   },
 ];
 
-const RECOGNITION = [
+interface LedgerItem {
+  title: string;
+  meta: string;
+  url?: string;
+}
+
+// Both ledgers run newest first.
+const RECOGNITION: LedgerItem[] = [
   {
     title: 'Winner, Ragathon by LlamaIndex (StreamLens)',
     meta: '2024',
     url: 'https://github.com/rohrao/llamaindex_RAGathon',
-  },
-  {
-    title: 'Calculating energy loss during an outage',
-    meta: 'US12066472B2 · Granted 2024',
-    url: 'https://patents.google.com/patent/US12066472B2/en',
-  },
-  {
-    title: 'Predicting energy production for energy generating assets',
-    meta: 'US20230214703A1',
-    url: 'https://patents.google.com/patent/US20230214703A1/en',
   },
   {
     title: 'Outstanding Master of Science Student, Texas A&M',
@@ -56,11 +53,29 @@ const RECOGNITION = [
     title: '2nd Runner-up, Texas Datathon by Citadel',
     meta: '2018',
   },
+];
+
+const PATENTS: LedgerItem[] = [
+  {
+    title: 'Calculating energy loss during an outage',
+    meta: 'US12066472B2 · Granted 2024',
+    url: 'https://patents.google.com/patent/US12066472B2/en',
+  },
+  {
+    title: 'Predicting energy production for energy generating assets',
+    meta: 'US20230214703A1 · Published 2023',
+    url: 'https://patents.google.com/patent/US20230214703A1/en',
+  },
   {
     title: 'Dimension measurement using image processing for defect separation',
-    meta: 'IN201721044402',
+    meta: 'IN201721044402 · Filed 2017',
     url: 'https://patents.google.com/patent/IN201721044402A/en',
   },
+];
+
+const LEDGERS = [
+  { id: 'recognition-heading', heading: 'Recognition', items: RECOGNITION },
+  { id: 'patents-heading', heading: 'Patents', items: PATENTS },
 ];
 ---
 
@@ -70,7 +85,7 @@ const RECOGNITION = [
   description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations."
   jsonLdType="ProfilePage"
 >
-  <article class="max-w-[65ch]">
+  <article>
     <!-- Warm Editorial Header with Larger Portrait & Kinetic Identity Line -->
     <header class="reveal mb-14" style="--index: 0;">
       <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-7">
@@ -157,16 +172,17 @@ const RECOGNITION = [
       <StepwellTimeline items={CAREER_ITEMS} />
     </section>
 
-    <section aria-labelledby="recognition-heading" class="reveal mt-16" style="--index: 3;">
+    {LEDGERS.map((ledger, ledgerIndex) => (
+    <section aria-labelledby={ledger.id} class="reveal mt-16" style={`--index: ${3 + ledgerIndex};`}>
       <div class="flex items-center gap-3 mb-4">
         <div class="kolam-diamond-node relative static! ml-[5.5px] size-3 shrink-0" aria-hidden="true" />
-        <h2 id="recognition-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          Recognition &amp; Patents
+        <h2 id={ledger.id} class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
+          {ledger.heading}
         </h2>
       </div>
 
       <ul class="border-t border-terra/15 dark:border-gold/15">
-        {RECOGNITION.map((item, i) => (
+        {ledger.items.map((item, i) => (
           <li class="vav-row-hover py-4 px-2 -mx-2 border-b border-terra/15 dark:border-gold/15 last:border-b-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
             <div class="flex items-baseline gap-3.5 min-w-0">
               <span class="font-mono text-[11px] text-ink-faint/80 dark:text-silk-faint/75 tabular-nums shrink-0 w-5">
@@ -194,6 +210,7 @@ const RECOGNITION = [
         ))}
       </ul>
     </section>
+    ))}
 
     <KolamDivider class="mt-20" />
   </article>
@@ -225,11 +242,13 @@ const RECOGNITION = [
       opacity: 0;
       transform: translateY(55%);
     }
-    5%, 22% {
+    /* Each slot owns 25% of the cycle (3s of 12s) and leaves over 25-30%, while the next
+       slot enters over its own 0-5%, so the line is never empty between phrases. */
+    5%, 25% {
       opacity: 1;
       transform: translateY(0%);
     }
-    27%, 100% {
+    30%, 100% {
       opacity: 0;
       transform: translateY(-55%);
     }

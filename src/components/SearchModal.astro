@@ -85,9 +85,12 @@
         container.dataset.initialized = 'true';
         new window.PagefindUI({
           element: '#search-container',
-          showSubResults: true,
+          showSubResults: false,
           showImages: false,
           autofocus: true,
+          excerptLength: 24,
+          // Long essays should not lose to one-paragraph reading notes on the same term.
+          ranking: { pageLength: 0.35, termFrequency: 1.2 },
         });
         setTimeout(function() {
           var input = document.querySelector('#search-container input');
@@ -194,7 +197,7 @@
 </script>
 
 <style is:global>
-  /* Pagefind theme overrides */
+  /* Pagefind theme: the modal uses the same paper, ink, and type as the rest of the site. */
   .pagefind-ui {
     --pagefind-ui-scale: 0.9;
     --pagefind-ui-primary: #a34824;
@@ -203,8 +206,8 @@
     --pagefind-ui-border: #e8dbc0;
     --pagefind-ui-tag: #f5edd8;
     --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 8px;
-    --pagefind-ui-font: 'Outfit', system-ui, sans-serif;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: 'Libron', Georgia, serif;
   }
   .dark .pagefind-ui {
     --pagefind-ui-primary: #e07a4f;
@@ -216,5 +219,100 @@
   .pagefind-ui .pagefind-ui__search-input {
     font-family: 'Fira Code', monospace;
     font-size: 14px;
+    font-weight: 400;
+    border-color: #e8dbc0;
+    background-color: #fdf9f1;
+  }
+  .pagefind-ui .pagefind-ui__search-input:focus {
+    outline: 2px solid #a34824;
+    outline-offset: 1px;
+  }
+  .dark .pagefind-ui .pagefind-ui__search-input {
+    border-color: #2a2438;
+    background-color: #1e1928;
+  }
+  .dark .pagefind-ui .pagefind-ui__search-input:focus {
+    outline-color: #e07a4f;
+  }
+  .pagefind-ui .pagefind-ui__search-clear {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    background-color: transparent !important;
+    color: #665c4b;
+  }
+  .dark .pagefind-ui .pagefind-ui__search-clear {
+    color: #a89e8e;
+  }
+  .pagefind-ui .pagefind-ui__message {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    color: #665c4b;
+  }
+  .dark .pagefind-ui .pagefind-ui__message {
+    color: #a89e8e;
+  }
+  .pagefind-ui .pagefind-ui__result {
+    padding-block: 18px;
+    border-top-color: rgba(163, 72, 36, 0.15);
+  }
+  .dark .pagefind-ui .pagefind-ui__result {
+    border-top-color: rgba(232, 196, 98, 0.15);
+  }
+  .pagefind-ui .pagefind-ui__result-title {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .pagefind-ui .pagefind-ui__result-link {
+    color: #2c2416;
+    text-decoration: none;
+  }
+  .pagefind-ui .pagefind-ui__result-link:hover,
+  .pagefind-ui .pagefind-ui__result-link:focus-visible {
+    color: #a34824;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dark .pagefind-ui .pagefind-ui__result-link {
+    color: #e8e0d4;
+  }
+  .dark .pagefind-ui .pagefind-ui__result-link:hover,
+  .dark .pagefind-ui .pagefind-ui__result-link:focus-visible {
+    color: #e07a4f;
+  }
+  .pagefind-ui .pagefind-ui__result-excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #524735;
+  }
+  .dark .pagefind-ui .pagefind-ui__result-excerpt {
+    color: #a89e8e;
+  }
+  /* Matched terms: a turmeric wash instead of the browser's default yellow.
+     Pagefind ships `mark { all: revert }`, so these need !important to apply. */
+  .pagefind-ui .pagefind-ui__result mark {
+    background-color: rgba(212, 168, 67, 0.32) !important;
+    color: inherit !important;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+  .dark .pagefind-ui .pagefind-ui__result mark {
+    background-color: rgba(232, 196, 98, 0.24) !important;
+  }
+  .pagefind-ui .pagefind-ui__result-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: #665c4b;
+    border-radius: 3px;
+  }
+  .dark .pagefind-ui .pagefind-ui__result-tag {
+    color: #a89e8e;
+  }
+  .pagefind-ui .pagefind-ui__button {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    background-color: transparent;
   }
 </style>

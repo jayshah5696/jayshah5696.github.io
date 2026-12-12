@@ -31,14 +31,14 @@ projects.forEach((project) => {
 const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout title="Tags" backdrop={BACKDROPS.tags} description="Browse all topics: AI, LLMs, RAG, developer tools, machine learning, and personal essays.">
+<BaseLayout title="Tags" searchable={false} backdrop={BACKDROPS.tags} description="Browse all topics: AI, LLMs, RAG, developer tools, machine learning, and personal essays.">
   <header class="reveal mb-12">
-    <div class="flex items-baseline justify-between gap-4 flex-wrap">
+    <div class="flex items-baseline gap-3.5 flex-wrap">
       <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
         Tags
       </h1>
       <span class="font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
-        {sortedTags.length}
+        {sortedTags.length} tags
       </span>
     </div>
   </header>

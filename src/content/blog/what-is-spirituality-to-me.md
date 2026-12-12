@@ -5,7 +5,7 @@ image: /assets/images/Spirituality.webp
 tags:
   - spiritual
   - personal
-description: Spiritual Journey
+description: "My first post: three years of daily meditation, how it started, and what it changed in me."
 ---
 
 <img src="/assets/images/Spirituality.webp" alt="Spirituality" width="300" height="300" style="display: block; margin-left: auto; margin-right: auto;"/>

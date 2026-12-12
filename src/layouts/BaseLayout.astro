@@ -6,7 +6,7 @@ import MobileNav from '../components/MobileNav.astro';
 import SearchModal from '../components/SearchModal.astro';
 import JsonLd from '../components/JsonLd.astro';
 import type { Backdrop } from '../utils/backdrops';
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_AUTHOR, SOCIAL_LINKS } from '../consts';
+import { SITE_TITLE, SITE_HOME_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_AUTHOR, SOCIAL_LINKS } from '../consts';
 
 interface Props {
   title?: string;
@@ -20,6 +20,8 @@ interface Props {
   includeDefaultJsonLd?: boolean;
   /** Halftone print shown behind the page header, fading into the paper. Pick one from utils/backdrops. */
   backdrop?: Backdrop;
+  /** Index this page in site search. Turn off on listing pages, whose entries have their own pages. */
+  searchable?: boolean;
 }
 
 const {
@@ -33,9 +35,14 @@ const {
   tags,
   includeDefaultJsonLd = true,
   backdrop,
+  searchable = true,
 } = Astro.props;
 
-const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_HOME_TITLE;
+const isArticle = jsonLdType === 'BlogPosting';
+// Social cards: posts use their own hero image; every other page shares one 1200x630 card.
+// The card is a JPEG because several link-preview crawlers still skip WebP.
+const socialImage = new URL(image || '/assets/images/og/default.jpg', SITE_URL);
 const canonicalURL = new URL(Astro.url.pathname, SITE_URL);
 const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
   ? new URL('/index.md', SITE_URL)
@@ -60,20 +67,24 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
     <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
 
     <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    {isArticle && date && <meta property="article:published_time" content={date.toISOString()} />}
+    {isArticle && <meta property="article:author" content={SITE_AUTHOR} />}
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.url} />
-    <meta property="og:image" content={new URL(image || '/assets/images/profile.webp', SITE_URL)} />
+    <meta property="og:image" content={socialImage} />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
 
     <!-- Twitter -->
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@jayjshah" />
     <meta name="twitter:creator" content="@jayjshah" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image || '/assets/images/profile.webp', SITE_URL)} />
+    <meta name="twitter:image" content={socialImage} />
 
     <!-- Discovery & Content Negotiation Alternates -->
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
@@ -135,13 +146,13 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
         <div class="page-backdrop" aria-hidden="true" transition:name="page-backdrop" transition:animate="initial">
           <picture>
             <source media="(max-width: 640px)" srcset={backdrop.src.replace(/\.webp$/, '-640.webp')} />
-            <img src={backdrop.src} alt="" width="1000" height="400" loading="lazy" decoding="async" style={`object-position: 50% ${backdrop.focus}%`} />
+            <img src={backdrop.src} alt="" width="1000" height="400" loading="eager" fetchpriority="high" decoding="async" style={`object-position: 50% ${backdrop.focus}%`} />
           </picture>
         </div>
       )}
       <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
         <div class="w-full max-w-[700px] min-w-0 flex flex-col">
-          <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body>
+          <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body={searchable ? '' : undefined}>
             <slot />
           </main>
           <footer

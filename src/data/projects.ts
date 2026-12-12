@@ -1,6 +1,8 @@
 export interface Project {
   title: string;
   script?: string;
+  /** Plain-English meaning of an Indic project name, shown beside the title. */
+  gloss?: string;
   summary: string;
   description: string;
   url: string;
@@ -18,6 +20,7 @@ export const projects: Project[] = [
   {
     title: 'Sangam (संगम)',
     script: 'संगम',
+    gloss: 'confluence',
     summary: 'Self-hosted document workspace shared by humans and AI agents.',
     description: 'A single-user, self-hosted document workspace where a human and identified AI agents work with ordinary files through the same revision-aware API.',
     url: 'https://github.com/jayshah5696/sangam',
@@ -33,6 +36,7 @@ export const projects: Project[] = [
   {
     title: 'Medha (मेधा) IDE',
     script: 'मेधा',
+    gloss: 'intellect',
     summary: 'Local-first SQL IDE for flat files with semantic query generation.',
     description: 'A local-first SQL IDE for flat files that combines DuckDB, FastAPI, Vite, and LangGraph for semantic query generation.',
     url: 'https://github.com/jayshah5696/medha',
@@ -41,6 +45,7 @@ export const projects: Project[] = [
   {
     title: 'Arka (अर्क)',
     script: 'अर्क',
+    gloss: 'essence',
     summary: 'Config-driven synthetic data pipeline with deduplication and checkpoints.',
     description: 'A config-driven pipeline for generating and filtering fine-tuning data with multi-source ingestion, Evol-Instruct, MinHash and LSH deduplication, and SQLite checkpoints.',
     url: 'https://github.com/jayshah5696/arka',
@@ -70,6 +75,7 @@ export const projects: Project[] = [
   {
     title: 'Pravāha: AI Search Engine',
     script: 'प्रवाह',
+    gloss: 'flow',
     summary: 'Local search assistant combining web, document retrieval, and ranking.',
     description: 'A local search assistant that combines web search, document retrieval, agent tools, and language models with specialized ranking and chunking.',
     url: 'https://github.com/jayshah5696/pravah',
@@ -85,7 +91,7 @@ export const projects: Project[] = [
   },
   {
     title: 'StreamLens',
-    summary: 'Multi-model RAG over autonomous vehicle video streams.',
+    summary: 'Multi-model RAG over autonomous vehicle video streams. Winner, LlamaIndex RAG-a-thon 2024.',
     description: 'A multi-model retrieval-augmented system for interacting with autonomous-vehicle video streams, built for the LlamaIndex RAG-a-thon.',
     url: 'https://github.com/rohrao/llamaindex_RAGathon',
     tags: ['RAG', 'LLAMAINDEX', 'VIDEO'],

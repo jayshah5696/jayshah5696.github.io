@@ -722,6 +722,11 @@
   .dark & :is(main > header, main > * > header, aside:not(main aside)) {
     text-shadow: 0 0 6px #15111e, 0 0 14px #15111e, 0 0 24px rgba(21, 17, 30, 0.9);
   }
+  /* Short backdrops (posts, reads, utility pages) put small mono meta above the title, so content
+     starts just under the print instead of inside its faded band, where 12px text was hard to read. */
+  [data-backdrop='short'] & {
+    padding-top: calc(var(--backdrop-ratio) * 100%) !important;
+  }
 }
 
 /* Backdrop crossfade between pages: the old print fades out while the next one fades in.
@@ -1511,6 +1516,10 @@
   html.dark pre.astro-code {
     background-color: #1e1928 !important;
   }
+  /* github-dark renders comments in #6A737D, which is 3:1 on the night-800 code surface. Lift to AA. */
+  html.dark pre.astro-code span[style*='--shiki-dark:#6A737D'] {
+    color: #9ba3ad !important;
+  }
 
   html:not(.dark) pre.astro-code,
   html:not(.dark) pre.astro-code span {
@@ -1674,3 +1683,27 @@
     content: '';
   }
 }
+
+/* Wide tables: an edge shadow shows there is more to scroll, and the box takes a visible focus ring. */
+.prose .table-scroll {
+  background:
+    linear-gradient(to right, #fdf9f1 30%, rgba(253, 249, 241, 0)) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, #fdf9f1 30%, rgba(253, 249, 241, 0)) right center / 28px 100% no-repeat local,
+    linear-gradient(to right, rgba(44, 36, 22, 0.14), rgba(44, 36, 22, 0)) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(44, 36, 22, 0.14), rgba(44, 36, 22, 0)) right center / 12px 100% no-repeat scroll;
+}
+.dark .prose .table-scroll {
+  background:
+    linear-gradient(to right, #15111e 30%, rgba(21, 17, 30, 0)) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, #15111e 30%, rgba(21, 17, 30, 0)) right center / 28px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) right center / 12px 100% no-repeat scroll;
+}
+.prose .table-scroll:focus-visible {
+  outline: 2px solid #a34824;
+  outline-offset: 2px;
+}
+.dark .prose .table-scroll:focus-visible {
+  outline-color: #e07a4f;
+}
+
