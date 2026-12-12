@@ -18,7 +18,7 @@
 
 ## Hard Invariants
 - Zero UI frameworks (no React/Vue/Svelte) — prefer Astro zero-JS or minimal inline scripts.
-- Image assets must be WebP under `public/assets/images/`.
+- Image assets must be WebP under `public/assets/images/`. One exception: the shared social card `public/assets/images/og/default.jpg` is a JPEG, because several link-preview crawlers skip WebP.
 - Tag color and categorization logic lives strictly in `src/utils/tags.ts` — do not duplicate.
 - Keep SVG borders authentic via CSS data URIs — no unicode border hacks.
 

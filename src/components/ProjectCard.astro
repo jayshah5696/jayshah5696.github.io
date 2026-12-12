@@ -4,6 +4,7 @@ import { getTagDotClass } from '../utils/tags';
 interface Props {
   title: string;
   script?: string;
+  gloss?: string;
   summary?: string;
   description: string;
   url: string;
@@ -16,6 +17,7 @@ interface Props {
 const {
   title,
   script,
+  gloss,
   summary,
   description,
   url,
@@ -51,7 +53,7 @@ if (url.includes('huggingface.co')) {
     className,
   ]}
 >
-  <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+  <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 sm:mb-5" data-pagefind-ignore>
     <span class="inline-flex items-center gap-2 font-mono text-[11px] text-ink-faint dark:text-silk-faint tabular-nums">
       <span class:list={['size-1.5 rounded-full shrink-0 opacity-85 group-hover:opacity-100 transition-opacity duration-150', dotClass]} aria-hidden="true" />
       <span>{indexLabel}</span>
@@ -74,6 +76,11 @@ if (url.includes('huggingface.co')) {
         <span class="absolute inset-0 z-0" aria-hidden="true"></span>
         {cleanTitle}
       </a>
+      {gloss && (
+        <span class="ml-1.5 font-mono font-normal text-[11px] text-ink-faint dark:text-silk-faint">
+          <span class="sr-only">, meaning </span>{gloss}
+        </span>
+      )}
     </HeadingTag>
 
     <p class="mt-2 font-body text-sm text-ink-muted dark:text-silk-muted leading-relaxed text-pretty max-w-[34ch]">

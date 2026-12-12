@@ -61,9 +61,9 @@ const showToc = sections.length > 2;
     <div id="reading-progress-bar" class="h-full w-0 bg-terra dark:bg-terra-light"></div>
   </div>
 
-  <article class="vav-interactive-root w-full min-w-0 py-2">
+  <article class="vav-interactive-root w-full min-w-0 py-2" data-pagefind-meta="kind:Essay">
     <header class="mb-10">
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums mb-4">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums mb-4" data-pagefind-ignore>
         <span class="whitespace-nowrap"><FormattedDate date={date} /></span>
         <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
         <span class="whitespace-nowrap">{stats.text}</span>
@@ -71,11 +71,11 @@ const showToc = sections.length > 2;
         <span class="whitespace-nowrap">Interactive article</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl text-ink dark:text-silk leading-tight carved-heading mb-6">
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl text-ink dark:text-silk leading-tight carved-heading mb-6" data-pagefind-weight="10">
         {title}
       </h1>
 
-      <p class="text-lg text-ink-light dark:text-silk-muted leading-relaxed mb-6 text-pretty">
+      <p class="text-lg text-ink-light dark:text-silk-muted leading-relaxed mb-6 text-pretty" data-pagefind-weight="6">
         {description}
       </p>
 
@@ -112,7 +112,7 @@ const showToc = sections.length > 2;
 
     {showToc && <CodexScrubber headings={sections} variant="inline" />}
 
-    <div class="interactive-content">
+    <div class="interactive-content" data-pagefind-weight="2">
       <slot />
     </div>
 

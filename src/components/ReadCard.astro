@@ -82,9 +82,9 @@ const shortDate = date.toLocaleDateString('en-US', {
             type="button"
             class="read-card-toggle inline-flex items-center gap-1 text-terra dark:text-terra-light hover:underline focus-visible:underline transition-colors duration-150 cursor-pointer py-0.5 -my-0.5"
             aria-expanded={expanded ? 'true' : 'false'}
-            aria-label={expanded ? `Hide notes for ${title}` : `Read notes for ${title}`}
           >
-            <span class="read-card-toggle-label">{expanded ? 'hide note' : 'read note'}</span>
+            {/* The accessible name starts with the visible label, then names the article for screen readers. */}
+            <span class="read-card-toggle-label">{expanded ? 'hide note' : 'read note'}</span><span class="sr-only"> for {title}</span>
             <svg
               class:list={[
                 'read-card-chevron size-3 transition-transform duration-150',

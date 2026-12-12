@@ -47,17 +47,22 @@ const topTopics = Object.entries(tagCounts)
 <BaseLayout
   title="Reads"
   backdrop={BACKDROPS.reads}
+  searchable={false}
   description="Curated papers, articles, and links on AI, ML systems, and engineering with personal notes by Jay Shah."
 >
   <header class="reveal mb-10">
-    <div class="flex items-baseline justify-between gap-4 flex-wrap">
+    <div class="flex items-baseline gap-3.5 flex-wrap">
       <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
         Reads
       </h1>
       <span class="font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
-        {totalLinks}
+        {totalLinks} notes
       </span>
     </div>
+
+    <p class="mt-5 font-body text-base text-ink-light dark:text-silk-muted leading-relaxed max-w-[58ch] text-pretty">
+      Papers and posts I have read, each with a short note on what I took from it.
+    </p>
 
     <!-- Quiet inline topic filter with Vav jewel dots -->
     <nav aria-label="Topics" class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-ink-faint dark:text-silk-faint">

@@ -1,21 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import IndexRow from '../components/IndexRow.astro';
 import { BACKDROPS } from '../utils/backdrops';
+import { getCollection } from 'astro:content';
+
+const recentPosts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+function formatShortMonthYear(date: Date): string {
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
 ---
 
-<BaseLayout title="Page Not Found (404)" backdrop={BACKDROPS.notFound} description="The requested URL was not found on jayshah.dev.">
-  <header class="pb-12 max-w-lg">
+<BaseLayout title="Page Not Found (404)" backdrop={BACKDROPS.notFound} searchable={false} description="The requested URL was not found on jayshah.dev.">
+  <header class="pb-10 max-w-lg">
     <p class="font-mono text-xs text-ink-faint dark:text-silk-faint mb-3 tabular-nums">404</p>
     <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
       Page Not Found
     </h1>
     <p class="mt-5 font-body text-base text-ink-muted dark:text-silk-muted leading-relaxed">
-      This page does not exist on jayshah.dev.
+      This page does not exist on jayshah.dev. It may have moved, or the link may be mistyped.
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
-      <a href="/" class="text-terra dark:text-terra-light hover:underline underline-offset-4">
-        &larr; Home
+    <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs">
+      <button
+        type="button"
+        data-search-trigger
+        class="inline-flex items-center gap-2 px-3 py-2 border border-terra/40 dark:border-terra-light/45 text-terra dark:text-terra-light hover:bg-terra/5 dark:hover:bg-terra-light/10 transition-colors duration-150 cursor-pointer"
+      >
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Search the site</span>
+      </button>
+      <a href="/" class="text-ink-muted dark:text-silk-muted hover:text-terra dark:hover:text-terra-light transition-colors">
+        Home
       </a>
       <a href="/blog/" class="text-ink-muted dark:text-silk-muted hover:text-terra dark:hover:text-terra-light transition-colors">
         Blog
@@ -23,22 +42,45 @@ import { BACKDROPS } from '../utils/backdrops';
       <a href="/projects/" class="text-ink-muted dark:text-silk-muted hover:text-terra dark:hover:text-terra-light transition-colors">
         Projects
       </a>
+      <a href="/reads/" class="text-ink-muted dark:text-silk-muted hover:text-terra dark:hover:text-terra-light transition-colors">
+        Reads
+      </a>
       <a href="/about/" class="text-ink-muted dark:text-silk-muted hover:text-terra dark:hover:text-terra-light transition-colors">
         About
       </a>
     </div>
-
-    <details class="mt-12 font-mono text-xs text-ink-faint dark:text-silk-faint">
-      <summary class="cursor-pointer hover:text-terra dark:hover:text-terra-light transition-colors select-none">
-        Machine-readable endpoints
-      </summary>
-      <ul class="mt-3 space-y-1.5 pl-4">
-        <li><a href="/sitemap-index.xml" class="hover:text-terra dark:hover:text-terra-light">/sitemap-index.xml</a></li>
-        <li><a href="/llms.txt" class="hover:text-terra dark:hover:text-terra-light">/llms.txt</a></li>
-        <li><a href="/openapi.json" class="hover:text-terra dark:hover:text-terra-light">/openapi.json</a></li>
-        <li><a href="/api/posts.json" class="hover:text-terra dark:hover:text-terra-light">/api/posts.json</a></li>
-        <li><a href="/api/docs/" class="hover:text-terra dark:hover:text-terra-light">/api/docs/</a></li>
-      </ul>
-    </details>
   </header>
+
+  <section aria-labelledby="recent-heading">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="kolam-diamond-node relative static! size-3 shrink-0" aria-hidden="true" />
+      <h2 id="recent-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
+        Recent writing
+      </h2>
+    </div>
+    <ul class="border-t border-terra/15 dark:border-gold/15">
+      {recentPosts.map((post, i) => (
+        <IndexRow
+          href={`/posts/${post.id}/`}
+          indexNum={String(i + 1).padStart(2, '0')}
+          title={post.data.title}
+          meta={formatShortMonthYear(post.data.date)}
+          interactive={post.data.interactive}
+        />
+      ))}
+    </ul>
+  </section>
+
+  <details class="mt-12 font-mono text-xs text-ink-faint dark:text-silk-faint">
+    <summary class="cursor-pointer hover:text-terra dark:hover:text-terra-light transition-colors select-none">
+      Machine-readable endpoints
+    </summary>
+    <ul class="mt-3 space-y-1.5 pl-4">
+      <li><a href="/sitemap-index.xml" class="hover:text-terra dark:hover:text-terra-light">/sitemap-index.xml</a></li>
+      <li><a href="/llms.txt" class="hover:text-terra dark:hover:text-terra-light">/llms.txt</a></li>
+      <li><a href="/openapi.json" class="hover:text-terra dark:hover:text-terra-light">/openapi.json</a></li>
+      <li><a href="/api/posts.json" class="hover:text-terra dark:hover:text-terra-light">/api/posts.json</a></li>
+      <li><a href="/api/docs/" class="hover:text-terra dark:hover:text-terra-light">/api/docs/</a></li>
+    </ul>
+  </details>
 </BaseLayout>

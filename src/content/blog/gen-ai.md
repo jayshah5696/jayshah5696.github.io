@@ -5,7 +5,7 @@ image: /assets/images/euphoria-gen-ai.webp
 tags:
   - llm
   - gen-ai
-description: Gen AI and its euphoria
+description: "A 2024 snapshot of the generative AI rush: who is building what, why every product costs $20 a month, and which companies might still be around."
 ---
 
 <img src="/assets/images/euphoria-gen-ai.webp" alt="Gen AI and its euphoria" width="450" height="300" style="display: block; margin-left: auto; margin-right: auto;"/>

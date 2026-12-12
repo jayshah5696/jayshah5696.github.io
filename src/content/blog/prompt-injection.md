@@ -5,7 +5,7 @@ image: /assets/images/prompt-injection.webp
 tags:
   - llm
   - prompt
-description: Prompt Injection and lessons
+description: "Prompt injection explained through chess with hidden moves: what happens when a model meets inputs its training never covered."
 ---
 
 <img src="/assets/images/prompt-injection.webp" alt="prompt-injection" width="300" height="300" style="display: block; margin-left: auto; margin-right: auto;"/>

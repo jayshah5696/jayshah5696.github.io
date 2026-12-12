@@ -1,11 +1,11 @@
 ---
-title: "Hackathons - A Condensed Time for Learning, Building, and Networking"
+title: "Hackathons: A Condensed Time for Learning, Building, and Networking"
 date: 2024-03-25
 image: /assets/images/mistral-hackathon.webp
 tags:
   - gen-ai
   - hackathon
-description: Hackathon Experience at Mistral Hackathon in San Francisco
+description: "Notes from the 400-person Mistral hackathon in San Francisco: picking a team, preparing before the event, and the people I met."
 ---
 
 <img src="/assets/images/hackathon.webp" alt="mistral-hackathon" width="450" height="300" style="display: block; margin-left: auto; margin-right: auto;"/>

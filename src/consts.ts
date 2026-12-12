@@ -1,7 +1,9 @@
 export const SITE_TITLE = 'Jay Shah';
 export const SITE_TAGLINE = 'Machine learning, statistics & AI systems';
 export const SITE_DESCRIPTION =
-  'Personal site and technical blog of Jay Shah, a Senior Machine Learning Engineer working on forward-deployed predictive ML, embeddings, retrieval, and AI agent evaluations.';
+  'Jay Shah is a machine learning engineer in San Francisco. Essays, experiments, and reading notes on forward-deployed ML, embeddings, retrieval, and AI agent evaluations.';
+/** Browser title for the home page, where there is no page name to put before the site title. */
+export const SITE_HOME_TITLE = 'Jay Shah | ML engineer writing on retrieval, embeddings, and agent evals';
 export const SITE_URL = 'https://jayshah.dev';
 export const SITE_AUTHOR = 'Jay Shah';
 export const SITE_LEGAL_NAME = 'Jay Shah AI Engineering & Research';
@@ -37,7 +39,7 @@ export const ORGANIZATION_INFO = {
 
 export const SOCIAL_LINKS = {
   github: 'https://github.com/jayshah5696',
-  twitter: 'https://twitter.com/jayjshah',
+  twitter: 'https://x.com/jayjshah',
   linkedin: 'https://linkedin.com/in/jayshah5696',
   huggingface: 'https://huggingface.co/jayshah5696',
   email: 'mailto:contact@jayshah.dev',
@@ -48,7 +50,7 @@ export const SAME_AS_LINKS = [
   SOCIAL_LINKS.github,
   SOCIAL_LINKS.linkedin,
   SOCIAL_LINKS.twitter,
-  'https://x.com/jayjshah',
+  'https://twitter.com/jayjshah',
   SOCIAL_LINKS.huggingface,
   SOCIAL_LINKS.cv,
   SITE_URL,
