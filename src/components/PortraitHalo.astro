@@ -1,0 +1,22 @@
+<svg class="portrait-halo absolute" viewBox="-64 -64 128 128" fill="none" aria-hidden="true">
+  {Array.from({length: 16}, (_, i) => (
+    <g transform={`rotate(${i * 22.5})`}>
+      <path class="stroke-terra/75 dark:stroke-gold-light" d="M-11.7 -58.85 Q0 -66 11.7 -58.85" />
+      <path class="stroke-gold dark:stroke-terra-light" d="M-11.7 -58.85 Q0 -55 11.7 -58.85" />
+      {i % 4 === 0 && <circle cy="-60" r="1.8" class="fill-terra dark:fill-gold-light" />}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .portrait-halo {
+    inset: -8%;
+    width: 116%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-halo { animation: drift 180s linear infinite; }
+  }
+  @keyframes drift {
+    to { transform: rotate(360deg); }
+  }
+</style>
