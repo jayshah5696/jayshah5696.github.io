@@ -24,6 +24,9 @@ const sizeMap = {
 const dimensionClass = typeof size === 'string' ? sizeMap[size] : '';
 const inlineStyle = typeof size === 'number' ? `width: ${size}px; height: ${size}px;` : undefined;
 
+// Each destination briefly stamps a different rosette during the ink draw.
+const section = Astro.url.pathname.split('/')[1];
+const petals = ({ blog: 6, posts: 6, projects: 8, reads: 10, about: 12 } as Record<string, number>)[section] ?? 4;
 const uid = Math.random().toString(36).substring(2, 7);
 const jFlowId = `emblem-j-${uid}`;
 const sFlowId = `emblem-s-${uid}`;
@@ -114,6 +117,14 @@ const sFlowId = `emblem-s-${uid}`;
       <circle cx="92" cy="50" r="2" class="fill-gold dark:fill-gold-light" />
     </g>
 
+    {animated && (
+      <g class="destination-mark stroke-gold dark:stroke-terra-light" stroke-width="2">
+        {Array.from({ length: petals }, (_, i) => (
+          <path transform={`rotate(${360 * i / petals} 50 50)`} d="M50 47 Q32 30 50 15 Q68 30 50 47Z" />
+        ))}
+      </g>
+    )}
+
     <!-- 'J' Calligraphic Ink Stroke (draws once on entrance) -->
     <path
       d="M 33 24 H 44 M 43 24 V 58 C 43 70 33 74 24 66"
@@ -158,13 +169,27 @@ const sFlowId = `emblem-s-${uid}`;
 </div>
 
 <style>
-  /* Slow meditative orbit — accelerates gracefully on hover */
-  .kolam-orbit-spin {
-    animation: concentricOrbit 60s linear infinite;
+  :global(.dark) linearGradient:first-child stop { stop-color: #e8c462; }
+  :global(.dark) linearGradient:last-child stop { stop-color: #e07a4f; }
+
+  .destination-mark { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .destination-mark { animation: stamp 850ms ease-out; }
+    :global(a:is(:hover, :focus-visible)) :is(.emblem-draw-j, .emblem-draw-s) {
+      animation: var(--entrance), retrace 700ms ease-out;
+    }
+  }
+  @keyframes stamp {
+    20% { opacity: 0.8; }
+    to { opacity: 0; }
+  }
+  @keyframes retrace {
+    from { stroke-dashoffset: var(--length); }
+    to { stroke-dashoffset: 0; }
   }
 
-  :global(.group\/emblem:hover) .kolam-orbit-spin {
-    animation-duration: 14s;
+  .kolam-orbit-spin {
+    animation: concentricOrbit 60s linear infinite;
   }
 
   @keyframes concentricOrbit {
@@ -178,15 +203,19 @@ const sFlowId = `emblem-s-${uid}`;
 
   /* One-shot calligraphic ink draw on load, then settles cleanly */
   .emblem-draw-j {
-    stroke-dasharray: 120;
+    --length: 120;
+    stroke-dasharray: var(--length);
     stroke-dashoffset: 0;
-    animation: inkDrawJ 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    --entrance: inkDrawJ 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: var(--entrance);
   }
 
   .emblem-draw-s {
-    stroke-dasharray: 180;
+    --length: 180;
+    stroke-dasharray: var(--length);
     stroke-dashoffset: 0;
-    animation: inkDrawS 1100ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    --entrance: inkDrawS 1100ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    animation: var(--entrance);
   }
 
   @keyframes inkDrawJ {

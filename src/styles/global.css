@@ -431,22 +431,38 @@
   background-color: transparent !important;
 }
 
-/* Unified Vav diamond bindu turn for navigation indicators */
-.vav-nav-diamond {
-  transform: rotate(45deg);
-  transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Connect adjacent row centers across the 2px menu gap. */
+.vav-nav-row {
+  position: relative;
+  transition-duration: 0s;
 }
-
-.group:focus-visible .vav-nav-diamond,
+.vav-nav-row:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 0.6875rem;
+  top: 50%;
+  height: calc(100% + 0.125rem);
+  width: 4px;
+  border-inline: 1px solid rgba(190, 139, 62, 0.28);
+  pointer-events: none;
+}
+.vav-nav-diamond {
+  position: relative;
+  transform: rotate(45deg);
+}
+[aria-current="page"] .vav-nav-diamond::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.65;
+}
 .group:has(:focus-visible) .kolam-diamond-node {
   transform: rotate(135deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .group:hover .vav-nav-diamond,
   .group:hover .kolam-diamond-node {
     transform: rotate(135deg);
   }
@@ -683,17 +699,19 @@
       background: linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(21, 17, 30, 0.45) 80%, #15111e 100%);
     }
   }
-  & picture {
-    display: contents;
-  }
-  & img {
-    display: block;
-    width: 100%;
+  & .backdrop-print {
     height: 100%;
-    object-fit: cover;
+    background: var(--day) 50% var(--focus) / cover no-repeat;
     opacity: 0.92;
   }
-  .dark & img {
+  .dark & [data-paired] {
+    background-image: var(--night);
+  }
+  @media (max-width: 640px) {
+    & .backdrop-print { background-image: var(--day-small); }
+    .dark & [data-paired] { background-image: var(--night-small); }
+  }
+  .dark & .backdrop-print:not([data-paired]) {
     filter: grayscale(1) sepia(1) hue-rotate(218deg) saturate(2.1) brightness(0.48) contrast(1.22);
     opacity: 0.72;
   }

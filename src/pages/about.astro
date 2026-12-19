@@ -5,6 +5,7 @@ import StepwellTimeline, { type TimelineItem } from '../components/StepwellTimel
 import KolamDivider from '../components/KolamDivider.astro';
 import { SOCIAL_LINKS } from '../consts';
 import { Image } from 'astro:assets';
+import PortraitHalo from '../components/PortraitHalo.astro';
 import profileImage from '../../public/assets/images/profile.webp';
 
 const CAREER_ITEMS: TimelineItem[] = [
@@ -127,10 +128,7 @@ const LEDGERS = [
 
         <!-- Bigger Portrait with Delicate Kolam Halo -->
         <div class="relative shrink-0 self-start sm:self-center">
-          <div
-            class="about-portrait-halo absolute -inset-2.5 rounded-full border border-dashed border-gold/45 dark:border-gold-light/40"
-            aria-hidden="true"
-          />
+          <PortraitHalo />
           <div class="relative size-28 sm:size-32 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs">
             <div class="relative size-full rounded-full overflow-hidden">
               <Image
@@ -193,12 +191,12 @@ const LEDGERS = [
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group/rec font-body font-medium text-[15px] text-ink dark:text-silk hover:text-terra dark:hover:text-terra-light transition-colors duration-150 leading-snug"
+                  class="group/rec font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk hover:text-terra dark:hover:text-terra-light transition-colors duration-150 leading-snug"
                 >
                   {item.title} <span class="inline-block font-mono text-xs text-ink-faint/80 dark:text-silk-faint/80 group-hover/rec:text-terra dark:group-hover/rec:text-terra-light group-hover/rec:translate-x-0.5 group-hover/rec:-translate-y-0.5 transition-[color,transform] duration-150" aria-hidden="true">&nearr;</span>
                 </a>
               ) : (
-                <span class="font-body font-medium text-[15px] text-ink dark:text-silk leading-snug">
+                <span class="font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk leading-snug">
                   {item.title}
                 </span>
               )}
@@ -254,15 +252,6 @@ const LEDGERS = [
     }
   }
 
-  .about-portrait-halo {
-    animation: aboutHaloDrift 48s linear infinite;
-  }
-
-  @keyframes aboutHaloDrift {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .about-slot {
       animation: none !important;
@@ -271,9 +260,6 @@ const LEDGERS = [
     }
     .about-slot-1 {
       opacity: 1;
-    }
-    .about-portrait-halo {
-      animation: none !important;
     }
   }
 </style>

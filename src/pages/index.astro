@@ -8,6 +8,7 @@ import KolamDivider from '../components/KolamDivider.astro';
 import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
 import { Image } from 'astro:assets';
+import PortraitHalo from '../components/PortraitHalo.astro';
 import profileImage from '../../public/assets/images/profile.webp';
 
 const posts = (await getCollection('blog'))
@@ -51,10 +52,7 @@ function formatShortMonthYear(date: Date): string {
         class="group/portrait relative shrink-0 self-start sm:self-center"
         aria-label="About Jay Shah"
       >
-        <div
-          class="portrait-halo absolute -inset-2.5 rounded-full border border-dashed border-gold/40 dark:border-gold-light/35 group-hover/portrait:border-terra/55 dark:group-hover/portrait:border-terra-light/55 transition-colors duration-200"
-          aria-hidden="true"
-        />
+        <PortraitHalo />
         <div class="relative size-24 sm:size-28 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs group-hover/portrait:ring-terra/80 dark:group-hover/portrait:ring-terra-light/80 transition-colors duration-200">
           <div class="relative size-full rounded-full overflow-hidden">
             <Image
@@ -197,15 +195,6 @@ function formatShortMonthYear(date: Date): string {
     }
   }
 
-  .portrait-halo {
-    animation: portraitHaloDrift 48s linear infinite;
-  }
-
-  @keyframes portraitHaloDrift {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .role-slot {
       animation: none !important;
@@ -214,9 +203,6 @@ function formatShortMonthYear(date: Date): string {
     }
     .role-slot-1 {
       opacity: 1;
-    }
-    .portrait-halo {
-      animation: none !important;
     }
   }
 </style>

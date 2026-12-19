@@ -4,6 +4,7 @@
 
 export interface Backdrop {
   src: string;
+  night?: string;
   size: 'tall' | 'short';
   /** Vertical focus of the print, 0 (top) to 100 (bottom). The strip crops around it. */
   focus: number;
@@ -13,14 +14,18 @@ const DIR = '/assets/images/halftone';
 const tall = (name: string, focus = 50): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'tall', focus });
 const short = (name: string, focus = 50): Backdrop => ({ src: `${DIR}/${name}.webp`, size: 'short', focus });
 
+function paired(print: Backdrop): Backdrop {
+  return { ...print, night: print.src.replace('.webp', '-night.webp') };
+}
+
 export const BACKDROPS = {
   // Focus values keep each print's subject (tram, houseboat, camel...) above the fade.
-  home: tall('home-root-bridge', 80),
+  home: paired(tall('home-root-bridge', 80)),
   blog: tall('blog-connaught-place', 40),
-  about: tall('about-ladakh-monastery', 40),
-  projects: tall('projects-kolkata-tram', 100),
-  reads: tall('reads-kerala-houseboat', 100),
-  archives: short('archives-temple-tank', 70),
+  about: paired(tall('about-ladakh-monastery', 40)),
+  projects: paired(tall('projects-kolkata-tram', 100)),
+  reads: paired(tall('reads-kerala-houseboat', 100)),
+  archives: paired(short('archives-temple-tank', 70)),
   links: short('links-peacock'),
   tags: short('tags-naga-weaving', 95),
   notFound: short('notfound-rajasthan-desert', 100),
