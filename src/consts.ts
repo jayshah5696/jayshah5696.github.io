@@ -1,9 +1,9 @@
 export const SITE_TITLE = 'Jay Shah';
 export const SITE_TAGLINE = 'Machine learning, statistics & AI systems';
 export const SITE_DESCRIPTION =
-  'Jay Shah is a machine learning engineer in San Francisco. Essays, experiments, and reading notes on forward-deployed ML, embeddings, retrieval, and AI agent evaluations.';
+  'Jay Shah is a machine learning engineer in San Francisco. Notes on what he is building and reading: forward-deployed ML, embeddings, retrieval, and AI agent evaluations.';
 /** Browser title for the home page, where there is no page name to put before the site title. */
-export const SITE_HOME_TITLE = 'Jay Shah | ML engineer writing on retrieval, embeddings, and agent evals';
+export const SITE_HOME_TITLE = "Jay Shah | Notes on what I'm building and reading";
 export const SITE_URL = 'https://jayshah.dev';
 export const SITE_AUTHOR = 'Jay Shah';
 export const SITE_LEGAL_NAME = 'Jay Shah AI Engineering & Research';

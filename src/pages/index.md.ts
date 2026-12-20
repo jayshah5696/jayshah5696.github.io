@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
 > ${SITE_TAGLINE}
 > Canonical URL: ${SITE_URL}/
 
-I'm a machine learning engineer with a background in statistics and industrial ML. I lead forward-deployed predictive ML work and write about embeddings, retrieval, and evaluating AI agents here.
+I'm a machine learning engineer in San Francisco. These are my notes on what I'm building and what I'm reading: forward-deployed predictive ML, embeddings, retrieval, and evaluating AI agents.
 
 ## Recent Writings & Case Studies
 

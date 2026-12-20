@@ -43,15 +43,14 @@ test('deployed sidebar and rotating title stay intact across navigation', async 
   await expect(blog).toHaveCSS('outline-width', '2px');
   await expect(diamond).toHaveCSS('background-color', 'rgb(163, 72, 36)');
 
-  await expect(page.locator('.role-slot').last()).toHaveText('my meditation practice.');
+  await expect(page.locator('main header p').first()).toContainText("Notes on what I'm building and what I'm reading.");
   const trace = page.locator('.home-logo-trace').first();
   await expect(trace).not.toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(trace).toHaveCSS('animation-name', 'none');
-  await expect(page.locator('.role-slot').first()).toHaveCSS('opacity', '1');
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await blog.click();
   await expect(page.getByRole('heading', { name: 'Blog', exact: true })).toBeVisible();
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
-  await expect(page.locator('.role-rotator, .home-logo-trace')).toHaveCount(0);
+  await expect(page.locator('.home-logo-trace')).toHaveCount(0);
 });

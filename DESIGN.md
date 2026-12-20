@@ -44,6 +44,6 @@ All functional text and tag pills meet WCAG AA (`>= 4.5:1`) in both light and da
 
 - **Easing:** `cubic-bezier(0.23, 1, 0.32, 1)` for interactive transitions and `cubic-bezier(0.16, 1, 0.3, 1)` for entrance reveals.
 - **Hover and focus:** Rows and diamond markers highlight with no delay. Keep a visible focus outline. Hover motion must not move the row or change its hit area.
-- **Entrance motion:** The home page has a rotating title and tracing arcs behind the JS emblem. Content must stay readable when JavaScript is off.
+- **Entrance motion:** The home page has tracing arcs behind the JS emblem, and the About page has a rotating line. Content must stay readable when JavaScript is off.
 - **No Decorative Noise:** Never use `transition-all`, decorative `animate-pulse` on static status indicators, or fake blinking terminal carets.
 - **Pointer & Reduced Motion Safety:** Gate hover zoom/border emphasis behind `@media (hover: hover) and (pointer: fine)` and disable non-essential motion under `@media (prefers-reduced-motion: reduce)`.
