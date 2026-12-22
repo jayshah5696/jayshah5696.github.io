@@ -114,7 +114,15 @@ export default defineConfig({
         return date ? { ...item, lastmod: new Date(date).toISOString() } : item;
       },
     }),
-    mermaid(),
+    // Mermaid 12 defaults to the "neo" look (drop shadows, narrow boxes) and the ELK layout.
+    // Keep the flat look and layout that the diagram styles in global.css are made for.
+    mermaid({
+      mermaidConfig: {
+        look: 'classic',
+        layout: 'dagre',
+        flowchart: { look: 'classic', wrappingWidth: 200, minNodeWidth: 0 },
+      },
+    }),
   ],
   markdown: {
     shikiConfig: {
