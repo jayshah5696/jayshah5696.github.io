@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Security updates only. 0 turns off routine version PRs, not security PRs.
+    open-pull-requests-limit: 0
+    groups:
+      # Put all security fixes in one PR instead of one PR per package.
+      security:
+        applies-to: security-updates
+        patterns: ['*']
