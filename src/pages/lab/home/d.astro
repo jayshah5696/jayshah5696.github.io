@@ -9,8 +9,9 @@ import KolamDivider from '../../../components/KolamDivider.astro';
 import FormattedDate from '../../../components/FormattedDate.astro';
 import { BACKDROPS } from '../../../utils/backdrops';
 import { homeContent, monthYear, domainOf, plainTitle } from '../../../lab/content';
-import { diamond } from '../../../lab/kolam';
 const c = await homeContent();
+// One ring of dots, just wide enough to hold the portrait.
+const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); return far > 4 && far < 5.4; };
 ---
 <LabLayout class="home-d" faces={['yatra', 'yeseva']}>
   <div class="top">
@@ -19,7 +20,7 @@ const c = await homeContent();
       <p>Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
     </header>
     <div class="floor draws">
-      <Kolam cols={9} rows={9} has={diamond(9, 1)} seed="jay-shah" turn={0.34} stroke={2.6} dot={2.4} />
+      <Kolam cols={11} rows={11} has={ring} seed="jay-shah" turn={0.3} stroke={3} dot={2.6} />
       <a class="group/portrait" href="/about/" aria-label="About Jay Shah"><Portrait size={190} class="portrait-hover-zoom" /></a>
     </div>
     <Print print={BACKDROPS.home} as="tile" class="view" />
@@ -64,8 +65,8 @@ const c = await homeContent();
   header { background: var(--dye-terra); color: var(--on-dye); display: flex; flex-direction: column; justify-content: flex-end; min-height: 21rem; padding: 2.5rem var(--gutter); }
   h1 { font: 400 clamp(4rem, 10.5vw, 9rem) / 0.88 var(--font-hand-display); margin-left: 0.06em; }
   header p { margin-top: 1.5rem; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 34ch; }
-  .floor { position: relative; width: min(82%, 24rem); margin: 2rem auto; }
-  .floor > a { position: absolute; inset: 0; margin: auto; width: 34%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+  .floor { position: relative; width: 15rem; margin: 2rem auto; }
+  .floor > a { position: absolute; inset: 0; margin: auto; width: 66%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
   .floor :global(.portrait) { width: 100%; height: 100%; }
 
   .mono { color: var(--ink-3); }
@@ -88,10 +89,10 @@ const c = await homeContent();
   .works li p { margin-top: 0.4rem; color: var(--ink-2); line-height: 1.55; font-size: 0.9375rem; }
   .end { margin-top: 5rem; }
   @media (min-width: 900px) {
-    .top { grid-template-columns: 7fr 5fr; }
+    .top { grid-template-columns: 8fr 4fr; }
     .top :global(.view) { grid-column: 1 / -1; }
-    header { min-height: 27rem; }
-    .floor { width: min(86%, 25rem); margin: auto; }
+    header { min-height: 24rem; }
+    .floor { width: min(74%, 17rem); margin: auto; }
     .latest { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: center; }
     .pair { grid-template-columns: 1fr 1fr; gap: 5rem; }
   }
