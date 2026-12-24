@@ -1,0 +1,43 @@
+---
+// INK. "Read as a page with writing in the margin: the title is print, the note is by hand, a brush line joins them."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Ink from '../../../lab/Ink.astro';
+import ReadParts from '../../../lab/ReadParts.astro';
+import TagList from '../../../components/TagList.astro';
+import { readContent } from '../../../lab/content';
+const { entry, Content, domain } = await readContent();
+const { title, url, date, tags } = entry.data;
+---
+<LabLayout title={title} class="annotated" faces={['yeseva', 'kavivanar']}>
+  <article>
+    <header>
+      <ReadParts date={date} domain={domain} />
+      <h1><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></h1>
+    </header>
+    <div class="stroke inks"><Ink seed={entry.id} length={520} weight={9} bristles={12} vertical /></div>
+    <div class="hand">
+      <Content />
+      <TagList tags={tags} />
+    </div>
+  </article>
+</LabLayout>
+
+<style>
+  article { padding: 1.5rem var(--gutter) 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 1.25rem; }
+  header { grid-column: 1 / -1; }
+  :global(.annotated) :global(.mono) { color: var(--ink-3); }
+  h1 { font: 400 clamp(2.4rem, 5.5vw, 5.1rem) / 0.99 var(--font-display); letter-spacing: -0.015em; margin-block: 1.75rem 2rem; }
+  .stroke { position: relative; }
+  .stroke :global(.ink) { position: absolute; inset: 0; height: 100%; width: 26px; }
+  .hand { font: 400 clamp(1.2rem, 1.75vw, 1.5rem) / 1.6 var(--font-hand); color: var(--ink); }
+  .hand > :global(p) { margin-bottom: 1.25rem; }
+  .hand > :global(ul) { list-style: none; margin-bottom: 2rem; }
+  .hand > :global(ul li) { padding-left: 1.4rem; margin-bottom: 0.75rem; position: relative; }
+  .hand > :global(ul li)::before { content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 0.38em; height: 0.38em; border-radius: 50%; background: var(--terra); }
+  @media (min-width: 1024px) {
+    article { grid-template-columns: 4fr 34px 8fr; column-gap: 1.75rem; }
+    .stroke { grid-column: 2; }
+    .stroke :global(.ink) { width: 34px; }
+    .hand { max-width: 40rem; padding-block: 0.5rem; }
+  }
+</style>

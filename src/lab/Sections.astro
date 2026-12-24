@@ -1,0 +1,39 @@
+---
+// Splits a rendered post at its h2 headings so a study can lay out each section on its own.
+// `Heading` draws the h2; the rest of the section keeps the site's prose styles.
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+interface Props { class?: string; Heading: any }
+const { Heading, class: className } = Astro.props;
+
+// Raw <img> tags in Markdown have no size, so they push the text down when they load. Add it here.
+async function sized(html: string) {
+  const tags = [...new Set(html.match(/<img[^>]*>/g) ?? [])];
+  for (const tag of tags) {
+    const src = tag.match(/src="(\/[^"]+)"/)?.[1];
+    const file = src && path.join('public', decodeURIComponent(src));
+    if (!file || /height=/.test(tag) || !fs.existsSync(file)) continue;
+    const { width, height } = await sharp(file).metadata();
+    const shown = Number(tag.match(/width="(\d+)"/)?.[1] ?? width);
+    const next = tag.replace(/\swidth="\d+"/, '').replace('<img', `<img width="${shown}" height="${Math.round((shown * height!) / width!)}" loading="lazy" decoding="async"`);
+    html = html.replaceAll(tag, next);
+  }
+  return html;
+}
+
+const html = await sized(await Astro.slots.render('default'));
+const [intro, ...rest] = html.split(/(?=<h2[\s>])/);
+const sections = rest.map((part, i) => {
+  const end = part.indexOf('</h2>') + 5;
+  const tag = part.slice(0, end);
+  return { i, id: tag.match(/id="([^"]+)"/)?.[1] ?? '', title: tag.replace(/<[^>]+>/g, '').trim(), body: part.slice(end) };
+});
+---
+<div class:list={['prose prose-kolam dark:prose-invert prose-lg', className, 'post-intro']} set:html={intro} />
+{sections.map((s) => (
+  <section class="post-section">
+    <Heading {...s} />
+    <div class:list={['prose prose-kolam dark:prose-invert prose-lg', className]} set:html={s.body} />
+  </section>
+))}

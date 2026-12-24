@@ -1,0 +1,91 @@
+---
+// LINE. "Home as a doorstep at dawn: one line, never lifted, is drawn round every dot and round the portrait."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Kolam from '../../../lab/Kolam.astro';
+import Portrait from '../../../lab/Portrait.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { homeContent, monthYear, domainOf, plainTitle } from '../../../lab/content';
+import { diamond } from '../../../lab/kolam';
+const c = await homeContent();
+---
+<LabLayout class="threshold" faces={['yatra', 'yeseva']}>
+  <header>
+    <div class="who">
+      <h1>Jay Shah</h1>
+      <p>Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
+    </div>
+    <div class="floor draws">
+      <Kolam cols={13} rows={13} has={diamond(13, 2)} seed="jay-shah" turn={0.34} stroke={3} dot={2.6} />
+      <a href="/about/" aria-label="About Jay Shah"><Portrait size={190} /></a>
+    </div>
+  </header>
+
+  <section class="latest" aria-labelledby="latest">
+    <h2 id="latest" class="sr">Latest essay</h2>
+    <img src={c.latest.data.image} alt={c.latest.data.title} width="1200" height="675" />
+    <div>
+      <p class="mono"><FormattedDate date={c.latest.data.date} /> <span aria-hidden="true">·</span> {c.latest.minutes} {c.latest.data.interactive && <><span aria-hidden="true">·</span> Interactive article</>}</p>
+      <h3><a href={`/posts/${c.latest.id}/`}>{c.latest.data.title}</a></h3>
+      <p>{c.latest.data.description}</p>
+    </div>
+  </section>
+
+  <div class="pair">
+    <section aria-labelledby="writing">
+      <div class="head"><h2 id="writing">Writing</h2><a class="mono" href="/blog/">All {c.totalPosts}</a></div>
+      <ul>
+        {c.writing.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><span class="mono">{monthYear(p.data.date)}</span></li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="reads">
+      <div class="head"><h2 id="reads">Reads</h2><a class="mono" href="/reads/">All {c.totalReads}</a></div>
+      <ul>
+        {c.reads.map((r) => <li><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono">{domainOf(r.data.url)} <br />{monthYear(r.data.date)}</span></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="works" aria-labelledby="projects">
+    <Kolam class="hem" cols={26} rows={1} seed="hem" symmetry="none" turn={0.2} stroke={1.8} dot={2} />
+    <div class="head"><h2 id="projects">Projects</h2><a class="mono" href="/projects/">All {c.totalProjects}</a></div>
+    <ul>
+      {c.projects.map((p) => <li><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}</h3><p>{p.summary}</p></li>)}
+    </ul>
+  </section>
+</LabLayout>
+
+<style>
+  :global(.threshold) { padding-inline: var(--gutter); }
+  header { display: grid; align-items: center; gap: 2rem; padding-block: 2.5rem 3rem; }
+  h1 { font: 400 clamp(3.75rem, 10.5vw, 8.75rem) / 0.92 var(--font-hand-display); text-wrap: wrap; }
+  .who p { margin-top: 1.5rem; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 28ch; color: var(--ink-2); }
+  .floor { position: relative; width: min(100%, 420px); margin-inline: auto; }
+  .floor > a { position: absolute; inset: 0; margin: auto; width: 25%; aspect-ratio: 1; }
+  .floor :global(.portrait) { width: 100%; height: 100%; }
+  @media (min-width: 900px) {
+    header { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); min-height: min(100dvh, 860px); gap: 1rem; padding-block: 2rem; }
+    .floor { width: 100%; max-width: 660px; }
+  }
+
+  h2 { font: 400 1.75rem / 1.1 var(--font-hand-display); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+  .mono { color: var(--ink-3); }
+
+  .latest { display: grid; gap: 1.5rem; }
+  .latest img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .latest h3 { font: 400 clamp(1.75rem, 3.4vw, 2.75rem) / 1.12 var(--font-display); margin-block: 0.75rem 1rem; }
+  .latest p:last-child { color: var(--ink-2); line-height: 1.6; max-width: 46ch; }
+  .pair { display: grid; gap: 4rem; margin-top: 5.5rem; }
+  ul { list-style: none; }
+  .pair li { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; align-items: baseline; padding-block: 0.8rem; font-size: 1.0625rem; line-height: 1.4; }
+  .pair .mono { text-align: right; }
+  .works { margin-top: 5.5rem; }
+  .works :global(.hem) { margin-bottom: 2.5rem; }
+  .works ul { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .works h3 { font: 700 1.125rem / 1.3 var(--font-body); }
+  .works li p { margin-top: 0.4rem; color: var(--ink-2); line-height: 1.55; font-size: 0.9375rem; }
+  @media (min-width: 900px) {
+    .latest { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: end; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  }
+</style>

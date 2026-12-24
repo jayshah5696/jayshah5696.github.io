@@ -1,0 +1,25 @@
+---
+// The emblem's destination stamp, printed with two blocks: the fill (datta) and the outline (rekh).
+// The petal is the exact path from BrandEmblem.astro.
+interface Props { petals: number; rings?: number; class?: string }
+const { petals, rings = 1, class: className } = Astro.props;
+const petal = 'M50 47 Q32 30 50 15 Q68 30 50 47Z';
+const squeeze = Math.min(1, 7.5 / petals);
+const turns = Array.from({ length: petals }, (_, i) => (360 * i) / petals);
+const layers = Array.from({ length: rings }, (_, r) => ({ scale: 1 + r * 0.92, turn: r % 2 ? 180 / petals : 0 }));
+const place = (deg: number, l: { scale: number; turn: number }) =>
+  `rotate(${(deg + l.turn).toFixed(2)} 50 50) translate(50 50) scale(${(squeeze * l.scale).toFixed(3)} ${l.scale.toFixed(3)}) translate(-50 -50)`;
+const size = 38 * (1 + (rings - 1) * 0.92);
+---
+<svg class:list={['rosette', className]} viewBox={`${50 - size} ${50 - size} ${2 * size} ${2 * size}`} fill="none" aria-hidden="true">
+  <g class="block-fill">
+    {[...layers].reverse().map((l, i) => (
+      <g class:list={['petals', `ring-${rings - i}`]}>{turns.map((t) => <path d={petal} transform={place(t, l)} />)}</g>
+    ))}
+    <circle cx="50" cy="50" r="5" />
+  </g>
+  <g class="block-line" stroke-width="0.7">
+    {layers.map((l) => turns.map((t) => <path d={petal} transform={place(t, l)} vector-effect="non-scaling-stroke" />))}
+    <circle cx="50" cy="50" r="7.5" vector-effect="non-scaling-stroke" />
+  </g>
+</svg>

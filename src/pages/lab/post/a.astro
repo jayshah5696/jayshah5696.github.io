@@ -1,0 +1,74 @@
+---
+// LINE. "Post as a manuscript: the kolam in the margin belongs to this slug alone, and it is drawn as you read."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Kolam from '../../../lab/Kolam.astro';
+import Sections from '../../../lab/Sections.astro';
+import Heading from '../../../lab/heads/Manuscript.astro';
+import PostNav from '../../../lab/PostNav.astro';
+import TagList from '../../../components/TagList.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { postContent } from '../../../lab/content';
+const { post, Content, sections, minutes, newer, older } = await postContent();
+---
+<LabLayout title={post.data.title} description={post.data.description} class="manuscript" faces={['yeseva']}>
+  <article>
+    <header>
+      <p class="mono"><FormattedDate date={post.data.date} /> <span aria-hidden="true">·</span> {minutes}</p>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <TagList tags={post.data.tags} />
+    </header>
+    <div class="margin">
+      <div class="seal reads-on"><Kolam cols={7} rows={7} seed={post.id} turn={0.45} stroke={3} dot={2.6} /></div>
+      <nav aria-label="Table of contents">
+        <p>On this page</p>
+        <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="leaf">
+      <Sections Heading={Heading}><Content /></Sections>
+      <PostNav newer={newer} older={older} />
+    </div>
+  </article>
+</LabLayout>
+
+<style>
+  article { padding: 2.5rem var(--gutter) 0; }
+  header { max-width: 46rem; }
+  .mono { color: var(--ink-3); }
+  h1 { font: 400 clamp(2.1rem, 4.6vw, 3.6rem) / 1.12 var(--font-display); margin-top: 1.25rem; }
+  .lead { margin-block: 1.5rem; font-size: 1.25rem; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+  .seal { width: 200px; margin: 2.5rem auto; }
+  .margin nav { padding-block: 1rem; font-size: 0.9375rem; line-height: 1.4; }
+  .margin nav p { font-weight: 700; margin-bottom: 0.75rem; }
+  .margin ul { list-style: none; display: grid; gap: 0.5rem; color: var(--ink-3); }
+
+  /* The ruled leaf: the site's double rail, terracotta outside and gold inside, down both edges */
+  .leaf { margin-top: 2rem; padding: 0 1rem; border-inline: 1px solid var(--terra); position: relative; }
+  .leaf::before { content: ''; position: absolute; inset: 0 4px; border-inline: 1px solid var(--gold); pointer-events: none; }
+  .leaf :global(h2) { font: 400 clamp(1.6rem, 2.6vw, 2.1rem) / 1.2 var(--font-display); text-align: center; margin: 5rem auto 2.25rem; max-width: 18em; scroll-margin-top: 5rem; }
+  .leaf :global(h2 .node) { display: block; width: 11px; height: 11px; margin: 0 auto 1.5rem; border: 2px solid var(--terra); background: var(--gold); background-clip: content-box; padding: 2px; transform: rotate(45deg); }
+  .leaf :global(.post-nav) { margin-top: 5rem; padding-block: 2rem 3rem; }
+
+  @media (min-width: 640px) { .leaf { padding-inline: 3rem; } }
+  @media (min-width: 1200px) {
+    article { display: grid; grid-template-columns: 252px minmax(0, 1fr); column-gap: 4.5rem; }
+    header { grid-column: 2; padding-block: 2rem 1rem; }
+    .margin { grid-column: 1; grid-row: 1 / span 2; }
+    .seal { width: 100%; margin: 0; }
+    .margin > * { position: sticky; }
+    .seal { top: 3rem; }
+    .margin nav { top: 21rem; margin-top: 2rem; }
+    .leaf { grid-column: 2; max-width: 48rem; }
+  }
+
+  /* Signature: the page scroll is the hand that draws the line. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reads-on :global(.kolam-strand) { stroke-dasharray: 1 1; animation: draw-line var(--t-draw) var(--ease-draw) both; }
+    @media (min-width: 1200px) {
+      @supports (animation-timeline: scroll()) {
+        .reads-on :global(.kolam-strand) { animation: draw-line linear both; animation-timeline: var(--by-page); animation-range: 0% 96%; }
+      }
+    }
+  }
+</style>

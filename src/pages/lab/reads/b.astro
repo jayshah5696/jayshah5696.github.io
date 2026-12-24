@@ -1,0 +1,53 @@
+---
+// CLOTH. "Read as one stamp: the ten-petal mark of the reads page, pressed once, as large as the wall."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Rosette from '../../../lab/Rosette.astro';
+import ReadParts from '../../../lab/ReadParts.astro';
+import TagList from '../../../components/TagList.astro';
+import { readContent } from '../../../lab/content';
+const { entry, Content, domain } = await readContent();
+const { title, url, date, tags } = entry.data;
+---
+<LabLayout title={title} class="stamped" faces={['yeseva']}>
+  <article>
+    <header>
+      <div class="press"><Rosette petals={10} rings={5} /></div>
+      <div class="disc">
+        <ReadParts date={date} domain={domain} />
+        <h1><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></h1>
+      </div>
+    </header>
+    <div class="note">
+      <div class="prose prose-kolam dark:prose-invert"><Content /></div>
+      <TagList tags={tags} />
+    </div>
+  </article>
+</LabLayout>
+
+<style>
+  header { position: relative; overflow: hidden; background: var(--dye-mor); color: var(--on-dye); display: grid; place-items: center; min-height: min(78dvh, 720px); }
+  .press, .disc { grid-area: 1 / 1; }
+  .press { position: absolute; width: max(112%, 58rem); left: 50%; top: 50%; translate: -50% -50%; }
+  .press :global(.block-fill) { transform: translate(0.9px, 0.8px); }
+  .press :global(.block-fill circle) { fill: none; }
+  .press :global(.petals) { fill: #0c554b; }
+  .press :global(.ring-2), .press :global(.ring-4) { fill: #d4a843; }
+  .press :global(.ring-3) { fill: #a34824; }
+  .press :global(.block-line) { stroke: #f5edd8; }
+  .disc { position: relative; width: min(84vw, 27rem); aspect-ratio: 1; border-radius: 50%; background: var(--dye-mor); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2.5rem; }
+  h1 { font: 400 clamp(1.6rem, 2.9vw, 2.35rem) / 1.12 var(--font-display); margin-top: 1rem; }
+  .disc :global(.meta) { margin-top: 0.25rem; }
+  .note { padding: 3.5rem var(--gutter) 0; }
+  .note .prose { font-size: 1.1875rem; line-height: 1.65; margin-bottom: 2rem; }
+  @media (min-width: 1024px) {
+    .note .prose { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; }
+    .note .prose :global(p) { margin-top: 0; font-size: 1.5rem; line-height: 1.5; }
+    .note .prose :global(ul) { margin-top: 0.3rem; }
+  }
+
+  /* Signature: first the colour block lands, then the outline block, a hair out of register. */
+  @media (prefers-reduced-motion: no-preference) {
+    .press :global(.block-line) { transform-origin: 50px 50px; animation: land var(--t-settle) var(--ease-settle) calc(var(--t-settle) * 0.9) both; }
+    .press { --from: 1.06; animation: land var(--t-settle) var(--ease-settle) both; }
+  }
+</style>

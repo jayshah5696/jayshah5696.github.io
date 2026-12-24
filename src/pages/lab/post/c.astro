@@ -1,0 +1,57 @@
+---
+// INK. "Post as a first proof: the title takes the whole sheet, headings hang in the margin, one brush crosses the page."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Ink from '../../../lab/Ink.astro';
+import Sections from '../../../lab/Sections.astro';
+import Heading from '../../../lab/heads/Hung.astro';
+import PostNav from '../../../lab/PostNav.astro';
+import TagList from '../../../components/TagList.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { postContent } from '../../../lab/content';
+const { post, Content, sections, minutes, newer, older } = await postContent();
+---
+<LabLayout title={post.data.title} description={post.data.description} class="proof" faces={['yeseva', 'yatra', 'italic']}>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <div class="inks brush"><Ink seed={post.id} length={1000} weight={22} bristles={22} /></div>
+      <div class="under">
+        <p class="mono"><FormattedDate date={post.data.date} /> <br />{minutes}</p>
+        <div><p class="lead">{post.data.description}</p><TagList tags={post.data.tags} /></div>
+        <nav aria-label="Table of contents">
+          <p>On this page</p>
+          <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    <div class="sheet"><Sections Heading={Heading}><Content /></Sections></div>
+    <div class="sheet"><PostNav newer={newer} older={older} /></div>
+  </article>
+</LabLayout>
+
+<style>
+  article { padding: 2rem var(--gutter) 0; }
+  h1 { font: 400 clamp(2.6rem, 7.6vw, 7rem) / 0.99 var(--font-display); letter-spacing: -0.015em; }
+  .brush { margin: 1.25rem calc(-1 * var(--gutter)) 2rem; }
+  .brush :global(.ink) { height: clamp(28px, 4.6vw, 62px); }
+  .mono { color: var(--ink-3); line-height: 1.8; }
+  .under { display: grid; gap: 1.75rem 2rem; }
+  .lead { font: italic 400 clamp(1.25rem, 1.9vw, 1.6rem) / 1.45 var(--font-body); margin-bottom: 1.25rem; }
+  nav p { font-weight: 700; margin-bottom: 0.6rem; }
+  nav ul { list-style: none; display: grid; gap: 0.4rem; color: var(--ink-3); font-size: 0.9375rem; line-height: 1.4; }
+
+  .sheet { margin-top: 3rem; }
+  .sheet :global(h2) { font: 400 clamp(1.6rem, 2.3vw, 2rem) / 1.12 var(--font-hand-display); color: var(--terra); scroll-margin-top: 5rem; margin-bottom: 1.5rem; }
+  .sheet :global(.post-section) { margin-top: 5rem; }
+  .sheet :global(.prose > :first-child) { margin-top: 0; }
+  .sheet :global(.post-section > .prose > p:first-child::first-letter) { font: 400 4.6em / 0.72 var(--font-hand-display); float: left; padding: 0.09em 0.09em 0 0; color: var(--terra); }
+
+  @media (min-width: 1100px) {
+    .under { grid-template-columns: 3fr 6fr 3fr; }
+    .sheet { margin-top: 5rem; }
+    .sheet :global(.post-section) { display: grid; grid-template-columns: 3fr 9fr; column-gap: 2rem; }
+    .sheet :global(.post-section > h2) { position: sticky; top: 3rem; align-self: start; padding-right: 1rem; }
+    .sheet :global(.post-section > .prose), .sheet :global(.post-intro), .sheet :global(.post-nav) { max-width: 43rem; }
+    .sheet :global(.post-intro), .sheet :global(.post-nav) { margin-left: calc((100% - 2rem) * 0.25 + 2rem); }
+  }
+</style>

@@ -1,0 +1,4 @@
+---
+const { id, title } = Astro.props;
+---
+<h2 id={id}><a href={`#${id}`} set:html={title} /></h2>

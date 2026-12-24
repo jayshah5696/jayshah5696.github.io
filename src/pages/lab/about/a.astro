@@ -1,0 +1,89 @@
+---
+// LINE. "About as one thread: it leaves the portrait, passes every job and prize, and is still being drawn."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Kolam from '../../../lab/Kolam.astro';
+import Portrait from '../../../lab/Portrait.astro';
+import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../../../lab/about';
+import { SOCIAL_LINKS } from '../../../consts';
+---
+<LabLayout title="About" description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations." class="thread" faces={['yatra', 'kavivanar', 'yeseva']}>
+  <article>
+    <div class="spine" aria-hidden="true">
+      <Kolam class="long" cols={3} rows={110} seed="gujarat-san-francisco" symmetry="x" turn={0.3} stroke={3} dot={2.6} />
+      <Kolam class="slim" cols={1} rows={190} seed="thread" symmetry="x" turn={0} cell={34} stroke={2.6} dot={2.6} />
+    </div>
+    <header>
+      <Portrait size={240} class="me" />
+      <div class="l"><h1>About</h1>
+        <p class="mono">San Francisco <a href={SOCIAL_LINKS.cv} target="_blank" rel="noopener noreferrer">Resume</a> <a href={SOCIAL_LINKS.email}>Email</a></p></div>
+      <p class="r am">I am {SELVES.map((s) => <span>{s} </span>)}</p>
+    </header>
+    {BIO.map((p, i) => <p class:list={['bio', i % 2 ? 'r' : 'l']} set:html={p} />)}
+    <section aria-labelledby="exp">
+      <h2 id="exp" class="l">Experience</h2>
+      <ol>
+        {EXPERIENCE.map((e, i) => (
+          <li class={i % 2 ? 'l' : 'r'}>
+            <span class="mono">{e.period}</span>
+            <h3>{e.role} at <a href={e.url} target="_blank" rel="noopener noreferrer">{e.organization}</a></h3>
+            <p>{e.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    {LEDGERS.map((g, k) => (
+      <section aria-labelledby={`g${k}`} class={k % 2 ? 'r' : 'l'}>
+        <h2 id={`g${k}`}>{g.heading}</h2>
+        <ul>{g.items.map((it) => <li>{it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}</a> : it.title}<span class="mono">{it.meta}</span></li>)}</ul>
+      </section>
+    ))}
+  </article>
+</LabLayout>
+
+<style>
+  article { position: relative; padding: 2.5rem var(--gutter) 6rem calc(var(--gutter) + 58px); display: grid; gap: 3.5rem; }
+  .spine { position: absolute; left: var(--gutter); top: 12rem; bottom: 0; width: 34px; overflow: hidden; mask-image: linear-gradient(#000 82%, transparent); }
+  :global(.thread) .spine :global(.long) { display: none; }
+  :global(.thread) .spine :global(.kolam) { height: auto; }
+  header { display: grid; gap: 1.5rem; position: relative; z-index: 1; }
+  header :global(.me) { width: 130px; height: 130px; margin-left: calc(-58px - 0px); }
+  h1 { font: 400 clamp(3rem, 7vw, 5.5rem) / 1 var(--font-hand-display); }
+  .mono { color: var(--ink-3); }
+  header .mono { margin-top: 1rem; display: flex; gap: 1.25rem; }
+  .am { font: 400 clamp(1.6rem, 2.7vw, 2.3rem) / 1.35 var(--font-hand); }
+  .am span { display: block; }
+  .am span:nth-child(1) { color: var(--terra); display: inline; } .am span:nth-child(2) { color: var(--mor); }
+  .am span:nth-child(3) { color: var(--gold-text); } .am span:nth-child(4) { color: var(--kumkum); }
+  .bio { font-size: 1.125rem; line-height: 1.65; }
+  .bio :global(a) { color: var(--terra); text-decoration: underline; }
+  h2 { font: 400 2rem / 1.1 var(--font-hand-display); }
+  h3 { font: 400 1.4rem / 1.25 var(--font-display); margin-block: 0.4rem 0.6rem; }
+  h3 a { color: var(--terra); }
+  ol, ul { list-style: none; }
+  ol { display: grid; gap: 3rem; margin-top: 1.5rem; }
+  ol p { line-height: 1.6; color: var(--ink-2); }
+  ul { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  ul li { display: grid; gap: 0.25rem; font-size: 1.0625rem; line-height: 1.4; }
+  @media (min-width: 1024px) {
+    article, header, article > section:first-of-type, ol { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); column-gap: 4rem; }
+    article { padding: 2.5rem var(--gutter) 9rem; row-gap: 6rem; }
+    header, article > section:first-of-type, ol { grid-column: 1 / -1; row-gap: 3.5rem; margin-top: 0; }
+    .l { grid-column: 1; text-align: right; }
+    .r { grid-column: 3; }
+    .bio.l, ol .l { text-align: left; }
+    .spine { left: 0; right: 0; margin-inline: auto; width: 120px; top: 15rem; }
+    :global(.thread) .spine :global(.long) { display: block; } :global(.thread) .spine :global(.slim) { display: none; }
+    header { align-items: center; padding-top: 1rem; }
+    header :global(.me) { grid-column: 2; grid-row: 1; width: 190px; height: 190px; margin: 0 -35px; max-width: none; }
+    header .l, header .r { grid-row: 1; }
+    header .l { padding-right: 1rem; } header .r { padding-left: 1rem; }
+    header .mono { justify-content: flex-end; }
+    article > section:first-of-type > * { grid-row: 1; }
+  }
+  /* Signature: scrolling pulls the thread. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .spine :global(.kolam-strand) { stroke-dasharray: 1 1; animation: draw-line linear both; animation-timeline: var(--by-page); }
+    }
+  }
+</style>

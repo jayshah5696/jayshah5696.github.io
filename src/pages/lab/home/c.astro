@@ -1,0 +1,77 @@
+---
+// INK. "Home as one written page: no cards and no boxes, only a sentence, a brush and the work."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Ink from '../../../lab/Ink.astro';
+import Portrait from '../../../lab/Portrait.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { homeContent, monthYear, domainOf, plainTitle } from '../../../lab/content';
+const c = await homeContent();
+---
+<LabLayout class="letter" faces={['yatra', 'yeseva']}>
+  <header>
+    <div class="sign"><a href="/about/" aria-label="About Jay Shah"><Portrait size={72} /></a><h1>Jay Shah</h1></div>
+    <p class="says">Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
+    <div class="inks"><Ink seed="home" length={1000} weight={15} bristles={17} /></div>
+  </header>
+
+  <section class="latest" aria-labelledby="latest">
+    <h2 id="latest" class="sr">Latest essay</h2>
+    <p class="mono"><FormattedDate date={c.latest.data.date} /> <br />{c.latest.minutes} {c.latest.data.interactive && <><br />Interactive article</>}</p>
+    <div>
+      <h3><a href={`/posts/${c.latest.id}/`}>{c.latest.data.title}</a></h3>
+      <p>{c.latest.data.description}</p>
+    </div>
+    <img src={c.latest.data.image} alt={c.latest.data.title} width="1200" height="675" />
+  </section>
+
+  <section aria-labelledby="writing">
+    <div class="head"><h2 id="writing">Writing</h2><a class="mono" href="/blog/">All {c.totalPosts}</a></div>
+    <ul class="run">
+      {c.writing.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a> <span class="mono">{monthYear(p.data.date)}</span></li>)}
+    </ul>
+  </section>
+  <section aria-labelledby="reads">
+    <div class="head"><h2 id="reads">Reads</h2><a class="mono" href="/reads/">All {c.totalReads}</a></div>
+    <ul class="run">
+      {c.reads.map((r) => <li><a href={`/reads/${r.id}/`}>{r.data.title}</a> <span class="mono">{domainOf(r.data.url)} {monthYear(r.data.date)}</span></li>)}
+    </ul>
+  </section>
+  <section aria-labelledby="projects">
+    <div class="head"><h2 id="projects">Projects</h2><a class="mono" href="/projects/">All {c.totalProjects}</a></div>
+    <ul class="run">
+      {c.projects.map((p) => <li><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a></h3> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss} </span>}<span class="does">{p.summary}</span></li>)}
+    </ul>
+  </section>
+</LabLayout>
+
+<style>
+  :global(.letter) { padding: 2.5rem var(--gutter) 0; }
+  .sign { display: flex; align-items: center; gap: 1rem; }
+  .sign :global(.portrait) { width: 64px; height: 64px; }
+  h1 { font: 400 1.75rem / 1 var(--font-hand-display); }
+  .says { margin-top: clamp(2rem, 6vw, 4.5rem); font: 400 clamp(2.35rem, 6.1vw, 5.6rem) / 1.07 var(--font-display); text-wrap: balance; letter-spacing: -0.01em; }
+  header .inks { width: 72%; margin-top: 1.25rem; }
+  header :global(.ink) { height: clamp(16px, 2.6vw, 34px); }
+
+  section { margin-top: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 2rem; }
+  h2 { font: 400 1.6rem / 1.1 var(--font-hand-display); color: var(--terra); }
+  .head .mono, .mono { color: var(--ink-3); }
+  .head { display: flex; gap: 0.9rem; align-items: baseline; }
+  .latest h3 { font: 400 clamp(1.6rem, 2.8vw, 2.4rem) / 1.15 var(--font-display); }
+  .latest div p { margin-top: 0.9rem; line-height: 1.6; color: var(--ink-2); max-width: 44ch; }
+  .latest .mono { line-height: 1.8; }
+  .latest img { width: 100%; height: auto; }
+
+  /* Entries run on like sentences; a bindu stands where a full stop would. */
+  .run { list-style: none; font: 400 clamp(1.4rem, 2.55vw, 2.2rem) / 1.42 var(--font-display); }
+  .run li, .run h3 { display: inline; font: inherit; }
+  .run li:not(:last-child) > :is(.mono, .does):last-child::after { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin: 0 1rem 0.15em 0.9rem; background: var(--gold); transform: rotate(45deg); }
+  .run .mono { font-size: 0.8125rem; margin-left: 0.35em; }
+  .does { font: 400 0.62em / 1.5 var(--font-body); color: var(--ink-2); margin-left: 0.3em; }
+  @media (min-width: 640px) { .run .mono { white-space: nowrap; } }
+  @media (min-width: 1024px) {
+    section { grid-template-columns: 2fr minmax(0, 10fr); }
+    .head { flex-direction: column; gap: 0.4rem; }
+    .latest { grid-template-columns: 2fr 5fr 5fr; align-items: start; }
+  }
+</style>

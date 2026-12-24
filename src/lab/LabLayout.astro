@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import './lab.css';
+import { navPath } from '../utils/lab';
+import yeseva from '@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2?url';
+import yatra from '@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2?url';
+import kavivanar from '@fontsource/kavivanar/files/kavivanar-latin-400-normal.woff2?url';
+import fira from '@fontsource/fira-code/files/fira-code-latin-400-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Faces set at display size in this study. They are preloaded so big type does not swap in late. */
+  faces?: ('yeseva' | 'yatra' | 'kavivanar' | 'italic')[];
+  class: string;
+}
+const { title, description, faces = [], class: className } = Astro.props;
+// The footer is as wide as it is on the page under study: list pages use the wide column, reading pages do not.
+const wide = !/^\/(posts|reads)\//.test(navPath(Astro.url.pathname));
+const files = { yeseva, yatra, kavivanar, italic: '/fonts/libron/Libron-Italic.woff2' };
+---
+<BaseLayout title={title} description={description} includeDefaultJsonLd={false} searchable={false} bleed wide={wide}>
+  <Fragment slot="head">
+    {['/fonts/libron/Libron-Regular.woff2', fira, ...faces.map((f) => files[f])].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
+  </Fragment>
+  <div class:list={['lab', className]}><slot /></div>
+</BaseLayout>

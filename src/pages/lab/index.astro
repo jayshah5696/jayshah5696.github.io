@@ -1,0 +1,27 @@
+---
+// Index of the art-direction studies. Not linked from the site and not indexed.
+import LabLayout from '../../lab/LabLayout.astro';
+import { STUDIES } from '../../utils/lab';
+import { DIRECTIONS } from '../../lab/directions';
+---
+<LabLayout title="Lab" class="index" faces={['yatra']}>
+  <h1>Lab</h1>
+  <p class="how">Read down a column to see one family across the whole site. Pick from different columns to see distinct rooms.</p>
+  <div class="grid">
+    {Object.entries(DIRECTIONS).map(([page, d]) => (
+      <section>
+        <h2><a href={STUDIES[page]}>{page}</a></h2>
+        {(['a', 'b', 'c'] as const).map((v) => <p><a href={`/lab/${page}/${v}/`}><b>{v}</b> {d[v]}</a></p>)}
+      </section>
+    ))}
+  </div>
+</LabLayout>
+<style>
+  :global(.index) { padding: 2.5rem var(--gutter) 0; }
+  h1 { font: 400 clamp(3rem, 7vw, 5rem) / 1 var(--font-hand-display); }
+  .how { margin-block: 1rem 3rem; color: var(--ink-2); }
+  section { display: grid; gap: 1rem 2rem; margin-bottom: 2.5rem; }
+  h2 { font: 400 1.6rem / 1.1 var(--font-hand-display); color: var(--terra); }
+  p { line-height: 1.5; }
+  @media (min-width: 1024px) { section { grid-template-columns: 1.2fr repeat(3, 3fr); } }
+</style>

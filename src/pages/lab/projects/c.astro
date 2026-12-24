@@ -1,0 +1,68 @@
+---
+// INK. "Projects as a wall of names: the newest is written largest, and the Indic names are inked by hand."
+import LabLayout from '../../../lab/LabLayout.astro';
+import { projects } from '../../../data/projects';
+import scripts from '../../../lab/scripts.json';
+import { plainTitle, platformOf } from '../../../lab/content';
+import { SOCIAL_LINKS } from '../../../consts';
+const cells = [
+  ...projects.map((p) => ({ title: plainTitle(p), gloss: p.gloss, script: p.script, text: p.summary, url: p.url, where: platformOf(p.url) })),
+  { title: 'More on GitHub', text: 'Experiments, dotfiles, and smaller utilities.', url: SOCIAL_LINKS.github, gloss: '', script: '', where: '' },
+];
+const outlines = scripts as unknown as Record<string, { box: number[]; d: string[] }>;
+---
+<LabLayout title="Projects" description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah." class="wall" faces={['yatra', 'yeseva']}>
+  <header>
+    <h1>Projects</h1><span class="mono">{projects.length} projects</span>
+  </header>
+  <ul aria-label="All projects">
+    {cells.map((p, i) => {
+      const g = p.script ? outlines[p.script] : undefined;
+      return (
+        <li style={`--size:${(1 - i / 15) ** 1.35}`}>
+          <h2>
+            <a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a>
+            {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}
+          </h2>
+          {g && (
+            <svg class="written" viewBox={`${g.box[0] - 20} ${g.box[1] - 20} ${g.box[2] - g.box[0] + 40} ${g.box[3] - g.box[1] + 40}`} style={`--ratio:${((g.box[2] - g.box[0] + 40) / (g.box[3] - g.box[1] + 40)).toFixed(3)}`} aria-hidden="true">
+              {g.d.map((d) => <path class="fill" d={d} />)}
+              {g.d.map((d) => <path class="pen" d={d} pathLength="1" />)}
+            </svg>
+          )}
+          {p.script && !g && <span class="live" aria-hidden="true">{p.script}</span>}
+          <p>{p.text} {p.where && <span class="mono">{p.where}</span>}</p>
+        </li>
+      );
+    })}
+  </ul>
+</LabLayout>
+
+<style>
+  :global(.wall) { padding: 2.5rem var(--gutter) 0; }
+  header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  h1 { font: 400 1.75rem / 1 var(--font-hand-display); color: var(--terra); }
+  .mono { color: var(--ink-3); }
+  ul { list-style: none; }
+  li { --fs: calc(1.55rem + var(--size) * clamp(1.1rem, 5.6vw, 5.2rem)); padding-block: calc(0.55rem + var(--size) * 1rem); display: grid; gap: 0.4rem 2rem; }
+  h2 { font: 400 var(--fs) / 1 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+  h2 .mono { margin-left: 0.6rem; letter-spacing: 0; white-space: nowrap; }
+  li > p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; max-width: 30em; }
+  .written { height: calc(var(--fs) * 0.95); width: calc(var(--fs) * 0.95 * var(--ratio)); overflow: visible; view-timeline: --seen; }
+  .fill { fill: var(--terra); }
+  .pen { fill: none; stroke: var(--terra); stroke-width: 14; stroke-dasharray: 1 1; }
+  .live { font: 400 var(--fs) / 1 var(--font-hand-display); color: var(--terra); }
+  @media (min-width: 1280px) {
+    li { grid-template-columns: minmax(0, 1fr) auto minmax(0, 17rem); align-items: end; }
+    li > p { grid-column: 3; padding-bottom: 0.15rem; }
+    li > h2 { grid-column: 1; }
+    .written, .live { grid-column: 2; }
+  }
+  /* Signature: the pen goes round each letter, then the ink fills it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pen { animation: draw-line linear both; animation-timeline: var(--by-view); animation-range: entry 40% cover 32%; }
+      .fill { animation: open-knot linear both; animation-timeline: var(--by-view); animation-range: cover 26% cover 38%; }
+    }
+  }
+</style>

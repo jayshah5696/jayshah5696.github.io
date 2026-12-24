@@ -1,0 +1,10 @@
+---
+// The small, unchanging parts of a reading note: back link, date and source.
+import FormattedDate from '../components/FormattedDate.astro';
+const { date, domain } = Astro.props;
+---
+<a class="mono back" href="/reads/">All reads</a>
+<p class="mono meta"><FormattedDate date={date} /> <span aria-hidden="true">·</span> <span class="domain">{domain}</span></p>
+<style is:global>
+  .lab .back { display: inline-block; padding-block: 0.4rem; }
+</style>

@@ -1,0 +1,14 @@
+---
+import { cloth } from './bandhani';
+interface Props { seed: string; width: number; height: number; pitch?: number; knot?: number; waves?: number; centre?: [number, number]; class?: string; fit?: string }
+const { class: className, fit = 'xMidYMid slice', knot = 5, ...options } = Astro.props;
+const c = cloth({ ...options, knot });
+---
+<svg class:list={['bandhani', className]} viewBox={`0 0 ${c.width} ${c.height}`} preserveAspectRatio={fit} fill="none" stroke-linecap="round" aria-hidden="true">
+  {c.waves.map((d, i) => (
+    <g class="knots" style={`--wave:${i}`}>
+      <path class="knot-ring" d={d} stroke-width={knot * 1.15} />
+      <path class="knot-heart" d={d} stroke-width={knot * 0.42} />
+    </g>
+  ))}
+</svg>

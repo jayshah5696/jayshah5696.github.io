@@ -1,0 +1,24 @@
+---
+// A dry-brush stroke: many bristles, each running out of ink at a different point.
+import { hash, rng } from './kolam';
+interface Props { seed: string; length?: number; weight?: number; bristles?: number; class?: string; vertical?: boolean }
+const { seed, length = 600, weight = 16, bristles = 15, class: className, vertical = false } = Astro.props;
+const random = rng(hash(seed));
+const bow = (random() - 0.5) * weight * 0.7;
+const hairs = Array.from({ length: bristles }, (_, i) => {
+  const t = i / (bristles - 1) - 0.5;
+  const y = weight + t * weight;
+  const from = 4 + Math.abs(t) * 14 + random() * 6;
+  const to = length * (Math.abs(t) < 0.2 ? 0.93 + random() * 0.06 : 0.62 + random() * 0.36);
+  const mid = (from + to) / 2;
+  const point = (a: number, b: number) => (vertical ? `${b.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${b.toFixed(1)}`);
+  return {
+    d: `M${point(from, y + bow * 0.2)}Q${point(mid, y - bow + random() * 2)} ${point(to, y + bow * 0.5 + random() * 1.5)}`,
+    w: (weight / bristles) * (1.1 + random() * 1.1),
+  };
+});
+const box = vertical ? `0 0 ${2 * weight} ${length}` : `0 0 ${length} ${2 * weight}`;
+---
+<svg class:list={['ink', className]} viewBox={box} preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true">
+  {hairs.map((h) => <path d={h.d} stroke-width={h.w.toFixed(1)} pathLength="1" />)}
+</svg>

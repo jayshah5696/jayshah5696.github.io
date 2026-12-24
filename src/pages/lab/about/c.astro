@@ -1,0 +1,66 @@
+---
+// INK. "About as four handwritten lines, each one underlined, then the plain record in small type."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Ink from '../../../lab/Ink.astro';
+import Portrait from '../../../lab/Portrait.astro';
+import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../../../lab/about';
+import { SOCIAL_LINKS } from '../../../consts';
+---
+<LabLayout title="About" description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations." class="written" faces={['yatra', 'kavivanar']}>
+  <article>
+    <header>
+      <div class="sign"><Portrait size={72} /><h1>About</h1>
+        <p class="mono">San Francisco <a href={SOCIAL_LINKS.cv} target="_blank" rel="noopener noreferrer">Resume</a> <a href={SOCIAL_LINKS.email}>Email</a></p></div>
+      <div class="selves inks">
+        {SELVES.map((s, i) => (
+          <p class={`s${i}`} style={`--wait:${i * 420}ms`}><span>{i === 0 && 'I am '}{s}</span> <Ink seed={s} length={800} weight={11} bristles={13} /></p>
+        ))}
+      </div>
+    </header>
+    <div class="bio">{BIO.map((p) => <p set:html={p} />)}</div>
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <ol>
+        {EXPERIENCE.map((e) => (
+          <li><span class="mono">{e.period}</span><div><h3>{e.role} at <a href={e.url} target="_blank" rel="noopener noreferrer">{e.organization}</a></h3><p>{e.description}</p></div></li>
+        ))}
+      </ol>
+    </section>
+    {LEDGERS.map((g, k) => (
+      <section aria-labelledby={`g${k}`}>
+        <h2 id={`g${k}`}>{g.heading}</h2>
+        <ul>{g.items.map((it) => <li><span class="mono">{it.meta}</span><div>{it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}</a> : it.title}</div></li>)}</ul>
+      </section>
+    ))}
+  </article>
+</LabLayout>
+
+<style>
+  article { padding: 2.5rem var(--gutter) 0; }
+  .sign { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .sign :global(.portrait) { width: 64px; height: 64px; }
+  h1 { font: 400 1.75rem / 1 var(--font-hand-display); }
+  .mono { color: var(--ink-3); }
+  .sign .mono { display: flex; gap: 1.25rem; margin-left: auto; }
+  header { container-type: inline-size; }
+  .selves { margin-top: clamp(2rem, 5vw, 4rem); display: grid; gap: clamp(0.75rem, 1.6vw, 1.4rem); }
+  .selves p { display: grid; justify-self: start; font: 400 clamp(1.6rem, 8.3cqi, 5.6rem) / 1.12 var(--font-hand); color: var(--c); }
+  .selves :global(.ink) { width: 0; min-width: 100%; height: clamp(12px, 1.9vw, 26px); }
+  .selves :global(.ink path) { stroke: var(--c); }
+  .s0 { --c: var(--terra); } .s1 { --c: var(--mor); } .s2 { --c: var(--gold-text); } .s3 { --c: var(--kumkum); }
+
+  .bio { margin-top: clamp(4rem, 8vw, 7rem); display: grid; gap: 1.5rem; font-size: 1.0625rem; line-height: 1.65; }
+  .bio :global(a) { color: var(--terra); text-decoration: underline; }
+  section { margin-top: 4.5rem; display: grid; gap: 1.25rem 2rem; }
+  h2 { font: 400 1.6rem / 1.1 var(--font-hand-display); color: var(--terra); }
+  ol, ul { list-style: none; display: grid; gap: 1.5rem; }
+  li { display: grid; gap: 0.25rem 2rem; line-height: 1.5; }
+  h3 { font: 700 1.0625rem / 1.4 var(--font-body); }
+  h3 a { color: var(--terra); }
+  li p { color: var(--ink-2); line-height: 1.6; margin-top: 0.3rem; }
+  @media (min-width: 1024px) {
+    .bio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+    section { grid-template-columns: 2fr 10fr; }
+    li { grid-template-columns: 13.5rem minmax(0, 40rem); align-items: baseline; }
+  }
+</style>

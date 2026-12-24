@@ -1,0 +1,101 @@
+---
+// CLOTH. "Home as a length of block-printed cloth: every door on the site is one printed block."
+import LabLayout from '../../../lab/LabLayout.astro';
+import Rosette from '../../../lab/Rosette.astro';
+import Portrait from '../../../lab/Portrait.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { homeContent, monthYear, domainOf, plainTitle } from '../../../lab/content';
+const c = await homeContent();
+let n = 0;
+---
+<LabLayout class="printed" faces={['yatra', 'yeseva']}>
+  <div class="cloth">
+    <header class="block name terra lands" style={`--i:${n++}`}>
+      <Rosette petals={12} rings={3} class="corner" />
+      <h1>Jay Shah</h1>
+      <p>Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
+    </header>
+    <a class="block face gold lands" style={`--i:${n++}`} href="/about/" aria-label="About Jay Shah">
+      <Rosette petals={16} rings={2} /><Portrait size={200} />
+    </a>
+
+    <section class="block latest night lands" style={`--i:${n++}`} aria-labelledby="latest">
+      <h2 id="latest" class="sr">Latest essay</h2>
+      <img src={c.latest.data.image} alt={c.latest.data.title} width="1200" height="675" />
+      <div>
+        <p class="mono"><FormattedDate date={c.latest.data.date} /> <span aria-hidden="true">·</span> {c.latest.minutes} {c.latest.data.interactive && <><span aria-hidden="true">·</span> Interactive article</>}</p>
+        <h3><a href={`/posts/${c.latest.id}/`}>{c.latest.data.title}</a></h3>
+        <p>{c.latest.data.description}</p>
+      </div>
+    </section>
+
+    <section class="strip writing" aria-labelledby="writing">
+      <div class="block label kumkum"><Rosette petals={6} rings={2} class="corner" /><h2 id="writing">Writing</h2><a class="mono" href="/blog/">All {c.totalPosts}</a></div>
+      <ul>
+        {c.writing.map((p) => <li class="block plain"><a href={`/posts/${p.id}/`}>{p.data.title}</a><span class="mono">{monthYear(p.data.date)}</span></li>)}
+      </ul>
+    </section>
+    <section class="strip reads" aria-labelledby="reads">
+      <div class="block label mor"><Rosette petals={10} rings={2} class="corner" /><h2 id="reads">Reads</h2><a class="mono" href="/reads/">All {c.totalReads}</a></div>
+      <ul>
+        {c.reads.map((r) => <li class="block plain"><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono">{domainOf(r.data.url)} <br />{monthYear(r.data.date)}</span></li>)}
+      </ul>
+    </section>
+    <section class="strip projects" aria-labelledby="projects">
+      <div class="block label terra"><Rosette petals={8} rings={2} class="corner" /><h2 id="projects">Projects</h2><a class="mono" href="/projects/">All {c.totalProjects}</a></div>
+      <ul>
+        {c.projects.map((p) => <li class="block goldwash"><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}</h3><p>{p.summary}</p></li>)}
+      </ul>
+    </section>
+  </div>
+</LabLayout>
+
+<style>
+  .cloth { display: grid; gap: 4px; padding: 4px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .block { position: relative; overflow: hidden; padding: clamp(1.1rem, 2.2vw, 1.75rem); isolation: isolate; }
+  .terra { background: var(--dye-terra); color: var(--on-dye); --petal: #873a1b; --line: #d4a843; }
+  .kumkum { background: var(--dye-kumkum); color: var(--on-dye); --petal: #8f2218; --line: #d4a843; }
+  .mor { background: var(--dye-mor); color: var(--on-dye); --petal: #0c554b; --line: #d4a843; }
+  .night { background: var(--dye-night); color: var(--on-dye); }
+  .gold { background: #d4a843; --petal: #a34824; --line: #fdf9f1; }
+  .goldwash { background: #d4a843; color: #2c2416; }
+  .plain { background: var(--paper-2); }
+  :global(.dark) .terra { --petal: #6b2c13; }
+
+  .block :global(.block-fill) { fill: var(--petal); transform: translate(0.9px, 0.7px); }
+  .block :global(.block-line) { stroke: var(--line); }
+  .block :global(.corner) { position: absolute; z-index: -1; }
+
+  .name { grid-column: span 12; min-height: 24rem; display: flex; flex-direction: column; justify-content: flex-end; }
+  .name :global(.corner) { width: 36rem; right: -14rem; top: -19rem; }
+  h1 { font: 400 clamp(4.25rem, 11.5vw, 10rem) / 0.86 var(--font-hand-display); padding-left: 0.1em; }
+  .name p { margin-top: 1.5rem; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 34ch; }
+  .face { grid-column: span 12; display: grid; place-items: center; min-height: 20rem; }
+  .face :global(svg), .face :global(.portrait) { grid-area: 1 / 1; }
+  .face :global(svg) { width: min(125%, 30rem); }
+  .face :global(.portrait) { width: min(42%, 150px); height: auto; }
+
+  .latest { grid-column: span 12; padding: 0; display: grid; }
+  .latest img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .latest > div { padding: clamp(1.25rem, 3vw, 2.5rem); align-self: end; }
+  .latest h3 { font: 400 clamp(1.75rem, 3.4vw, 2.85rem) / 1.1 var(--font-display); margin-block: 0.9rem; }
+  .latest div > p:last-child { line-height: 1.6; max-width: 44ch; }
+
+  .strip { grid-column: span 12; display: grid; gap: 4px; }
+  .strip ul { display: grid; gap: 4px; list-style: none; }
+  .label { min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .label :global(.corner) { width: 15rem; right: -5rem; bottom: -6rem; }
+  h2 { font: 400 clamp(1.9rem, 3vw, 2.6rem) / 1 var(--font-hand-display); }
+  .plain { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; font-size: 1.0625rem; line-height: 1.35; }
+  .plain .mono { color: var(--ink-3); }
+  .projects h3 { font: 700 1.15rem / 1.3 var(--font-body); }
+  .projects li p { margin-top: 0.5rem; line-height: 1.5; font-size: 0.9375rem; }
+  @media (min-width: 640px) { .strip ul { grid-template-columns: 1fr 1fr; } .reads li:first-child { grid-column: span 2; } }
+  @media (min-width: 1024px) {
+    .name { grid-column: span 8; min-height: 31rem; }
+    .face { grid-column: span 4; }
+    .latest { grid-template-columns: 7fr 5fr; }
+    .strip { grid-column: span 6; grid-template-rows: auto 1fr; }
+    .projects { grid-column: span 12; grid-template: 1fr / 1fr 3fr; }
+  }
+</style>

@@ -2,8 +2,9 @@
 import { SITE_TITLE, NAV_ITEMS, SOCIAL_LINKS } from '../consts';
 import SocialIcon from './SocialIcon.astro';
 import BrandEmblem from './BrandEmblem.astro';
+import { navPath } from '../utils/lab';
 
-const currentPath = Astro.url.pathname;
+const currentPath = navPath(Astro.url.pathname);
 const inlineNavItems = NAV_ITEMS.filter((n) => ['Blog', 'Projects', 'Reads', 'About'].includes(n.label));
 
 function isNavActive(href: string): boolean {
