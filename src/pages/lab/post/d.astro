@@ -38,11 +38,12 @@ const { post, Content, sections, minutes, newer, older } = await postContent();
 <style>
   article { padding: 2rem var(--gutter) 0; }
   .mono { color: var(--ink-3); }
-  h1 { font: 400 clamp(2.4rem, 6.2vw, 5.6rem) / 1.02 var(--font-display); letter-spacing: -0.012em; margin-top: 1rem; text-wrap: balance; }
-  .brush { margin: 1rem calc(-1 * var(--gutter)) 1.75rem; }
-  .brush :global(.ink) { height: clamp(22px, 3.4vw, 46px); }
-  .lead { font: italic 400 clamp(1.25rem, 1.9vw, 1.5rem) / 1.45 var(--font-body); margin-bottom: 1.25rem; max-width: 40em; }
-  article > :global(.wash) { margin: 2.5rem 0; }
+  h1 { font: 400 clamp(2.3rem, 4.9vw, 4.4rem) / 1.02 var(--font-display); letter-spacing: -0.012em; margin-top: 1rem; text-wrap: balance; }
+  .brush { margin: 0.75rem calc(-1 * var(--gutter)) 1.25rem; }
+  .brush :global(.ink) { height: clamp(20px, 2.8vw, 38px); }
+  .lead { font: italic 400 clamp(1.25rem, 1.9vw, 1.5rem) / 1.45 var(--font-body); margin-bottom: 1rem; max-width: 40em; }
+  article > :global(.wash) { margin: 1.75rem 0; height: clamp(120px, 17vw, 230px); }
+  .text :global(.prose :is(p, li) a) { color: var(--terra); }
   .text { max-width: 43rem; min-width: 0; }
   .text :global(.prose > :first-child) { margin-top: 0; }
   .text :global(.post-section) { margin-top: 4rem; }

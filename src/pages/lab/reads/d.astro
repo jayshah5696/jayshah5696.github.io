@@ -14,7 +14,7 @@ const { title, url, date, tags } = entry.data;
   <article>
     <div class="top">
       <header>
-        <ReadParts date={date} domain={domain} />
+        <ReadParts date={date} domain={domain} url={url} />
         <h1><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></h1>
       </header>
       <Print print={print} as="tile" class="view" />
@@ -30,6 +30,8 @@ const { title, url, date, tags } = entry.data;
 <style>
   .top { display: grid; }
   header { background: var(--dye-mor); color: var(--on-dye); padding: 1.75rem var(--gutter) 2.5rem; display: flex; flex-direction: column; align-items: flex-start; }
+  header :global(a:focus-visible) { outline-color: var(--on-dye); }
+  header :global(a.domain) { text-decoration: underline; }
   h1 { font: 400 clamp(2.2rem, 4.3vw, 3.9rem) / 1.04 var(--font-display); letter-spacing: -0.01em; margin-top: auto; padding-top: 3rem; }
   .note { padding: 3.5rem var(--gutter) 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 1.25rem; }
   .stroke { position: relative; }

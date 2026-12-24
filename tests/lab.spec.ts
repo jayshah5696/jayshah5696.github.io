@@ -106,6 +106,30 @@ test('the merged pages keep the small living details of the real pages', async (
   await expect(page.locator('.codex-thread li.is-read')).toHaveCount(3);
 });
 
+test('merged home shows work no later than today, and a whole row is the link', async ({ page }) => {
+  for (const width of [1440, 820, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const top = async (path: string) => {
+      await page.goto(origin + path);
+      return page.locator('main h3').first().evaluate((e) => e.getBoundingClientRect().top + scrollY);
+    };
+    expect(await top('/lab/home/d/')).toBeLessThanOrEqual(await top('/'));
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${origin}/lab/home/d/`);
+  await page.locator('.pair li').first().scrollIntoViewIfNeeded();
+  const box = (await page.locator('.pair li .mono').first().boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page).toHaveURL(/\/posts\//);
+});
+
+test('focus stays visible on the dyed read header', async ({ page }) => {
+  await page.goto(`${origin}/lab/reads/d/`);
+  await page.locator('main .back').focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('main a.domain')).toHaveCSS('outline-color', 'rgb(253, 249, 241)');
+});
+
 test('lab pages stay out of search engines and the sitemap', async ({ page, request }) => {
   await page.goto(`${origin}/lab/about/a/`);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, follow');
