@@ -1,6 +1,9 @@
 ---
 // LINE. "Projects as one kolam: sixteen dots, sixteen things made, one line that goes round them all."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Kolam from '../../../lab/Kolam.astro';
 import { projects } from '../../../data/projects';
 import { plainTitle, platformOf } from '../../../lab/content';
@@ -11,6 +14,7 @@ const cells = [
 ];
 ---
 <LabLayout title="Projects" description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah." class="oneline" faces={['yatra']}>
+  <Print print={BACKDROPS.projects} as="ground" class="far" />
   <header>
     <h1>Projects</h1><span class="mono">{projects.length} projects</span>
   </header>
@@ -33,7 +37,8 @@ const cells = [
 </LabLayout>
 
 <style>
-  :global(.oneline) { padding: 2.5rem var(--gutter) 0; }
+  :global(.oneline) :global(.far) { margin: 0 calc(-1 * var(--gutter)) 0.5rem; }
+  :global(.oneline) { padding: 0 var(--gutter) 0; }
   header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.25rem; margin-bottom: 2rem; }
   h1 { font: 400 clamp(3rem, 7vw, 6rem) / 1 var(--font-hand-display); }
   .mono { color: var(--ink-3); }

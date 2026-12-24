@@ -17,12 +17,20 @@ The motifs come from two crafts. **Kolam** is a line drawn with rice flour round
 | **Ink drawing**: `inkDrawJ`, `inkDrawS`, `retrace` | A hand signing its name, then going over it again. | The emblem | Headings, underlines, and the Indic names on the projects page. |
 | **Handwriting**: Kavivanar | Jay speaking, not the site. | The rotating line on About | Notes on reads, which are also Jay speaking. |
 | **Bandhani**: `Bandhani.astro`, one knot per read (added in #97) | Many small ties make one cloth. | The reads list | Single posts, notes and projects have no cloth of their own. |
-| **Jali**: `Jali.astro`, one screen per project (added in #97) | Light through a pierced wall. | Project cards on home and projects | The studies leave it out. It is stone and light, and it already has its page. |
+| **Jali**: `Jali.astro`, one screen per project (added in #97) | Light through a pierced wall. | Project cards on home and projects | The studies use it on home `b`, set into the project tiles. |
 | **Halftone print**: page headers and read images | A picture that has been through a press. Since #97 the headers move. | Most page headers, and reads | Read images have no frame from the same craft. |
 
 The emblem holds much of this vocabulary in 72 pixels. The studies mainly take it out of the emblem and give it a page.
 
-**One conflict to know about.** Every page here has a halftone header print on `master`, and #97 made those prints the main moving surface. No study uses them. Picking a direction for a page means it replaces the header print there.
+## How the living prints fit in
+
+Since #97 every page opens with a halftone print that moves. The studies keep the same print and the same script (`src/scripts/living-print.ts`), one per page, through `src/lab/Print.astro`. Each family hangs it its own way:
+
+- **a, line**: the print is the ground. It fades into the paper and the kolam is drawn below it. On reads, the kolam line frames it.
+- **b, cloth**: the print is one more printed block: a tile, a hem, a cloth on the line, or the wall behind the stamp.
+- **c, ink**: the print shows through one wide brush stroke.
+
+The reads cloth, the ringing dividers and the reading thread from #97 are not in the studies. The cloth belongs to the reads list, which is not studied. The dividers and the thread stay as they are on the real pages.
 
 ## What the studies add
 
@@ -48,4 +56,4 @@ There are two durations, one step and two easings, all in `src/lab/lab.css`.
 | `--ease-settle` | `cubic-bezier(0.22, 1, 0.36, 1)` | With `--t-settle` |
 | `--ease-draw` | `cubic-bezier(0.65, 0, 0.35, 1)` | With `--t-draw` |
 
-A kolam is **drawn**, a block **lands**, a knot **opens**. No motif borrows another's motion. Hover has no motion at all: a link underlines at once. Each page has one signature. It uses only `transform`, `opacity` and `stroke-dashoffset`, and it runs in CSS, so it plays with JavaScript off. With `prefers-reduced-motion` the page is simply finished: every line is drawn and every block is down.
+A kolam is **drawn**, a block **lands**, a knot **opens**. No motif borrows another's motion. Hover has no motion at all: a link underlines at once. Each page has one signature. It uses only `transform`, `opacity` and `stroke-dashoffset`, and it runs in CSS, so it plays with JavaScript off. The living print is the one exception: it is a WebGL canvas, and without JavaScript the still print shows. With `prefers-reduced-motion` the page is simply finished: every line is drawn and every block is down.

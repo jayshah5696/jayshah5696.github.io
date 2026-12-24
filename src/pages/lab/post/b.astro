@@ -1,6 +1,9 @@
 ---
 // CLOTH. "Post as tied-and-dyed yardage: each section opens on its own cloth, knotted from its own heading."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { pickBackdrop } from '../../../utils/backdrops';
+
 import Bandhani from '../../../lab/Bandhani.astro';
 import Sections from '../../../lab/Sections.astro';
 import Heading from '../../../lab/heads/Dyed.astro';
@@ -20,6 +23,7 @@ const { post, Content, sections, minutes, newer, older } = await postContent();
         <p class="lead">{post.data.description}</p>
       </div>
     </header>
+    <Print print={pickBackdrop(post.data.title)} as="tile" class="hem" />
     <div class="column fore">
       <TagList tags={post.data.tags} />
       <nav aria-label="Table of contents">
@@ -33,6 +37,7 @@ const { post, Content, sections, minutes, newer, older } = await postContent();
 </LabLayout>
 
 <style>
+  :global(.yardage) :global(.hem) { border-block: 5px solid #d4a843; }
   :global(.yardage) :global(.column) { max-width: calc(43rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
   header, :global(.yardage) :global(.band) { position: relative; overflow: hidden; color: var(--on-dye); background: var(--dye); display: grid; }
   header { --dye: var(--dye-terra); grid-template-rows: 15rem auto; }

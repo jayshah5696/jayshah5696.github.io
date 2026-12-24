@@ -1,6 +1,9 @@
 ---
 // INK. "About as four handwritten lines, each one underlined, then the plain record in small type."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Ink from '../../../lab/Ink.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../../../lab/about';
@@ -17,6 +20,7 @@ import { SOCIAL_LINKS } from '../../../consts';
         ))}
       </div>
     </header>
+    <Print print={BACKDROPS.about} as="swath" class="wash" />
     <div class="bio">{BIO.map((p) => <p set:html={p} />)}</div>
     <section aria-labelledby="exp">
       <h2 id="exp">Experience</h2>
@@ -36,6 +40,7 @@ import { SOCIAL_LINKS } from '../../../consts';
 </LabLayout>
 
 <style>
+  article > :global(.wash) { margin-top: 3.5rem; }
   article { padding: 2.5rem var(--gutter) 0; }
   .sign { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
   .sign :global(.portrait) { width: 64px; height: 64px; }

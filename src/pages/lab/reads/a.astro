@@ -1,6 +1,7 @@
 ---
 // LINE. "Read as a small framed print: one line runs round the picture, the note hangs beside it."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
 import Kolam from '../../../lab/Kolam.astro';
 import ReadParts from '../../../lab/ReadParts.astro';
 import TagList from '../../../components/TagList.astro';
@@ -13,7 +14,7 @@ const { title, url, date, tags } = entry.data;
   <article>
     <div class="picture draws">
       <Kolam cols={9} rows={12} has={frame(9, 12)} seed={entry.id} turn={0.32} stroke={2.6} dot={2.6} />
-      <div class="print" style={{ '--print': `url(${print.src})`, '--focus': `${print.focus}%` }}></div>
+      <Print print={print} as="tile" class="inset" />
     </div>
     <div class="note">
       <ReadParts date={date} domain={domain} />
@@ -27,8 +28,7 @@ const { title, url, date, tags } = entry.data;
 <style>
   article { padding: 1.5rem var(--gutter) 0; display: grid; gap: 2rem; }
   .picture { position: relative; width: min(100%, 300px); margin-inline: auto; align-self: start; }
-  .print { position: absolute; inset: 9.6% 12.8%; background: var(--print) 78% var(--focus) / cover no-repeat; }
-  :global(.dark) .print { filter: brightness(0.72); }
+  .picture :global(.inset) { position: absolute; inset: 9.6% 12.8%; height: auto; }
   .mono { color: var(--ink-3); }
   .note :global(.meta) { margin-top: 0.5rem; }
   .note :global(.domain) { color: var(--gold-text); }

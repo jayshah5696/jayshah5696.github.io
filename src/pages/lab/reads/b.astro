@@ -1,16 +1,18 @@
 ---
 // CLOTH. "Read as one stamp: the ten-petal mark of the reads page, pressed once, as large as the wall."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
 import Rosette from '../../../lab/Rosette.astro';
 import ReadParts from '../../../lab/ReadParts.astro';
 import TagList from '../../../components/TagList.astro';
 import { readContent } from '../../../lab/content';
-const { entry, Content, domain } = await readContent();
+const { entry, Content, domain, print } = await readContent();
 const { title, url, date, tags } = entry.data;
 ---
 <LabLayout title={title} class="stamped" faces={['yeseva']}>
   <article>
     <header>
+      <Print print={print} as="tile" class="wall" />
       <div class="press"><Rosette petals={10} rings={5} /></div>
       <div class="disc">
         <ReadParts date={date} domain={domain} />
@@ -26,6 +28,7 @@ const { title, url, date, tags } = entry.data;
 
 <style>
   header { position: relative; overflow: hidden; background: var(--dye-mor); color: var(--on-dye); display: grid; place-items: center; min-height: min(78dvh, 720px); }
+  header :global(.wall) { position: absolute; inset: 0; height: auto; }
   .press, .disc { grid-area: 1 / 1; }
   .press { position: absolute; width: max(112%, 58rem); left: 50%; top: 50%; translate: -50% -50%; }
   .press :global(.block-fill) { transform: translate(0.9px, 0.8px); }

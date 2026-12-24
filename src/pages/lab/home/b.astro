@@ -1,6 +1,10 @@
 ---
 // CLOTH. "Home as a length of block-printed cloth: every door on the site is one printed block."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+import Jali from '../../../components/Jali.astro';
+
 import Rosette from '../../../lab/Rosette.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import FormattedDate from '../../../components/FormattedDate.astro';
@@ -18,6 +22,8 @@ let n = 0;
     <a class="block face gold lands" style={`--i:${n++}`} href="/about/" aria-label="About Jay Shah">
       <Rosette petals={16} rings={2} /><Portrait size={200} />
     </a>
+
+    <Print print={BACKDROPS.home} as="tile" class="view" />
 
     <section class="block latest night lands" style={`--i:${n++}`} aria-labelledby="latest">
       <h2 id="latest" class="sr">Latest essay</h2>
@@ -41,16 +47,18 @@ let n = 0;
         {c.reads.map((r) => <li class="block plain"><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono">{domainOf(r.data.url)} <br />{monthYear(r.data.date)}</span></li>)}
       </ul>
     </section>
-    <section class="strip projects" aria-labelledby="projects">
+    <section class="strip projects" aria-labelledby="projects" data-jali-wall>
       <div class="block label terra"><Rosette petals={8} rings={2} class="corner" /><h2 id="projects">Projects</h2><a class="mono" href="/projects/">All {c.totalProjects}</a></div>
       <ul>
-        {c.projects.map((p) => <li class="block goldwash"><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}</h3><p>{p.summary}</p></li>)}
+        {c.projects.map((p, i) => <li class="block goldwash"><Jali index={i} script={p.script} /><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}</h3><p>{p.summary}</p></li>)}
       </ul>
     </section>
   </div>
 </LabLayout>
 
 <style>
+  .cloth :global(.view) { grid-column: span 12; }
+  .goldwash :global(.jali) { margin-bottom: 1.25rem; }
   .cloth { display: grid; gap: 4px; padding: 4px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .block { position: relative; overflow: hidden; padding: clamp(1.1rem, 2.2vw, 1.75rem); isolation: isolate; }
   .terra { background: var(--dye-terra); color: var(--on-dye); --petal: #873a1b; --line: #d4a843; }

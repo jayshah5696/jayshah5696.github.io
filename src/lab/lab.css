@@ -97,3 +97,16 @@
   .lands { animation: land var(--t-settle) var(--ease-settle) calc(var(--i, 0) * var(--t-step)) both; }
   .opens .knots { animation: open-knot var(--t-settle) var(--ease-settle) calc(var(--wave) * var(--t-step) * 2) both; }
 }
+
+/* ── The living print ── */
+.print { overflow: hidden; pointer-events: none; }
+.print .backdrop-print { height: 100%; background: var(--day) 50% var(--focus) / cover no-repeat; }
+.dark .print .backdrop-print { background-image: var(--night); }
+@media (max-width: 640px) {
+  .print .backdrop-print { background-image: var(--day-small); }
+  .dark .print .backdrop-print { background-image: var(--night-small); }
+}
+.print .living-print { display: block; width: 100%; height: 100%; }
+.print-ground { height: clamp(150px, 25vw, 330px); mask-image: linear-gradient(#000 50%, transparent); }
+.print-tile { height: clamp(150px, 24vw, 320px); }
+.print-swath { height: clamp(130px, 24vw, 330px); mask: var(--brush) 0 0 / 100% 100% no-repeat; }

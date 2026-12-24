@@ -1,6 +1,9 @@
 ---
 // CLOTH. "About as a rangoli at the door: the portrait is the dot in the middle, and four selves sit at its four corners."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Rosette from '../../../lab/Rosette.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../../../lab/about';
@@ -15,6 +18,7 @@ import { SOCIAL_LINKS } from '../../../consts';
       <div class="floor"><Rosette petals={16} rings={6} /><Portrait size={190} /></div>
       {SELVES.map((s, i) => <p class={`self s${i}`}>{s}</p>)}
     </header>
+    <Print print={BACKDROPS.about} as="tile" class="view" />
     <div class="three">{BIO.map((p) => <p set:html={p} />)}</div>
     <section aria-labelledby="exp">
       <h2 id="exp">Experience</h2>
@@ -34,6 +38,7 @@ import { SOCIAL_LINKS } from '../../../consts';
 </LabLayout>
 
 <style>
+  article > :global(.view) { margin: 2.5rem calc(-1 * var(--gutter)) 0; border-block: 5px solid #d4a843; }
   article { padding: 2rem var(--gutter) 0; text-align: center; }
   header { display: grid; justify-items: center; }
   h1 { font: 400 clamp(3rem, 6vw, 5rem) / 1 var(--font-hand-display); }

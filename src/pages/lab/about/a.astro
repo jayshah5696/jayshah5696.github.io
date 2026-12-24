@@ -1,12 +1,16 @@
 ---
 // LINE. "About as one thread: it leaves the portrait, passes every job and prize, and is still being drawn."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Kolam from '../../../lab/Kolam.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../../../lab/about';
 import { SOCIAL_LINKS } from '../../../consts';
 ---
 <LabLayout title="About" description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations." class="thread" faces={['yatra', 'kavivanar', 'yeseva']}>
+  <Print print={BACKDROPS.about} as="ground" />
   <article>
     <div class="spine" aria-hidden="true">
       <Kolam class="long" cols={3} rows={110} seed="gujarat-san-francisco" symmetry="x" turn={0.3} stroke={3} dot={2.6} />

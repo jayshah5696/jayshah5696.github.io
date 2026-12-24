@@ -1,6 +1,9 @@
 ---
 // INK. "Projects as a wall of names: the newest is written largest, and the Indic names are inked by hand."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import { projects } from '../../../data/projects';
 import scripts from '../../../lab/scripts.json';
 import { plainTitle, platformOf } from '../../../lab/content';
@@ -15,6 +18,7 @@ const outlines = scripts as unknown as Record<string, { box: number[]; d: string
   <header>
     <h1>Projects</h1><span class="mono">{projects.length} projects</span>
   </header>
+  <Print print={BACKDROPS.projects} as="swath" />
   <ul aria-label="All projects">
     {cells.map((p, i) => {
       const g = p.script ? outlines[p.script] : undefined;
@@ -39,6 +43,7 @@ const outlines = scripts as unknown as Record<string, { box: number[]; d: string
 </LabLayout>
 
 <style>
+  header + :global(.print) { margin-bottom: 2.5rem; }
   :global(.wall) { padding: 2.5rem var(--gutter) 0; }
   header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
   h1 { font: 400 1.75rem / 1 var(--font-hand-display); color: var(--terra); }

@@ -1,6 +1,9 @@
 ---
 // INK. "Post as a first proof: the title takes the whole sheet, headings hang in the margin, one brush crosses the page."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { pickBackdrop } from '../../../utils/backdrops';
+
 import Ink from '../../../lab/Ink.astro';
 import Sections from '../../../lab/Sections.astro';
 import Heading from '../../../lab/heads/Hung.astro';
@@ -24,12 +27,14 @@ const { post, Content, sections, minutes, newer, older } = await postContent();
         </nav>
       </div>
     </header>
+    <Print print={pickBackdrop(post.data.title)} as="swath" class="wash" />
     <div class="sheet"><Sections Heading={Heading}><Content /></Sections></div>
     <div class="sheet"><PostNav newer={newer} older={older} /></div>
   </article>
 </LabLayout>
 
 <style>
+  article > :global(.wash) { margin: 3rem 0 0; }
   article { padding: 2rem var(--gutter) 0; }
   h1 { font: 400 clamp(2.6rem, 7.6vw, 7rem) / 0.99 var(--font-display); letter-spacing: -0.015em; }
   .brush { margin: 1.25rem calc(-1 * var(--gutter)) 2rem; }

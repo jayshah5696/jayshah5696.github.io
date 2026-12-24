@@ -1,0 +1,29 @@
+---
+// The living print of the real page (src/scripts/living-print.ts), hung the way each family would hang it:
+// `ground` fades into the paper, `tile` is a printed block, `swath` shows through one wide brush stroke.
+// One per page: the script brings the first print it finds to life. Without it the still print shows.
+import type { Backdrop } from '../utils/backdrops';
+import { hash, rng } from './kolam';
+interface Props { print: Backdrop; as: 'ground' | 'tile' | 'swath'; class?: string }
+const { print, as, class: className } = Astro.props;
+const small = (src: string) => src.replace('.webp', '-640.webp');
+
+function brush(seed: string) {
+  const random = rng(hash(seed)), n = 34;
+  const hairs = Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1) - 0.5, y = 100 + t * 176, from = 12 + Math.abs(t) * 34 + random() * 14;
+    const to = Math.abs(t) < 0.3 ? 930 + random() * 62 : 760 + random() * 225;
+    return `<path d="M${from.toFixed(0)} ${(y + 4).toFixed(1)}Q500 ${(y - 7 + random() * 3).toFixed(1)} ${to.toFixed(0)} ${(y + 3 + random() * 3).toFixed(1)}" stroke-width="${(5.6 + random() * 2.4).toFixed(1)}"/>`;
+  });
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="none" stroke="#000" stroke-linecap="round">${hairs.join('')}</svg>`)}")`;
+}
+---
+<div class:list={['print', `print-${as}`, className]} style={as === 'swath' ? { '--brush': brush(print.src) } : undefined} aria-hidden="true">
+  <div class="backdrop-print" style={{
+    '--day': `url(${print.src})`,
+    '--day-small': `url(${small(print.src)})`,
+    '--night': `url(${print.night})`,
+    '--night-small': `url(${small(print.night)})`,
+    '--focus': `${print.focus}%`,
+  }} data-day={print.src} data-night={print.night} data-focus={print.focus} data-life={JSON.stringify(print.life)} />
+</div>

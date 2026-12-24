@@ -12,6 +12,8 @@ const browser = await launch();
 const cases = DIRECTIONS.filter((d) => !process.argv[3] || d.page.match(process.argv[3])).flatMap((d) => [390, 1440].flatMap((w) => ['light', 'dark'].map((c) => [d, w, c])));
 const rows = await pool(cases, 5, async ([d, width, colorScheme]) => {
   const page = await open(browser, LAB + d.path, { viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' });
+  // Sticky boxes move while the page is scrolled, away from where their text was found.
+  await page.evaluate(() => { for (const e of document.querySelectorAll('main *')) if (getComputedStyle(e).position === 'sticky') { e.style.position = 'relative'; e.style.top = 'auto'; } });
   const texts = await page.evaluate(() => {
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const out = [];

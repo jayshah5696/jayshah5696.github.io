@@ -1,6 +1,9 @@
 ---
 // INK. "Home as one written page: no cards and no boxes, only a sentence, a brush and the work."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Ink from '../../../lab/Ink.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import FormattedDate from '../../../components/FormattedDate.astro';
@@ -13,6 +16,7 @@ const c = await homeContent();
     <p class="says">Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
     <div class="inks"><Ink seed="home" length={1000} weight={15} bristles={17} /></div>
   </header>
+  <Print print={BACKDROPS.home} as="swath" class="wash" />
 
   <section class="latest" aria-labelledby="latest">
     <h2 id="latest" class="sr">Latest essay</h2>
@@ -45,6 +49,7 @@ const c = await homeContent();
 </LabLayout>
 
 <style>
+  :global(.letter) :global(.wash) { margin-top: clamp(2.5rem, 5vw, 4rem); }
   :global(.letter) { padding: 2.5rem var(--gutter) 0; }
   .sign { display: flex; align-items: center; gap: 1rem; }
   .sign :global(.portrait) { width: 64px; height: 64px; }

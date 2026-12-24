@@ -1,11 +1,12 @@
 ---
 // INK. "Read as a page with writing in the margin: the title is print, the note is by hand, a brush line joins them."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
 import Ink from '../../../lab/Ink.astro';
 import ReadParts from '../../../lab/ReadParts.astro';
 import TagList from '../../../components/TagList.astro';
 import { readContent } from '../../../lab/content';
-const { entry, Content, domain } = await readContent();
+const { entry, Content, domain, print } = await readContent();
 const { title, url, date, tags } = entry.data;
 ---
 <LabLayout title={title} class="annotated" faces={['yeseva', 'kavivanar']}>
@@ -14,6 +15,7 @@ const { title, url, date, tags } = entry.data;
       <ReadParts date={date} domain={domain} />
       <h1><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></h1>
     </header>
+    <Print print={print} as="swath" class="wash" />
     <div class="stroke inks"><Ink seed={entry.id} length={520} weight={9} bristles={12} vertical /></div>
     <div class="hand">
       <Content />
@@ -27,6 +29,7 @@ const { title, url, date, tags } = entry.data;
   header { grid-column: 1 / -1; }
   :global(.annotated) :global(.mono) { color: var(--ink-3); }
   h1 { font: 400 clamp(2.4rem, 5.5vw, 5.1rem) / 0.99 var(--font-display); letter-spacing: -0.015em; margin-block: 1.75rem 2rem; }
+  article > :global(.wash) { grid-column: 1 / -1; margin-bottom: 1.5rem; }
   .stroke { position: relative; }
   .stroke :global(.ink) { position: absolute; inset: 0; height: 100%; width: 26px; }
   .hand { font: 400 clamp(1.2rem, 1.75vw, 1.5rem) / 1.6 var(--font-hand); color: var(--ink); }
@@ -36,6 +39,7 @@ const { title, url, date, tags } = entry.data;
   .hand > :global(ul li)::before { content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 0.38em; height: 0.38em; border-radius: 50%; background: var(--terra); }
   @media (min-width: 1024px) {
     article { grid-template-columns: 4fr 34px 8fr; column-gap: 1.75rem; }
+    article > :global(.wash) { grid-column: 1; height: 300px; margin: 0.5rem 0 0; }
     .stroke { grid-column: 2; }
     .stroke :global(.ink) { width: 34px; }
     .hand { max-width: 40rem; padding-block: 0.5rem; }

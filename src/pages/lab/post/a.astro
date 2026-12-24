@@ -1,6 +1,9 @@
 ---
 // LINE. "Post as a manuscript: the kolam in the margin belongs to this slug alone, and it is drawn as you read."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { pickBackdrop } from '../../../utils/backdrops';
+
 import Kolam from '../../../lab/Kolam.astro';
 import Sections from '../../../lab/Sections.astro';
 import Heading from '../../../lab/heads/Manuscript.astro';
@@ -11,6 +14,7 @@ import { postContent } from '../../../lab/content';
 const { post, Content, sections, minutes, newer, older } = await postContent();
 ---
 <LabLayout title={post.data.title} description={post.data.description} class="manuscript" faces={['yeseva']}>
+  <Print print={pickBackdrop(post.data.title)} as="ground" />
   <article>
     <header>
       <p class="mono"><FormattedDate date={post.data.date} /> <span aria-hidden="true">·</span> {minutes}</p>

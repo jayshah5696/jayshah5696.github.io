@@ -1,6 +1,9 @@
 ---
 // LINE. "Home as a doorstep at dawn: one line, never lifted, is drawn round every dot and round the portrait."
 import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import { BACKDROPS } from '../../../utils/backdrops';
+
 import Kolam from '../../../lab/Kolam.astro';
 import Portrait from '../../../lab/Portrait.astro';
 import FormattedDate from '../../../components/FormattedDate.astro';
@@ -19,6 +22,7 @@ const c = await homeContent();
       <a href="/about/" aria-label="About Jay Shah"><Portrait size={190} /></a>
     </div>
   </header>
+  <Print print={BACKDROPS.home} as="ground" class="horizon" />
 
   <section class="latest" aria-labelledby="latest">
     <h2 id="latest" class="sr">Latest essay</h2>
@@ -55,6 +59,7 @@ const c = await homeContent();
 </LabLayout>
 
 <style>
+  :global(.threshold) :global(.horizon) { margin: 0 calc(-1 * var(--gutter)) 3rem; height: clamp(190px, 34vw, 460px); mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent); }
   :global(.threshold) { padding-inline: var(--gutter); }
   header { display: grid; align-items: center; gap: 2rem; padding-block: 2.5rem 3rem; }
   h1 { font: 400 clamp(3.75rem, 10.5vw, 8.75rem) / 0.92 var(--font-hand-display); text-wrap: wrap; }
