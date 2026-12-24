@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BACKDROPS } from '../utils/backdrops';
+import Bandhani from '../components/Bandhani.astro';
 import ReadCard from '../components/ReadCard.astro';
 import { getCollection } from 'astro:content';
 import { normalizeTagSlug, getTagDotClass } from '../utils/tags';
@@ -22,9 +23,9 @@ const tagCounts: Record<string, number> = {};
 
 entries.forEach((entry) => {
   const date = entry.data.date;
-  const year = date.getFullYear().toString();
-  const monthName = date.toLocaleString('en-US', { month: 'long' });
-  const monthNum = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear().toString();
+  const monthName = date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+  const monthNum = String(date.getUTCMonth() + 1).padStart(2, '0');
 
   if (!grouped[year]) grouped[year] = {};
   if (!grouped[year][monthNum]) {
@@ -47,12 +48,13 @@ const topTopics = Object.entries(tagCounts)
 <BaseLayout
   title="Reads"
   backdrop={BACKDROPS.reads}
+  wide
   searchable={false}
   description="Curated papers, articles, and links on AI, ML systems, and engineering with personal notes by Jay Shah."
 >
   <header class="reveal mb-10">
     <div class="flex items-baseline gap-3.5 flex-wrap">
-      <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
+      <h1 class="font-hand-display text-5xl sm:text-6xl text-ink dark:text-silk carved-heading leading-[1.05] tracking-normal">
         Reads
       </h1>
       <span class="font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
@@ -90,6 +92,8 @@ const topTopics = Object.entries(tagCounts)
     <p class="font-body text-sm text-ink-muted dark:text-silk-muted">No reading notes yet.</p>
   ) : (
     <div class="space-y-8">
+      <Bandhani entries={entries} />
+
       <!-- Quiet underline search input -->
       <div class="reveal flex items-center gap-3 pb-2.5 border-b border-terra/20 dark:border-gold/20 focus-within:border-terra dark:focus-within:border-terra-light transition-colors duration-150">
         <svg class="size-4 text-ink-faint dark:text-silk-faint shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -430,6 +434,7 @@ const topTopics = Object.entries(tagCounts)
       var isEmpty = totalVisible === 0 && hasActiveFilters;
       if (emptyStateEl) emptyStateEl.classList.toggle('hidden', !isEmpty);
       if (timelineRoot) timelineRoot.classList.toggle('hidden', isEmpty);
+      document.dispatchEvent(new Event('reads:filter')); // the bandhani cloth dims what the filter hides
     }
 
     applyFilters();

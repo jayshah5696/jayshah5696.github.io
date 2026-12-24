@@ -6,13 +6,12 @@ import KolamDivider from '../components/KolamDivider.astro';
 import { projects } from '../data/projects';
 import { SOCIAL_LINKS } from '../consts';
 
-const needsColophonCell = projects.length % 2 === 1;
 ---
 
-<BaseLayout title="Projects" backdrop={BACKDROPS.projects} description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah.">
+<BaseLayout title="Projects" wide backdrop={BACKDROPS.projects} description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah.">
   <header class="reveal mb-12" style="--index: 0;">
     <div class="flex items-baseline gap-3.5 flex-wrap">
-      <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
+      <h1 class="font-hand-display text-5xl sm:text-6xl text-ink dark:text-silk carved-heading leading-[1.05] tracking-normal">
         Projects
       </h1>
       <span class="font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
@@ -23,7 +22,7 @@ const needsColophonCell = projects.length % 2 === 1;
 
   <!-- Unified Architectural Hairline Lattice: uniform stone cells with illuminated hover -->
   <section aria-label="All projects" class="reveal" style="--index: 1;">
-    <div class="vav-lattice grid grid-cols-1 sm:grid-cols-2">
+    <div class="vav-lattice grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-jali-wall>
       {projects.map((project, i) => (
         <ProjectCard
           title={project.title}
@@ -37,8 +36,7 @@ const needsColophonCell = projects.length % 2 === 1;
         />
       ))}
 
-      {needsColophonCell && (
-        <article class="group vav-cell flex flex-col justify-start p-4 sm:p-6 min-h-[132px] sm:min-h-[152px]">
+      <article class="group vav-cell col-span-full p-4 sm:p-5">
           <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
             <span class="font-mono text-[11px] text-ink-faint dark:text-silk-faint tabular-nums">
               &infin;
@@ -62,8 +60,7 @@ const needsColophonCell = projects.length % 2 === 1;
             </p>
           </div>
           <span class="lattice-bindu-wm" aria-hidden="true" />
-        </article>
-      )}
+      </article>
     </div>
   </section>
 

@@ -56,7 +56,7 @@ const showToc = sections.length > 2;
         <span class="whitespace-nowrap">{stats.text}</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl text-ink dark:text-silk leading-tight text-balance carved-heading" data-pagefind-weight="10">
+      <h1 style={`view-transition-name: post-${Astro.url.pathname.split('/')[2]}`} class="font-display text-3xl sm:text-4xl text-ink dark:text-silk leading-tight text-balance carved-heading" data-pagefind-weight="10">
         {title}
       </h1>
 

@@ -84,6 +84,7 @@ const LEDGERS = [
   title="About"
   backdrop={BACKDROPS.about}
   description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations."
+  wide
   jsonLdType="ProfilePage"
 >
   <article>
@@ -91,7 +92,7 @@ const LEDGERS = [
     <header class="reveal mb-14" style="--index: 0;">
       <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-7">
         <div class="min-w-0 flex-1">
-          <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal">
+          <h1 class="font-hand-display text-5xl sm:text-6xl text-ink dark:text-silk carved-heading leading-[1.05] tracking-normal">
             About
           </h1>
 
@@ -129,13 +130,13 @@ const LEDGERS = [
         <!-- Bigger Portrait with Delicate Kolam Halo -->
         <div class="relative shrink-0 self-start sm:self-center">
           <PortraitHalo />
-          <div class="relative size-28 sm:size-32 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs">
+          <div class="relative size-28 sm:size-40 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs">
             <div class="relative size-full rounded-full overflow-hidden">
               <Image
                 src={profileImage}
                 alt="Jay Shah"
-                width={128}
-                height={128}
+                width={160}
+                height={160}
                 densities={[1.5, 2]}
                 quality={92}
                 class="size-full object-cover object-top rounded-full"
@@ -170,6 +171,7 @@ const LEDGERS = [
       <StepwellTimeline items={CAREER_ITEMS} />
     </section>
 
+    <div class="lg:grid lg:grid-cols-2 lg:gap-14">
     {LEDGERS.map((ledger, ledgerIndex) => (
     <section aria-labelledby={ledger.id} class="reveal mt-16" style={`--index: ${3 + ledgerIndex};`}>
       <div class="flex items-center gap-3 mb-4">
@@ -209,6 +211,7 @@ const LEDGERS = [
       </ul>
     </section>
     ))}
+    </div>
 
     <KolamDivider class="mt-20" />
   </article>

@@ -1,0 +1,120 @@
+---
+// A pierced stone screen (jali) set in an arch, one pattern per project, with a lamp behind it.
+// Used inside a `.vav-lattice[data-jali-wall]`: one lamp lights the whole wall and follows the pointer.
+interface Props {
+  /** Picks the pattern. */
+  index: number;
+  /** Project name in its own script, carved on a solid block. */
+  script?: string;
+}
+const { index, script } = Astro.props;
+
+const PATTERNS = [
+  { w: 30, h: 30, d: 'M15 0L30 15 15 30 0 15ZM4.4 4.4H25.6V25.6H4.4Z' },
+  { w: 26, h: 45, d: 'M13 0V7.5L0 15V30L13 37.5V45M13 7.5L26 15V30L13 37.5' },
+  { w: 28, h: 28, d: 'M0 14A14 14 0 0 1 28 14M-14 28A14 14 0 0 1 14 28A14 14 0 0 1 42 28M-14 0A14 14 0 0 1 14 0A14 14 0 0 1 42 0' },
+  { w: 24, h: 24, d: 'M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0' },
+  { w: 32, h: 32, d: 'M0 0L32 32M32 0L0 32M16 6A10 10 0 1 0 16 26A10 10 0 1 0 16 6' },
+  { w: 28, h: 28, d: 'M0 8H8V0M20 0V8H28M28 20H20V28M8 28V20H0M8 8L20 20M20 8L8 20' },
+];
+const { w, h, d } = PATTERNS[index % PATTERNS.length];
+const id = `jali-${index}`;
+---
+
+<div class="jali" aria-hidden="true" data-pagefind-ignore>
+  <svg width="100%" height="100%">
+    <defs>
+      <pattern id={id} width={w} height={h} patternUnits="userSpaceOnUse" x="50%"><path d={d} /></pattern>
+    </defs>
+    <rect class="jali-shade" x="-20" y="-20" width="120%" height="140%" fill={`url(#${id})`} />
+    <rect class="jali-stone" width="100%" height="100%" fill={`url(#${id})`} />
+    <rect class="jali-edge" width="100%" height="100%" fill={`url(#${id})`} />
+  </svg>
+  {script && <span class="jali-script">{script}</span>}
+</div>
+
+<style>
+  .jali {
+    --stone: #f1e2c4;
+    --stone-lit: #fffaf0;
+    --lamp: #ffe29a;
+    --glow: #e9a043;
+    --room: #a34824;
+    --deep: #5c2412;
+    position: relative;
+    height: 148px;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 76% 76% 0 0;
+    border: 5px solid var(--stone);
+    outline: 1px solid rgba(163, 72, 36, 0.35);
+    /* The shared lamp, over a faint one of its own so a far arch never goes out. */
+    background:
+      radial-gradient(circle 420px at var(--x, 60%) var(--y, 40%), var(--lamp), var(--glow) 22%, transparent 70%),
+      radial-gradient(ellipse 75% 95% at 50% 100%, var(--glow), var(--room) 55%, var(--deep));
+  }
+  :global(.dark) .jali {
+    --stone: #33294a;
+    --stone-lit: #51446c;
+    --lamp: #ffe09a;
+    --glow: #e8963c;
+    --room: #6b2c33;
+    --deep: #120d1b;
+    outline-color: rgba(232, 196, 98, 0.28);
+  }
+  @media (max-width: 640px) { .jali { height: 124px; } }
+  svg { position: absolute; inset: 0; }
+  path { fill: none; stroke: var(--stone); stroke-width: 4.4; }
+  /* One pattern, three passes: cast shadow, stone, and a thin lit edge. */
+  .jali-shade { filter: brightness(0) opacity(0.34); transform: translate(var(--sx, 3px), var(--sy, 3px)); }
+  .jali-edge { filter: brightness(1.5) opacity(0.3); transform: translate(-0.7px, -0.7px); }
+  .jali-script {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    min-width: 46%;
+    padding: 10px 16px 7px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 30px;
+    line-height: 1.25;
+    color: #873a1b;
+    text-shadow: 0 1px 0 var(--stone-lit), 0 -1px 0 rgba(60, 20, 5, 0.25);
+    background: var(--stone);
+    border-radius: 14px 14px 0 0;
+  }
+  :global(.dark) .jali-script { color: #e8c462; text-shadow: 0 -1px 0 #120d1b; }
+</style>
+
+<script>
+  let wall: HTMLElement | null = null, x = 0, y = 0, queued = false;
+
+  function light() {
+    queued = false;
+    if (!wall) return;
+    const boxes = [...wall.querySelectorAll<HTMLElement>('.jali')].map((el) => [el, el.getBoundingClientRect()] as const);
+    for (const [el, b] of boxes) {
+      const px = x - b.left, py = y - b.top;
+      const far = Math.hypot(px - b.width / 2, py - b.height / 2) || 1, k = Math.min(5, far / 26) / far;
+      el.style.setProperty('--x', `${px}px`);
+      el.style.setProperty('--y', `${py}px`);
+      el.style.setProperty('--sx', `${(b.width / 2 - px) * k}px`);
+      el.style.setProperty('--sy', `${(b.height / 2 - py) * k}px`);
+    }
+  }
+  // At rest the lamp hangs near the top left of the wall.
+  document.addEventListener('astro:page-load', () => {
+    wall = document.querySelector('[data-jali-wall]');
+    if (!wall) return;
+    const b = wall.getBoundingClientRect();
+    x = b.left + b.width * 0.36;
+    y = b.top + 90;
+    light();
+  });
+  addEventListener('pointermove', (e) => {
+    if (!wall || !(e.target instanceof Element) || !wall.contains(e.target)) return;
+    x = e.clientX;
+    y = e.clientY;
+    if (!queued) { queued = true; requestAnimationFrame(light); }
+  }, { passive: true });
+</script>

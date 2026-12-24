@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // Writes a 640px-wide phone copy (<name>-640.webp) next to each halftone backdrop print.
+// Every print also needs a <name>-night.webp. The ones not painted by hand came from ImageMagick:
+//   magick day.webp -modulate 100,122 -fill '#2a2f66' -colorize 9 \( -size 1x1 xc:'#9a94bd' -scale 1000x400! \)
+//     -compose multiply -composite -level 4%,97%,0.86 -quality 78 day-night.webp
 // BaseLayout serves it to narrow screens. Re-run after adding or replacing a print.
 import fs from 'node:fs';
 import path from 'node:path';

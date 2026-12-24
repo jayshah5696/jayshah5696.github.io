@@ -20,6 +20,8 @@ interface Props {
   includeDefaultJsonLd?: boolean;
   /** Halftone print shown behind the page header, fading into the paper. Pick one from utils/backdrops. */
   backdrop?: Backdrop;
+  /** Use the full column. For list pages, never for long reading. */
+  wide?: boolean;
   /** Index this page in site search. Turn off on listing pages, whose entries have their own pages. */
   searchable?: boolean;
 }
@@ -35,6 +37,7 @@ const {
   tags,
   includeDefaultJsonLd = true,
   backdrop,
+  wide = false,
   searchable = true,
 } = Astro.props;
 
@@ -147,14 +150,14 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
           <div class="backdrop-print" style={{
             '--day': `url(${backdrop.src})`,
             '--day-small': `url(${backdrop.src.replace('.webp', '-640.webp')})`,
-            '--night': backdrop.night && `url(${backdrop.night})`,
-            '--night-small': backdrop.night && `url(${backdrop.night.replace('.webp', '-640.webp')})`,
+            '--night': `url(${backdrop.night})`,
+            '--night-small': `url(${backdrop.night.replace('.webp', '-640.webp')})`,
             '--focus': `${backdrop.focus}%`,
-          }} data-paired={backdrop.night ? '' : undefined} />
+          }} data-day={backdrop.src} data-night={backdrop.night} data-focus={backdrop.focus} data-life={JSON.stringify(backdrop.life)} />
         </div>
       )}
       <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
-        <div class="w-full max-w-[700px] min-w-0 flex flex-col">
+        <div class:list={['w-full min-w-0 flex flex-col', wide ? 'max-w-[1040px]' : 'max-w-[700px]']}>
           <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body={searchable ? '' : undefined}>
             <slot />
           </main>
@@ -181,6 +184,11 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
         )}
       </div>
     </div>
+
+    <script>
+      import '../scripts/living-print';
+      import '../scripts/pluck';
+    </script>
 
     <script is:inline>
       // Theme toggle + View Transitions compatibility
