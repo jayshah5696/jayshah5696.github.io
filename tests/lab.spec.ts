@@ -90,6 +90,18 @@ test('the merged pages keep the small living details of the real pages', async (
   expect(await showing()).toEqual(['an ML engineer.']);
   await expect.poll(showing, { timeout: 5000 }).toEqual(['a tool builder.']);
 
+  // The stroke and the window that uncovers it pause together. Otherwise the stroke lands under the wrong word.
+  await page.reload();
+  await page.waitForFunction(() => Number(document.querySelector('.words')!.getAnimations()[0]?.currentTime) > 3500);
+  await page.locator('.say').hover();
+  await page.waitForTimeout(600);
+  const drift = await page.locator('.self').evaluateAll((all) => all.map((e) => {
+    const x = (q: string) => new DOMMatrix(getComputedStyle(e.querySelector(q)!).transform).e;
+    return Math.abs(x('.stroke') + x('.ink'));
+  }));
+  expect(Math.max(...drift)).toBeLessThan(2);
+  await page.mouse.move(0, 0);
+
   // Home: the lamp behind the jali follows the pointer, and the lead image grows a little on hover.
   await page.goto(`${origin}/lab/home/d/`);
   const jali = page.locator('.jali').first();

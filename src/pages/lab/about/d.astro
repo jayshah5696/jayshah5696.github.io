@@ -72,7 +72,7 @@ import { SOCIAL_LINKS } from '../../../consts';
        Drawing it by stroke-dashoffset repaints on the main thread and skipped frames during a scroll. */
     .stroke { animation: stay 12s linear var(--turn) infinite backwards, window 12s var(--ease-draw) var(--turn) infinite backwards; }
     .self :global(.ink) { animation: still 12s var(--ease-draw) var(--turn) infinite backwards; }
-    .say:hover :is(.words, .stroke, :global(.ink)) { animation-play-state: paused; }
+    .say:hover .words, .say:hover .stroke, .say:hover :global(.ink) { animation-play-state: paused; }
   }
   @keyframes turn {
     0% { opacity: 0; transform: translateY(55%); }
