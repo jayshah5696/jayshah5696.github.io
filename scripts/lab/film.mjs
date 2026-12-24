@@ -7,8 +7,8 @@ import { LAB, REAL, DIRECTIONS, launch, open } from './shared.mjs';
 const [, , out = 'films', filter = ''] = process.argv;
 const FPS = 30, LENGTH = 5, size = { width: 1440, height: 900 };
 // Where the signature follows the scroll, start scrolling at once. Elsewhere let it finish first.
-const BY_SCROLL = ['post/a', 'projects/b', 'projects/c', 'about/a'];
-const DISTANCE = { 'post/a': 2600, 'about/a': 1500 };
+const BY_SCROLL = ['post/a', 'post/d', 'projects/b', 'projects/c', 'about/a'];
+const DISTANCE = { 'post/a': 2600, 'post/d': 2600, 'about/a': 1500 };
 fs.mkdirSync(out, { recursive: true });
 const browser = await launch({ args: ['--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=gl-egl'] });
 const targets = [...DIRECTIONS, ...Object.entries(REAL).map(([p, path]) => ({ name: `${p}/today`, path }))];
@@ -20,7 +20,7 @@ for (const { name, path } of targets.filter((d) => d.name.match(filter))) {
   await page.clock.install();
   await page.clock.pauseAt(Date.now() + 1000);
   await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })));
-  const from = BY_SCROLL.includes(name) ? 0.4 : 2.7;
+  const from = name === 'about/d' ? 4.4 : BY_SCROLL.includes(name) ? 0.4 : 2.7;
   const room = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   const distance = Math.min(room, DISTANCE[name] ?? 1100);
   for (let i = 0; i < FPS * LENGTH; i++) {

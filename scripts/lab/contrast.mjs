@@ -9,11 +9,12 @@ const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) **
 const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const browser = await launch();
-const cases = DIRECTIONS.filter((d) => !process.argv[3] || d.page.match(process.argv[3])).flatMap((d) => [390, 1440].flatMap((w) => ['light', 'dark'].map((c) => [d, w, c])));
+const cases = DIRECTIONS.filter((d) => !process.argv[3] || d.name.match(process.argv[3])).flatMap((d) => [390, 1440].flatMap((w) => ['light', 'dark'].map((c) => [d, w, c])));
 const rows = await pool(cases, 5, async ([d, width, colorScheme]) => {
   const page = await open(browser, LAB + d.path, { viewport: { width, height: 900 }, colorScheme, reducedMotion: 'reduce' });
   // Sticky boxes move while the page is scrolled, away from where their text was found.
   await page.evaluate(() => { for (const e of document.querySelectorAll('main *')) if (getComputedStyle(e).position === 'sticky') { e.style.position = 'relative'; e.style.top = 'auto'; } });
+  await page.evaluate(() => document.querySelectorAll('main details').forEach((e) => { e.open = true; }));
   const texts = await page.evaluate(() => {
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const out = [];
@@ -49,7 +50,7 @@ const rows = await pool(cases, 5, async ([d, width, colorScheme]) => {
     const glyph = (x, y) => { const i = (y * info.width + x) * 3; return x >= 0 && y >= 0 && x < info.width && y < info.height && Math.abs(withText[i] - data[i]) + Math.abs(withText[i + 1] - data[i + 1]) + Math.abs(withText[i + 2] - data[i + 2]) > 60; };
     const near = (x, y) => glyph(x, y) || glyph(x - 2, y) || glyph(x + 2, y) || glyph(x, y - 2) || glyph(x, y + 2);
     for (const t of texts) {
-      if (t.done || t.y < y0 + (width < 1024 ? 60 : 0) || t.y + t.h > y0 + 900) continue;
+      if (t.done || (y0 && t.y < y0 + (width < 1024 ? 60 : 0)) || t.y + t.h > y0 + 900) continue;
       t.done = true; n++;
       const L = [];
       for (let y = Math.max(0, Math.round(t.y - y0)); y < Math.min(info.height, t.y - y0 + t.h); y++)

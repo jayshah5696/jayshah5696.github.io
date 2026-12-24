@@ -10,6 +10,20 @@ Read down one letter to see a single family across the site. Mix letters to see 
 
 The columns are today, a, b and c. In each one: light at 1440 wide, then dark at 1440 and light at 390. GitHub does not play the films inline, so open a link to watch one. They are rendered frame by frame, so judge the look from them and the smoothness from [the metrics](proof.md).
 
+## Merged
+
+The second round, built from feedback on the first. Today is above, merged is below.
+
+![Today above, the merged set below](sheets/merged.webp)
+
+| Page | Brief | Film | Route |
+| --- | --- | --- | --- |
+| home | One dyed block for the name, one kolam line round the portrait, and plain paper for the rest. | [5 seconds](films/home-d.mp4) | `/lab/home/d/` |
+| post | A large title and one brush stroke, the reading thread in the margin, a thin tied ribbon at each section. | [5 seconds](films/post-d.mp4) | `/lab/post/d/` |
+| reads | The title on one green cloth beside the living print, then the note by hand. | [5 seconds](films/reads-d.mp4) | `/lab/reads/d/` |
+| projects | Direction a, as it is. | [5 seconds](films/projects-a.mp4) | `/lab/projects/a/` |
+| about | One handwritten line that changes, with the brush redrawn under each turn. | [5 seconds](films/about-d.mp4) | `/lab/about/d/` |
+
 ## Home
 
 ![home: today, then directions a, b and c](sheets/home.webp)

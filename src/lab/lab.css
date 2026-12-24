@@ -110,3 +110,12 @@
 .print-ground { height: clamp(150px, 25vw, 330px); mask-image: linear-gradient(#000 50%, transparent); }
 .print-tile { height: clamp(150px, 24vw, 320px); }
 .print-swath { height: clamp(130px, 24vw, 330px); mask: var(--brush) 0 0 / 100% 100% no-repeat; }
+
+/* ── Small living details of the real pages, kept in the merged `d` pages ── */
+.lab .vav-row-hover { transition: none; }
+.lab :is(.wave-terra-strand, .wave-gold-strand)[class] { stroke-width: 1.1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab .wave-terra-strand[class] { animation-name: breathe; }
+  .lab .wave-gold-strand[class] { animation-name: breathe; animation-delay: -3.5s; }
+}
+@keyframes breathe { 0%, 100% { opacity: 0.34; } 50% { opacity: 0.78; } }

@@ -1,0 +1,7 @@
+---
+// A thin tied ribbon, knotted from the heading, then the heading on plain paper.
+import Bandhani from '../Bandhani.astro';
+const { id, title } = Astro.props;
+---
+<div class="ribbon" aria-hidden="true"><Bandhani seed={title} width={152} height={26} pitch={17} knot={2.7} waves={1} /></div>
+<h2 id={id}><a href={`#${id}`} set:html={title} /></h2>

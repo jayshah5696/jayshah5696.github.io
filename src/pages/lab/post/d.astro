@@ -1,0 +1,52 @@
+---
+// MERGED. The big title and brush of `c`, the reading thread of the real page in the margin, a thin tied ribbon at each section.
+import LabLayout from '../../../lab/LabLayout.astro';
+import Print from '../../../lab/Print.astro';
+import Ink from '../../../lab/Ink.astro';
+import Sections from '../../../lab/Sections.astro';
+import Heading from '../../../lab/heads/Hem.astro';
+import PostNav from '../../../lab/PostNav.astro';
+import CodexScrubber from '../../../components/CodexScrubber.astro';
+import KolamDivider from '../../../components/KolamDivider.astro';
+import TagList from '../../../components/TagList.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import { pickBackdrop } from '../../../utils/backdrops';
+import { postContent } from '../../../lab/content';
+const { post, Content, sections, minutes, newer, older } = await postContent();
+---
+<LabLayout title={post.data.title} description={post.data.description} class="post-d" faces={['yeseva', 'italic']}>
+  <article>
+    <header>
+      <p class="mono"><FormattedDate date={post.data.date} /> <span aria-hidden="true">·</span> {minutes}</p>
+      <h1 style={`view-transition-name: post-${post.id}`}>{post.data.title}</h1>
+      <div class="inks brush"><Ink seed={post.id} length={1000} weight={18} bristles={18} /></div>
+      <div class="under"><p class="lead">{post.data.description}</p><TagList tags={post.data.tags} /></div>
+    </header>
+    <Print print={pickBackdrop(post.data.title)} as="swath" class="wash" />
+    <CodexScrubber headings={sections} variant="inline" />
+    <div class="sheet">
+      <CodexScrubber headings={sections} variant="sidebar" />
+      <div class="text">
+        <Sections Heading={Heading}><Content /></Sections>
+        <KolamDivider class="my-14" />
+        <PostNav newer={newer} older={older} />
+      </div>
+    </div>
+  </article>
+</LabLayout>
+
+<style>
+  article { padding: 2rem var(--gutter) 0; }
+  .mono { color: var(--ink-3); }
+  h1 { font: 400 clamp(2.4rem, 6.2vw, 5.6rem) / 1.02 var(--font-display); letter-spacing: -0.012em; margin-top: 1rem; text-wrap: balance; }
+  .brush { margin: 1rem calc(-1 * var(--gutter)) 1.75rem; }
+  .brush :global(.ink) { height: clamp(22px, 3.4vw, 46px); }
+  .lead { font: italic 400 clamp(1.25rem, 1.9vw, 1.5rem) / 1.45 var(--font-body); margin-bottom: 1.25rem; max-width: 40em; }
+  article > :global(.wash) { margin: 2.5rem 0; }
+  .text { max-width: 43rem; min-width: 0; }
+  .text :global(.prose > :first-child) { margin-top: 0; }
+  .text :global(.post-section) { margin-top: 4rem; }
+  .text :global(.ribbon) { position: relative; width: 9.5rem; height: 26px; overflow: hidden; background: var(--dye-terra); margin-bottom: 1rem; }
+  .text :global(.post-section > h2) { font: 400 clamp(1.7rem, 2.6vw, 2.2rem) / 1.15 var(--font-display); scroll-margin-top: 5rem; margin-bottom: 1.5rem; }
+  @media (min-width: 1280px) { .sheet { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4.5rem; } }
+</style>

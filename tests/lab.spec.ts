@@ -9,7 +9,9 @@ const REAL: Record<string, string> = {
   projects: '/projects/',
   about: '/about/',
 };
-const LABS = Object.keys(REAL).flatMap((page) => ['a', 'b', 'c'].map((v) => ({ page, path: `/lab/${page}/${v}/` })));
+// `d` is the merged version. Projects has none: its `a` was picked as it is.
+const versions = (page: string) => (page === 'projects' ? ['a', 'b', 'c'] : ['a', 'b', 'c', 'd']);
+const LABS = Object.keys(REAL).flatMap((page) => versions(page).map((v) => ({ page, v, path: `/lab/${page}/${v}/` })));
 
 test.beforeEach(async ({ page }) => {
   await page.route((u) => u.hostname !== 'localhost', (r) => r.abort());
@@ -25,7 +27,7 @@ const words = () => {
 };
 const count = (list: string[]) => list.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map<string, number>());
 
-for (const { page: name, path } of LABS) {
+for (const { page: name, v, path } of LABS) {
   test(`${path} keeps the copy of the real page`, async ({ page }) => {
     await page.goto(origin + REAL[name]);
     const real = count(await page.evaluate(words));
@@ -48,7 +50,9 @@ for (const { page: name, path } of LABS) {
       return [...new Set([...props, ...transitions])].filter((p) => !['offset', 'computedOffset', 'easing', 'composite'].includes(p));
     });
     expect(animated.length).toBeGreaterThan(0);
-    expect(animated.filter((p) => !['transform', 'opacity', 'strokeDashoffset'].includes(p))).toEqual([]);
+    // The merged post keeps the reading thread and colour changes of the real page's contents list.
+    const kept = v === 'd' && name === 'post' ? ['clip-path', 'box-shadow', 'color', 'background-color', 'border-color', 'text-decoration-color', 'outline-color', 'fill', 'stroke', '--tw-gradient-from', '--tw-gradient-via', '--tw-gradient-to'] : [];
+    expect(animated.filter((p) => !['transform', 'opacity', 'strokeDashoffset', ...kept].includes(p))).toEqual([]);
   });
 
   test(`${path} is complete with reduced motion and with JavaScript off`, async ({ browser }) => {
@@ -77,6 +81,30 @@ for (const { page: name, path } of LABS) {
     }
   });
 }
+
+test('the merged pages keep the small living details of the real pages', async ({ page }) => {
+  // About: the four selves take turns, one at a time.
+  await page.goto(`${origin}/lab/about/d/`);
+  const showing = () => page.evaluate(() => [...document.querySelectorAll('.words')].filter((e) => getComputedStyle(e).opacity === '1').map((e) => e.textContent));
+  await page.waitForTimeout(1500);
+  expect(await showing()).toEqual(['an ML engineer.']);
+  await expect.poll(showing, { timeout: 5000 }).toEqual(['a tool builder.']);
+
+  // Home: the lamp behind the jali follows the pointer, and the lead image grows a little on hover.
+  await page.goto(`${origin}/lab/home/d/`);
+  const jali = page.locator('.jali').first();
+  await jali.scrollIntoViewIfNeeded();
+  const before = await jali.evaluate((e) => e.style.getPropertyValue('--x'));
+  await page.locator('.jali').last().hover();
+  await expect.poll(() => jali.evaluate((e) => e.style.getPropertyValue('--x'))).not.toBe(before);
+  await page.locator('.plate').hover();
+  await expect(page.locator('.plate img')).toHaveCSS('transform', 'matrix(1.02, 0, 0, 1.02, 0, 0)');
+
+  // Post: the thread marks the section being read.
+  await page.goto(`${origin}/lab/post/d/`);
+  await page.locator('main h2').nth(2).evaluate((e) => e.scrollIntoView());
+  await expect(page.locator('.codex-thread li.is-read')).toHaveCount(3);
+});
 
 test('lab pages stay out of search engines and the sitemap', async ({ page, request }) => {
   await page.goto(`${origin}/lab/about/a/`);

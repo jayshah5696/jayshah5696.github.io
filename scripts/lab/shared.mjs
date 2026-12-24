@@ -9,7 +9,7 @@ export const REAL = {
   projects: '/projects/',
   about: '/about/',
 };
-export const DIRECTIONS = Object.keys(REAL).flatMap((page) => ['a', 'b', 'c'].map((v) => ({ page, v, name: `${page}/${v}`, path: `/lab/${page}/${v}/` })));
+export const DIRECTIONS = Object.keys(REAL).flatMap((page) => ['a', 'b', 'c', ...(page === 'projects' ? [] : ['d'])].map((v) => ({ page, v, name: `${page}/${v}`, path: `/lab/${page}/${v}/` })));
 
 /** Opens a page with third-party requests blocked, so only the site itself is measured. */
 export async function open(browser, url, options = {}) {

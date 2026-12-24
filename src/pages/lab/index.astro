@@ -6,6 +6,12 @@ import { DIRECTIONS } from '../../lab/directions';
 ---
 <LabLayout title="Lab" class="index" faces={['yatra']}>
   <h1>Lab</h1>
+  <h2 class="merged">Merged</h2>
+  <p class="how">One set to judge as a whole.</p>
+  <ul class="set">
+    {Object.entries(DIRECTIONS).map(([page, d]) => <li><a href={`/lab/${page}/${d.d ? 'd' : 'a'}/`}><b>{page}</b></a> <a class="was" href={STUDIES[page]}>today</a><p>{d.d ?? d.a}</p></li>)}
+  </ul>
+  <h2 class="merged">First round</h2>
   <p class="how">Read down a column to see one family across the whole site. Pick from different columns to see distinct rooms.</p>
   <div class="grid">
     {Object.entries(DIRECTIONS).map(([page, d]) => (
@@ -19,9 +25,14 @@ import { DIRECTIONS } from '../../lab/directions';
 <style>
   :global(.index) { padding: 2.5rem var(--gutter) 0; }
   h1 { font: 400 clamp(3rem, 7vw, 5rem) / 1 var(--font-hand-display); }
-  .how { margin-block: 1rem 3rem; color: var(--ink-2); }
+  .how { margin-block: 0.75rem 1.75rem; color: var(--ink-2); }
   section { display: grid; gap: 1rem 2rem; margin-bottom: 2.5rem; }
   h2 { font: 400 1.6rem / 1.1 var(--font-hand-display); color: var(--terra); }
   p { line-height: 1.5; }
   @media (min-width: 1024px) { section { grid-template-columns: 1.2fr repeat(3, 3fr); } }
+  .merged { margin-top: 2.5rem; }
+  .set { list-style: none; display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-bottom: 4rem; }
+  .set b { font: 400 1.6rem / 1.2 var(--font-display); text-transform: capitalize; text-decoration: underline; }
+  .was { margin-left: 0.75rem; color: var(--ink-2); }
+  .set p { margin-top: 0.4rem; color: var(--ink-2); }
 </style>
