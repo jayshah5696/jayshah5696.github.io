@@ -19,7 +19,7 @@ import { SOCIAL_LINKS } from '../../../consts';
         <p class="mono">San Francisco <a href={SOCIAL_LINKS.cv} target="_blank" rel="noopener noreferrer">Resume</a> <a href={SOCIAL_LINKS.email}>Email</a></p>
       </div>
       <p class="say"><span class="am">I am</span> <span class="turns">
-        {SELVES.map((s, i) => <span class={`self s${i}`} style={`--turn:${i * 3}s`}><span class="words">{s}</span> <Ink seed={s} length={800} weight={11} bristles={9} /></span>)}
+        {SELVES.map((s, i) => <span class={`self s${i}`} style={`--turn:${i * 3}s`}><span class="words">{s}</span> <span class="stroke"><Ink seed={s} length={800} weight={11} bristles={9} /></span></span>)}
       </span></p>
     </header>
     <Print print={BACKDROPS.about} as="swath" class="wash" />
@@ -57,7 +57,8 @@ import { SOCIAL_LINKS } from '../../../consts';
   .am { display: block; }
   .turns { display: grid; }
   .self { display: grid; justify-self: start; color: var(--c); }
-  .self :global(.ink) { width: 0; min-width: 100%; height: clamp(12px, 1.9vw, 24px); }
+  .stroke { display: block; overflow: hidden; width: 0; min-width: 100%; height: clamp(12px, 1.9vw, 24px); }
+  .self :global(.ink) { height: 100%; }
   .self :global(.ink path) { stroke: var(--c); }
   .s0 { --c: var(--terra); } .s1 { --c: var(--mor); } .s2 { --c: var(--gold-text); } .s3 { --c: var(--kumkum); }
   @media (min-width: 800px) {
@@ -67,9 +68,11 @@ import { SOCIAL_LINKS } from '../../../consts';
   @media (prefers-reduced-motion: no-preference) {
     .self { grid-area: 1 / 1; }
     .words { animation: turn 12s var(--ease-settle) var(--turn) infinite backwards; }
-    .self :global(.ink) { animation: stay 12s linear var(--turn) infinite backwards; }
-    .self :global(.ink path) { animation: brush 12s var(--ease-draw) var(--turn) infinite backwards; }
-    .say:hover :is(.words, :global(.ink), :global(.ink path)) { animation-play-state: paused; }
+    /* A window slides over the stroke while the stroke stays put, so the line is drawn by transforms alone.
+       Drawing it by stroke-dashoffset repaints on the main thread and skipped frames during a scroll. */
+    .stroke { animation: stay 12s linear var(--turn) infinite backwards, window 12s var(--ease-draw) var(--turn) infinite backwards; }
+    .self :global(.ink) { animation: still 12s var(--ease-draw) var(--turn) infinite backwards; }
+    .say:hover :is(.words, .stroke, :global(.ink)) { animation-play-state: paused; }
   }
   @keyframes turn {
     0% { opacity: 0; transform: translateY(55%); }
@@ -77,7 +80,8 @@ import { SOCIAL_LINKS } from '../../../consts';
     25%, 100% { opacity: 0; transform: translateY(-55%); }
   }
   @keyframes stay { 0%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
-  @keyframes brush { 0%, 2% { stroke-dashoffset: 1; } 11%, 100% { stroke-dashoffset: 0; } }
+  @keyframes window { 0%, 2% { transform: translateX(-100%); } 11%, 100% { transform: none; } }
+  @keyframes still { 0%, 2% { transform: translateX(100%); } 11%, 100% { transform: none; } }
 
   article > :global(.wash) { margin-top: 2rem; }
   .bio { margin-top: clamp(3rem, 6vw, 5rem); display: grid; gap: 1.5rem; font-size: 1.0625rem; line-height: 1.65; }

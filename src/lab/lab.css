@@ -113,9 +113,3 @@
 
 /* ── Small living details of the real pages, kept in the merged `d` pages ── */
 .lab .vav-row-hover { transition: none; }
-.lab :is(.wave-terra-strand, .wave-gold-strand)[class] { stroke-width: 1.1px; }
-@media (prefers-reduced-motion: no-preference) {
-  .lab .wave-terra-strand[class] { animation-name: breathe; }
-  .lab .wave-gold-strand[class] { animation-name: breathe; animation-delay: -3.5s; }
-}
-@keyframes breathe { 0%, 100% { opacity: 0.34; } 50% { opacity: 0.78; } }

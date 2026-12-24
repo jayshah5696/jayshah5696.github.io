@@ -10,26 +10,26 @@ All 15 directions and the four merged pages (`d`) pass every check, so none was 
 | home/a | 0.0000 | 0.0000 | 57 | 26 | 0 | 16.8 | 0.0% | 0.0% | 248 | 5.18 of 4.5 needed | 0 | **pass** |
 | home/b | 0.0000 | 0.0000 | 89 | 73 | 0 | 16.8 | 0.0% | 0.0% | 250 | 5.63 of 4.5 needed | 0 | **pass** |
 | home/c | 0.0000 | 0.0000 | 43 | 47 | 0 | 16.8 | 0.6% | 0.0% | 238 | 5.19 of 4.5 needed | 0 | **pass** |
-| home/d | 0.0000 | 0.0000 | 75 | 59 | 0 | 16.8 | 0.0% | 0.0% | 256 | 5.15 of 4.5 needed | 0 | **pass** |
+| home/d | 0.0000 | 0.0000 | 27 | 18 | 0 | 16.8 | 0.0% | 0.2% | 256 | 5.15 of 4.5 needed | 0 | **pass** |
 | post, today | 0.0005 | 0.0136 | 126 | 121 | 0 | 16.8 | 0.6% | 0.1% |  |  |  | reference |
 | post/a | 0.0000 | 0.0000 | 92 | 87 | 0 | 16.8 | 0.0% | 0.0% | 1646 | 4.99 of 4.5 needed | 0 | **pass** |
 | post/b | 0.0000 | 0.0000 | 95 | 84 | 0 | 16.8 | 0.0% | 0.0% | 1554 | 4.99 of 4.5 needed | 0 | **pass** |
 | post/c | 0.0000 | 0.0000 | 93 | 89 | 0 | 16.8 | 0.0% | 0.0% | 1592 | 4.99 of 4.5 needed | 0 | **pass** |
-| post/d | 0.0000 | 0.0000 | 86 | 96 | 0 | 16.8 | 0.0% | 0.0% | 1542 | 4.73 of 4.5 needed | 0 | **pass** |
+| post/d | 0.0000 | 0.0000 | 62 | 57 | 0 | 16.8 | 0.0% | 0.0% | 1542 | 4.73 of 4.5 needed | 0 | **pass** |
 | reads, today | 0.0001 | 0.0079 | 43 | 42 | 0 | 16.7 | 0.0% | 0.0% |  |  |  | reference |
 | reads/a | 0.0000 | 0.0000 | 51 | 18 | 0 | 16.8 | 0.0% | 0.0% | 130 | 4.76 of 4.5 needed | 0 | **pass** |
 | reads/b | 0.0000 | 0.0000 | 51 | 16 | 0 | 16.7 | 0.0% | 0.0% | 144 | 5.92 of 4.5 needed | 0 | **pass** |
 | reads/c | 0.0000 | 0.0000 | 38 | 14 | 0 | 16.8 | 0.0% | 0.0% | 134 | 5.19 of 4.5 needed | 0 | **pass** |
-| reads/d | 0.0000 | 0.0000 | 42 | 34 | 0 | 16.7 | 0.0% | 0.0% | 142 | 5.92 of 4.5 needed | 0 | **pass** |
+| reads/d | 0.0000 | 0.0000 | 11 | 0 | 0 | 16.8 | 0.0% | 0.0% | 142 | 5.92 of 4.5 needed | 0 | **pass** |
 | projects, today | 0.0006 | 0.0039 | 61 | 80 | 0 | 16.8 | 3.5% | 0.0% |  |  |  | reference |
-| projects/a | 0.0001 | 0.0004 | 62 | 38 | 0 | 16.7 | 0.0% | 0.0% | 320 | 5.15 of 4.5 needed | 0 | **pass** |
+| projects/a | 0.0001 | 0.0004 | 16 | 8 | 0 | 16.8 | 0.0% | 0.0% | 320 | 5.15 of 4.5 needed | 0 | **pass** |
 | projects/b | 0.0000 | 0.0000 | 92 | 46 | 0 | 16.8 | 0.0% | 0.0% | 358 | 5.19 of 4.5 needed | 0 | **pass** |
 | projects/c | 0.0000 | 0.0000 | 100 | 71 | 0 | 16.8 | 0.0% | 0.0% | 256 | 5.19 of 4.5 needed | 0 | **pass** |
 | about, today | 0.0049 | 0.0348 | 76 | 64 | 0 | 16.8 | 0.0% | 0.1% |  |  |  | reference |
 | about/a | 0.0000 | 0.0000 | 70 | 34 | 0 | 16.8 | 0.6% | 0.0% | 314 | 4.73 of 4.5 needed | 0 | **pass** |
 | about/b | 0.0000 | 0.0000 | 53 | 41 | 0 | 16.8 | 0.0% | 0.0% | 300 | 4.73 of 4.5 needed | 0 | **pass** |
 | about/c | 0.0000 | 0.0000 | 57 | 62 | 0 | 16.8 | 0.0% | 0.0% | 274 | 4.73 of 4.5 needed | 0 | **pass** |
-| about/d | 0.0000 | 0.0000 | 72 | 58 | 0 | 16.8 | 0.0% | 0.0% | 278 | 4.73 of 4.5 needed | 0 | **pass** |
+| about/d | 0.0000 | 0.0000 | 31 | 17 | 0 | 16.8 | 0.0% | 0.0% | 278 | 4.73 of 4.5 needed | 0 | **pass** |
 
 "Today" rows are the real pages from `master`, measured the same way. They are here for reference, not for judgement.
 
@@ -55,10 +55,24 @@ The moving print itself is a WebGL canvas and is measured in the frame figures a
 
 9,976 text boxes, 0 below WCAG AA: 19 pages, both widths, both themes. The script measures text colour against the pixels behind the text, so text over petals, cloth and prints is covered. Sticky boxes are unpinned first, so the script looks where the text is, and closed folds are opened. The Copy button on code blocks appears only on hover and was not measured.
 
+## Cost of an idle page
+
+The logo, the divider and the living print used to move for ever. They now come to rest. This is processor time while nobody touches the page, as a share of one core, over 5 seconds, starting 7 seconds after load. One run each, at 1440 wide.
+
+| Page | Before | After |
+| --- | --- | --- |
+| Real home, top | 19.4% | 8.6% |
+| Real post, middle | 18.2% | 0.0% |
+| Merged home, top | 20.0% | 0.0% |
+| Merged post, middle | 14.3% | 0.2% |
+
+The two merged "before" figures come from an earlier run of the previous build. The 8.6% left on the real home page is most likely the slow halo round the portrait, the one loop still running there. The merged home does not have it.
+
 ## What the tests caught
 
 - **Four scroll signatures did not play** (post/a, projects/b, projects/c, about/a). The CSS minifier folds `animation-timeline` into the `animation` shorthand, and Chrome then drops the whole declaration. The timelines now go through a custom property, and `tests/lab.spec.ts` fails if a page has no running motion.
 - **reads/b shifted on mobile**, with a CLS of 0.0151, because Fira Code arrived after the first paint. The studies now preload it. post/c had the same fault with the italic face, at 0.0084, and has the same fix.
+- **about/d lost 2.1% of its frames at 390** once the other loops were at rest, against a limit of 1%. The brush under the changing line was drawn by `stroke-dashoffset`, which repaints on the main thread. It is now revealed by transforms, and loses none.
 
 ## Run it again
 
@@ -72,4 +86,5 @@ node scripts/lab/perf.mjs perf.json 3
 FAULT=1 node scripts/lab/perf.mjs fault.json 1 home/a
 LAB_URL=http://localhost:4802 pnpm exec playwright test tests/lab.spec.ts
 node scripts/lab/film.mjs films
+node scripts/lab/compare.mjs films
 ```

@@ -16,13 +16,15 @@ The second round, built from feedback on the first. Today is above, merged is be
 
 ![Today above, the merged set below](sheets/merged.webp)
 
-| Page | Brief | Film | Route |
-| --- | --- | --- | --- |
-| home | One dyed block for the name, one kolam line round the portrait, and plain paper for the rest. | [5 seconds](films/home-d.mp4) | `/lab/home/d/` |
-| post | A large title, one brush stroke, and the reading thread in the margin. | [5 seconds](films/post-d.mp4) | `/lab/post/d/` |
-| reads | The title on one green cloth beside the living print, then the note, its first words by hand. | [5 seconds](films/reads-d.mp4) | `/lab/reads/d/` |
-| projects | Direction a. The loop round a project lights up, and all of it is the link. | [5 seconds](films/projects-a.mp4) | `/lab/projects/a/` |
-| about | One handwritten line that changes, with the brush redrawn under each turn. | [5 seconds](films/about-d.mp4) | `/lab/about/d/` |
+[The shared motion, before and after](films/compare-motion.mp4), 14 seconds: the logo, the header picture and the divider come to rest, then answer the pointer.
+
+| Page | Brief | Film | Before and after | Route |
+| --- | --- | --- | --- | --- |
+| home | One dyed block for the name, one kolam line round the portrait, and plain paper for the rest. | [5 seconds](films/home-d.mp4) | [10 seconds](films/compare-home.mp4) | `/lab/home/d/` |
+| post | A large title, one brush stroke, and the reading thread in the margin. | [5 seconds](films/post-d.mp4) | [10 seconds](films/compare-post.mp4) | `/lab/post/d/` |
+| reads | The title on one green cloth beside the living print, then the note, its first words by hand. | [5 seconds](films/reads-d.mp4) | [10 seconds](films/compare-reads.mp4) | `/lab/reads/d/` |
+| projects | Direction a. The loop round a project lights up, and all of it is the link. | [5 seconds](films/projects-a.mp4) | [10 seconds](films/compare-projects.mp4) | `/lab/projects/a/` |
+| about | One handwritten line that changes, with the brush redrawn under each turn. | [5 seconds](films/about-d.mp4) | [10 seconds](films/compare-about.mp4) | `/lab/about/d/` |
 
 ## Home
 

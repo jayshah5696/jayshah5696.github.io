@@ -40,12 +40,13 @@ The small living details of the real pages were reviewed one by one:
 
 | Detail on the real pages | Merged set | Why |
 | --- | --- | --- |
-| Living print: wind, water, mist, night lamps, the push of the pointer | Kept on every page | It is the best motion on the site, and it answers the visitor. |
+| Living print: wind, water, mist, night lamps, the push of the pointer | Kept on every page | It is the best motion on the site, and it answers the visitor. It moves for under five seconds, comes to rest, and wakes when the pointer moves over it. |
 | The changing "I am" line | Kept on About, set large | It is the page's one idea. The brush now redraws under each turn, and the line pauses under the pointer. |
 | Portrait and lead image grow slightly on hover | Kept on Home and About | Small, quick, and says "this opens". |
 | Halo that turns slowly round the portrait | Kept on About | On Home the kolam line takes its place. |
 | Lamp behind the jali that follows the pointer | Kept on Home | One light for the whole wall ties the four projects together. |
-| Divider that rings when crossed | Kept | Its lines now breathe by opacity alone, so stroke width no longer animates. It also used to jump at the end of its ring, on the live site too. That is fixed in `src/scripts/pluck.ts`. |
+| Divider that rings when crossed | Kept | Its lines no longer fade in and out all the time. They are still until a pointer crosses them. The ring also used to jump at the end of its ring, on the live site too. That is fixed in `src/scripts/pluck.ts`. |
+| Logo | Kept | It turns once and lights its bindu on load, then rests. Hover turns it again and retraces the J and the S. It used to loop for ever. |
 | Reading thread that ties a knot at each section | Kept on posts | It is useful, and it is already a craft motif. |
 | Titles that fly from a list to the post | Kept | It links two pages without decoration. |
 | Sections that fade in on scroll | Left out | It is generic, and it delays reading. |
@@ -74,4 +75,4 @@ There are two durations, one step and two easings, all in `src/lab/lab.css`.
 | `--ease-settle` | `cubic-bezier(0.22, 1, 0.36, 1)` | With `--t-settle` |
 | `--ease-draw` | `cubic-bezier(0.65, 0, 0.35, 1)` | With `--t-draw` |
 
-A kolam is **drawn**, a block **lands**, a knot **opens**. No motif borrows another's motion. Hover has no motion at all: a link underlines at once. Each page has one signature. It uses only `transform`, `opacity` and `stroke-dashoffset`, and it runs in CSS, so it plays with JavaScript off. The living print is the one exception: it is a WebGL canvas, and without JavaScript the still print shows. With `prefers-reduced-motion` the page is simply finished: every line is drawn and every block is down.
+A kolam is **drawn**, a block **lands**, a knot **opens**. No motif borrows another's motion. Hover has no motion at all: a link underlines at once. Each page has one signature. It uses only `transform`, `opacity` and `stroke-dashoffset`, and it runs in CSS, so it plays with JavaScript off. Motion comes to rest: the logo, the divider and the living print no longer loop. Two loops remain, both on About: the changing "I am" line and the very slow halo round the portrait. The living print is the one exception: it is a WebGL canvas, and without JavaScript the still print shows. With `prefers-reduced-motion` the page is simply finished: every line is drawn and every block is down.

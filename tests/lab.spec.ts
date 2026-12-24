@@ -106,6 +106,36 @@ test('the merged pages keep the small living details of the real pages', async (
   await expect(page.locator('.codex-thread li.is-read')).toHaveCount(3);
 });
 
+// These three are shared parts, so the real pages are tested as well as the merged ones.
+for (const path of ['/', '/lab/home/d/']) test(`${path}: the logo, the divider and the living print come to rest, and wake for the pointer`, async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { draws: number };
+    w.draws = 0;
+    const draw = WebGL2RenderingContext.prototype.drawArrays;
+    WebGL2RenderingContext.prototype.drawArrays = function (...a) { w.draws++; return draw.apply(this, a); };
+  });
+  const draws = () => page.evaluate(() => (window as unknown as { draws: number }).draws);
+  await page.goto(origin + path);
+  await expect.poll(draws, { message: `${path} moves at first` }).toBeGreaterThan(5);
+  await page.waitForTimeout(6500);
+  const rested = await draws();
+  await page.waitForTimeout(700);
+  expect(await draws(), `${path} rests`).toBe(rested);
+  const loops = () => document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity)
+    .map((a) => ((a.effect as KeyframeEffect).target as Element).getAttribute('class')).filter((c) => !c?.includes('portrait-halo'));
+  expect(await page.evaluate(loops), path).toEqual([]);
+
+  const print = (await page.locator('.living-print').boundingBox())!;
+  await page.mouse.move(print.x + print.width - 200, print.y + 40);
+  await page.mouse.move(print.x + print.width - 100, print.y + 80, { steps: 4 });
+  await expect.poll(draws, { message: `${path} wakes` }).toBeGreaterThan(rested + 5);
+
+  const orbit = page.locator('aside .kolam-orbit-spin');
+  await expect(orbit).toHaveCSS('transform', 'none');
+  await page.locator('aside a:has(.kolam-orbit-spin)').hover();
+  await expect(orbit).toHaveCSS('transform', /^matrix\(-1, /);
+});
+
 test('merged home shows work no later than today, and a whole row is the link', async ({ page }) => {
   for (const width of [1440, 820, 390]) {
     await page.setViewportSize({ width, height: 900 });
