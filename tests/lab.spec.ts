@@ -95,7 +95,7 @@ test('the merged pages keep the small living details of the real pages', async (
   const jali = page.locator('.jali').first();
   await jali.scrollIntoViewIfNeeded();
   const before = await jali.evaluate((e) => e.style.getPropertyValue('--x'));
-  await page.locator('.jali').last().hover();
+  await page.locator('.works li').last().hover({ position: { x: 60, y: 60 } });
   await expect.poll(() => jali.evaluate((e) => e.style.getPropertyValue('--x'))).not.toBe(before);
   await page.locator('.plate').hover();
   await expect(page.locator('.plate img')).toHaveCSS('transform', 'matrix(1.02, 0, 0, 1.02, 0, 0)');
@@ -121,6 +121,11 @@ test('merged home shows work no later than today, and a whole row is the link', 
   const box = (await page.locator('.pair li .mono').first().boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/posts\//);
+  await page.goto(`${origin}/lab/home/d/`);
+  const arch = page.locator('.works .jali').first();
+  await arch.scrollIntoViewIfNeeded();
+  const a = (await arch.boundingBox())!;
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('target'), [a.x + a.width / 2, a.y + a.height / 2])).toBe('_blank');
 });
 
 test('a project loop lights up under the pointer and is one link', async ({ page }) => {

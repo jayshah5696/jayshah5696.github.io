@@ -87,6 +87,8 @@ const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); r
   .pair li br { display: none; }
   .works { margin-top: 5.5rem; }
   .works ul { display: grid; gap: 2.5rem 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .works li { position: relative; }
+  .works h3 a::after { content: ''; position: absolute; inset: 0; } /* the arch is part of the link */
   .works h3 { font: 700 1.125rem / 1.3 var(--font-body); margin-top: 1.1rem; }
   .works li p { margin-top: 0.4rem; color: var(--ink-2); line-height: 1.55; font-size: 0.9375rem; }
   .end { margin-top: 5rem; }
