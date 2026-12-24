@@ -15,21 +15,21 @@ All 15 directions and the four merged pages (`d`) pass every check, so none was 
 | post/a | 0.0000 | 0.0000 | 92 | 87 | 0 | 16.8 | 0.0% | 0.0% | 1646 | 4.99 of 4.5 needed | 0 | **pass** |
 | post/b | 0.0000 | 0.0000 | 95 | 84 | 0 | 16.8 | 0.0% | 0.0% | 1554 | 4.99 of 4.5 needed | 0 | **pass** |
 | post/c | 0.0000 | 0.0000 | 93 | 89 | 0 | 16.8 | 0.0% | 0.0% | 1592 | 4.99 of 4.5 needed | 0 | **pass** |
-| post/d | 0.0000 | 0.0000 | 99 | 91 | 0 | 16.8 | 0.0% | 0.0% | 1542 | 4.73 of 4.5 needed | 0 | **pass** |
+| post/d | 0.0000 | 0.0000 | 112 | 85 | 0 | 16.8 | 0.0% | 0.0% | 1542 | 4.73 of 4.5 needed | 0 | **pass** |
 | reads, today | 0.0001 | 0.0079 | 43 | 42 | 0 | 16.7 | 0.0% | 0.0% |  |  |  | reference |
 | reads/a | 0.0000 | 0.0000 | 51 | 18 | 0 | 16.8 | 0.0% | 0.0% | 130 | 4.76 of 4.5 needed | 0 | **pass** |
 | reads/b | 0.0000 | 0.0000 | 51 | 16 | 0 | 16.7 | 0.0% | 0.0% | 144 | 5.92 of 4.5 needed | 0 | **pass** |
 | reads/c | 0.0000 | 0.0000 | 38 | 14 | 0 | 16.8 | 0.0% | 0.0% | 134 | 5.19 of 4.5 needed | 0 | **pass** |
-| reads/d | 0.0000 | 0.0000 | 45 | 39 | 0 | 16.8 | 0.0% | 0.0% | 144 | 5.92 of 4.5 needed | 0 | **pass** |
+| reads/d | 0.0000 | 0.0000 | 42 | 34 | 0 | 16.7 | 0.0% | 0.0% | 142 | 5.92 of 4.5 needed | 0 | **pass** |
 | projects, today | 0.0006 | 0.0039 | 61 | 80 | 0 | 16.8 | 3.5% | 0.0% |  |  |  | reference |
-| projects/a | 0.0001 | 0.0004 | 49 | 32 | 0 | 16.8 | 0.0% | 0.0% | 320 | 5.15 of 4.5 needed | 0 | **pass** |
+| projects/a | 0.0001 | 0.0004 | 62 | 38 | 0 | 16.7 | 0.0% | 0.0% | 320 | 5.15 of 4.5 needed | 0 | **pass** |
 | projects/b | 0.0000 | 0.0000 | 92 | 46 | 0 | 16.8 | 0.0% | 0.0% | 358 | 5.19 of 4.5 needed | 0 | **pass** |
 | projects/c | 0.0000 | 0.0000 | 100 | 71 | 0 | 16.8 | 0.0% | 0.0% | 256 | 5.19 of 4.5 needed | 0 | **pass** |
 | about, today | 0.0049 | 0.0348 | 76 | 64 | 0 | 16.8 | 0.0% | 0.1% |  |  |  | reference |
 | about/a | 0.0000 | 0.0000 | 70 | 34 | 0 | 16.8 | 0.6% | 0.0% | 314 | 4.73 of 4.5 needed | 0 | **pass** |
 | about/b | 0.0000 | 0.0000 | 53 | 41 | 0 | 16.8 | 0.0% | 0.0% | 300 | 4.73 of 4.5 needed | 0 | **pass** |
 | about/c | 0.0000 | 0.0000 | 57 | 62 | 0 | 16.8 | 0.0% | 0.0% | 274 | 4.73 of 4.5 needed | 0 | **pass** |
-| about/d | 0.0000 | 0.0000 | 70 | 51 | 0 | 16.8 | 0.0% | 0.0% | 278 | 4.73 of 4.5 needed | 0 | **pass** |
+| about/d | 0.0000 | 0.0000 | 72 | 58 | 0 | 16.8 | 0.0% | 0.0% | 278 | 4.73 of 4.5 needed | 0 | **pass** |
 
 "Today" rows are the real pages from `master`, measured the same way. They are here for reference, not for judgement.
 
@@ -53,7 +53,7 @@ The moving print itself is a WebGL canvas and is measured in the frame figures a
 
 ## Contrast
 
-9,978 text boxes, 0 below WCAG AA: 19 pages, both widths, both themes. The script measures text colour against the pixels behind the text, so text over petals, cloth and prints is covered. Sticky boxes are unpinned first, so the script looks where the text is, and closed folds are opened. The Copy button on code blocks appears only on hover and was not measured.
+9,976 text boxes, 0 below WCAG AA: 19 pages, both widths, both themes. The script measures text colour against the pixels behind the text, so text over petals, cloth and prints is covered. Sticky boxes are unpinned first, so the script looks where the text is, and closed folds are opened. The Copy button on code blocks appears only on hover and was not measured.
 
 ## What the tests caught
 

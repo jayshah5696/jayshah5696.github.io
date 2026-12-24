@@ -12,16 +12,23 @@ const cells = [
   ...projects.map((p) => ({ title: plainTitle(p), gloss: p.gloss, script: p.script, text: p.summary, url: p.url, where: platformOf(p.url) })),
   { title: 'More on GitHub', text: 'Experiments, dotfiles, and smaller utilities.', url: SOCIAL_LINKS.github, gloss: '', script: '', where: '' },
 ];
+// The same three drawings again, thicker, cut down to the loop under the pointer.
+const drawings = [
+  { class: 'wide', cols: 3, rows: 6, has: (c: number, r: number) => r < 5 || c === 1, cell: 340, cellY: 300, seed: 'fifteen-projects', turn: 0.42 },
+  { class: 'mid', cols: 2, rows: 8, cell: 330, cellY: 290, seed: 'projects-2', turn: 0.4 },
+  { class: 'thin', cols: 1, rows: 16, cell: 350, cellY: 280, seed: 'projects-1', turn: 0.2 },
+];
+const pick = cells.map((_, i) => `.loops:has(li:nth-child(${i + 1}) a:is(:hover, :focus-visible)) { --n: ${i}; --on: 1; }`).join('');
 ---
 <LabLayout title="Projects" description="Selected open-source machine learning systems, agent tooling, and software repositories by Jay Shah." class="oneline" faces={['yatra']}>
   <Print print={BACKDROPS.projects} as="ground" class="far" />
   <header>
     <h1>Projects</h1><span class="mono">{projects.length} projects</span>
   </header>
-  <section aria-label="All projects" class="draws">
-    <Kolam class="wide" cols={3} rows={6} has={(c, r) => r < 5 || c === 1} cell={340} cellY={300} seed="fifteen-projects" symmetry="x" turn={0.42} stroke={3.5} dot={0} />
-    <Kolam class="mid" cols={2} rows={8} cell={330} cellY={290} seed="projects-2" symmetry="x" turn={0.4} stroke={3.5} dot={0} />
-    <Kolam class="thin" cols={1} rows={16} cell={350} cellY={280} seed="projects-1" symmetry="x" turn={0.2} stroke={3.5} dot={0} />
+  <section aria-label="All projects" class="loops draws">
+    <style is:inline set:html={pick} />
+    {drawings.map((k) => <Kolam {...k} symmetry="x" stroke={3.5} dot={0} />)}
+    {drawings.map((k) => <Kolam {...k} class={`${k.class} lit`} symmetry="x" stroke={3.5} dot={0} />)}
     <ul>
       {cells.map((p) => (
         <li>
@@ -45,8 +52,16 @@ const cells = [
   section { position: relative; width: min(100%, 350px); margin-inline: auto; }
   section :global(.kolam) { position: absolute; inset: 0; width: 100%; height: 100%; }
   :global(.oneline) section :global(.mid), :global(.oneline) section :global(.wide) { display: none; }
+  .loops :global(.lit) { opacity: var(--on, 0); --c: mod(var(--n, 0), var(--cols)); --r: round(down, var(--n, 0) / var(--cols), 1);
+    clip-path: inset(calc(var(--r) / var(--rows) * 100%) calc((var(--cols) - 1 - var(--c)) / var(--cols) * 100%) calc((var(--rows) - 1 - var(--r)) / var(--rows) * 100%) calc(var(--c) / var(--cols) * 100%)); }
+  .loops :global(.lit .kolam-strand) { animation: none; stroke-dasharray: none; stroke-width: 7px; stroke-linecap: butt; }
+  .loops :global(.thin) { --cols: 1; --rows: 16; } .loops :global(.mid) { --cols: 2; --rows: 8; } .loops :global(.wide) { --cols: 3; --rows: 6; }
+  .loops:has(li:last-child a:is(:hover, :focus-visible)) :global(.wide.lit) { --c: 1; }
+  /* The whole loop is the link. */
+  h2 a::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; }
+  h2 a:is(:hover, :focus-visible) { color: var(--terra); }
   ul { list-style: none; display: grid; position: relative; grid-auto-rows: 1fr; aspect-ratio: 350 / 4480; }
-  li { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 21%; gap: 0.3rem; min-width: 0; }
+  li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 21%; gap: 0.3rem; min-width: 0; }
   li > p:not(.mono) { font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
   h2 { font: 700 1.2rem / 1.2 var(--font-body); }
   .script { color: var(--terra); font: 400 1.5rem / 1.2 var(--font-hand-display); }

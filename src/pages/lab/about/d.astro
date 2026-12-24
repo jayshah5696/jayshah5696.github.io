@@ -63,7 +63,7 @@ import { SOCIAL_LINKS } from '../../../consts';
   @media (min-width: 800px) {
     .say { display: flex; gap: 0.28em; font-size: clamp(2.5rem, 6.9cqi, 5.4rem); }
   }
-  /* Same turn as the real page: 3s each, sliding up and out. Without motion all four lines stay, one under the other. */
+  /* Same turn as the real page: 3s each, sliding up and out. At this size each line leaves before the next one comes in. Without motion all four lines stay, one under the other. */
   @media (prefers-reduced-motion: no-preference) {
     .self { grid-area: 1 / 1; }
     .words { animation: turn 12s var(--ease-settle) var(--turn) infinite backwards; }
@@ -73,10 +73,10 @@ import { SOCIAL_LINKS } from '../../../consts';
   }
   @keyframes turn {
     0% { opacity: 0; transform: translateY(55%); }
-    5%, 25% { opacity: 1; transform: none; }
-    30%, 100% { opacity: 0; transform: translateY(-55%); }
+    5%, 22% { opacity: 1; transform: none; }
+    25%, 100% { opacity: 0; transform: translateY(-55%); }
   }
-  @keyframes stay { 0%, 25% { opacity: 1; } 28%, 100% { opacity: 0; } }
+  @keyframes stay { 0%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
   @keyframes brush { 0%, 2% { stroke-dashoffset: 1; } 11%, 100% { stroke-dashoffset: 0; } }
 
   article > :global(.wash) { margin-top: 2rem; }

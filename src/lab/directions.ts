@@ -11,13 +11,13 @@ export const DIRECTIONS: Record<string, Record<'a' | 'b' | 'c', string> & { d?: 
     a: 'Post as a manuscript: the kolam in the margin belongs to this slug alone, and it is drawn as you read.',
     b: 'Post as tied-and-dyed yardage: each section opens on its own cloth, knotted from its own heading.',
     c: 'Post as a first proof: the title takes the whole sheet, headings hang in the margin, one brush crosses the page.',
-    d: 'A large title and one brush stroke, the reading thread in the margin, a thin tied ribbon at each section.',
+    d: 'A large title, one brush stroke, and the reading thread in the margin.',
   },
   reads: {
     a: 'Read as a small framed print: one line runs round the picture, the note hangs beside it.',
     b: 'Read as one stamp: the ten-petal mark of the reads page, pressed once, as large as the wall.',
     c: 'Read as a page with writing in the margin: the title is print, the note is by hand, a brush line joins them.',
-    d: 'The title on one green cloth beside the living print, then the note by hand.',
+    d: 'The title on one green cloth beside the living print, then the note, its first words by hand.',
   },
   projects: {
     a: 'Projects as one kolam: sixteen dots, sixteen things made, one line that goes round them all.',

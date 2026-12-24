@@ -1,10 +1,10 @@
 ---
-// MERGED. The big title and brush of `c`, the reading thread of the real page in the margin, a thin tied ribbon at each section.
+// MERGED. The big title and brush of `c`, the reading thread of the real page in the margin.
 import LabLayout from '../../../lab/LabLayout.astro';
 import Print from '../../../lab/Print.astro';
 import Ink from '../../../lab/Ink.astro';
 import Sections from '../../../lab/Sections.astro';
-import Heading from '../../../lab/heads/Hem.astro';
+import Heading from '../../../lab/heads/Hung.astro';
 import PostNav from '../../../lab/PostNav.astro';
 import CodexScrubber from '../../../components/CodexScrubber.astro';
 import KolamDivider from '../../../components/KolamDivider.astro';
@@ -47,7 +47,6 @@ const { post, Content, sections, minutes, newer, older } = await postContent();
   .text { max-width: 43rem; min-width: 0; }
   .text :global(.prose > :first-child) { margin-top: 0; }
   .text :global(.post-section) { margin-top: 4rem; }
-  .text :global(.ribbon) { position: relative; width: 9.5rem; height: 26px; overflow: hidden; background: var(--dye-terra); margin-bottom: 1rem; }
   .text :global(.post-section > h2) { font: 400 clamp(1.7rem, 2.6vw, 2.2rem) / 1.15 var(--font-display); scroll-margin-top: 5rem; margin-bottom: 1.5rem; }
   @media (min-width: 1280px) { .sheet { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4.5rem; } }
 </style>

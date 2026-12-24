@@ -34,7 +34,7 @@ The reads cloth, the ringing dividers and the reading thread from #97 are not in
 
 ## The merged set
 
-The `d` pages follow one rule: **one dye per page**. Home and posts use terracotta and reads use green. About shows its four inks one at a time. No page has a flower round the portrait. The projects page keeps direction `a`.
+The `d` pages follow one rule: **one dye per page**. Home and posts use terracotta and reads use green. About shows its four inks one at a time. No page has a flower round the portrait. The projects page keeps direction `a`, and the loop round a project now lights up and is the link.
 
 The small living details of the real pages were reviewed one by one:
 
@@ -45,7 +45,7 @@ The small living details of the real pages were reviewed one by one:
 | Portrait and lead image grow slightly on hover | Kept on Home and About | Small, quick, and says "this opens". |
 | Halo that turns slowly round the portrait | Kept on About | On Home the kolam line takes its place. |
 | Lamp behind the jali that follows the pointer | Kept on Home | One light for the whole wall ties the four projects together. |
-| Divider that rings when crossed | Kept | Its lines now breathe by opacity alone, so stroke width no longer animates. |
+| Divider that rings when crossed | Kept | Its lines now breathe by opacity alone, so stroke width no longer animates. It also used to jump at the end of its ring, on the live site too. That is fixed in `src/scripts/pluck.ts`. |
 | Reading thread that ties a knot at each section | Kept on posts | It is useful, and it is already a craft motif. |
 | Titles that fly from a list to the post | Kept | It links two pages without decoration. |
 | Sections that fade in on scroll | Left out | It is generic, and it delays reading. |

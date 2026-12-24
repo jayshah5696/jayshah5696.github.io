@@ -123,6 +123,24 @@ test('merged home shows work no later than today, and a whole row is the link', 
   await expect(page).toHaveURL(/\/posts\//);
 });
 
+test('a project loop lights up under the pointer and is one link', async ({ page }) => {
+  for (const width of [1440, 900, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${origin}/lab/projects/a/`);
+    const cell = page.locator('.loops li').nth(4);
+    await cell.scrollIntoViewIfNeeded();
+    const b = (await cell.boundingBox())!;
+    await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.12);
+    const seen = await page.evaluate(() => {
+      const lit = [...document.querySelectorAll('.lit')].find((e) => getComputedStyle(e).display !== 'none')!, a = document.querySelectorAll('.loops li')[4].getBoundingClientRect(), s = lit.getBoundingClientRect();
+      const [t, r = t, d = t, l = r] = getComputedStyle(lit).clipPath.match(/[\d.]+(?=%)/g)!.map((v) => +v / 100);
+      return { on: getComputedStyle(lit).opacity, off: Math.max(Math.abs(s.top + t * s.height - a.top), Math.abs(s.bottom - d * s.height - a.bottom), Math.abs(s.left + l * s.width - a.left), Math.abs(s.right - r * s.width - a.right)) };
+    });
+    expect(seen.on).toBe('1');
+    expect(seen.off).toBeLessThan(4);
+  }
+});
+
 test('focus stays visible on the dyed read header', async ({ page }) => {
   await page.goto(`${origin}/lab/reads/d/`);
   await page.locator('main .back').focus();

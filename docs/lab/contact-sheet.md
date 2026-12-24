@@ -19,9 +19,9 @@ The second round, built from feedback on the first. Today is above, merged is be
 | Page | Brief | Film | Route |
 | --- | --- | --- | --- |
 | home | One dyed block for the name, one kolam line round the portrait, and plain paper for the rest. | [5 seconds](films/home-d.mp4) | `/lab/home/d/` |
-| post | A large title and one brush stroke, the reading thread in the margin, a thin tied ribbon at each section. | [5 seconds](films/post-d.mp4) | `/lab/post/d/` |
-| reads | The title on one green cloth beside the living print, then the note by hand. | [5 seconds](films/reads-d.mp4) | `/lab/reads/d/` |
-| projects | Direction a, as it is. | [5 seconds](films/projects-a.mp4) | `/lab/projects/a/` |
+| post | A large title, one brush stroke, and the reading thread in the margin. | [5 seconds](films/post-d.mp4) | `/lab/post/d/` |
+| reads | The title on one green cloth beside the living print, then the note, its first words by hand. | [5 seconds](films/reads-d.mp4) | `/lab/reads/d/` |
+| projects | Direction a. The loop round a project lights up, and all of it is the link. | [5 seconds](films/projects-a.mp4) | `/lab/projects/a/` |
 | about | One handwritten line that changes, with the brush redrawn under each turn. | [5 seconds](films/about-d.mp4) | `/lab/about/d/` |
 
 ## Home
