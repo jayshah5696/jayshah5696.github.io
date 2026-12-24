@@ -468,35 +468,6 @@
   }
 }
 
-.lattice-glyph-wm {
-  position: absolute;
-  right: 10px;
-  bottom: -6px;
-  font-size: 40px;
-  line-height: 1;
-  color: #a34824;
-  opacity: 0.075;
-  pointer-events: none;
-  user-select: none;
-  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dark .lattice-glyph-wm {
-  color: #e8c462;
-  opacity: 0.08;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .vav-cell:hover .lattice-glyph-wm {
-    opacity: 0.18;
-    color: #a34824;
-  }
-  .dark .vav-cell:hover .lattice-glyph-wm {
-    opacity: 0.18;
-    color: #e07a4f;
-  }
-}
-
 .lattice-bindu-wm {
   position: absolute;
   right: 14px;
@@ -704,28 +675,41 @@
     background: var(--day) 50% var(--focus) / cover no-repeat;
     opacity: 0.92;
   }
-  .dark & [data-paired] {
+  .dark & .backdrop-print {
     background-image: var(--night);
   }
   @media (max-width: 640px) {
-    & .backdrop-print { background-image: var(--day-small); }
-    .dark & [data-paired] { background-image: var(--night-small); }
+    [data-backdrop]:not([data-backdrop='full']) & .backdrop-print { background-image: var(--day-small); }
+    .dark [data-backdrop]:not([data-backdrop='full']) & .backdrop-print { background-image: var(--night-small); }
   }
-  .dark & .backdrop-print:not([data-paired]) {
-    filter: grayscale(1) sepia(1) hue-rotate(218deg) saturate(2.1) brightness(0.48) contrast(1.22);
-    opacity: 0.72;
+  /* Canvas from src/scripts/living-print.ts, exactly over the still print. */
+  & .living-print {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 
-/* Backdrop shape: both crop the 5:2 print around its focus (see utils/backdrops); short is a thinner strip.
+/* Backdrop shape: full shows the whole 5:2 print, tall and short crop it around its focus (see utils/backdrops).
    --backdrop-ratio is height / width, used for padding (padding % is relative to width). */
 .app-content {
+  overflow-x: clip; /* the turning portrait ring reaches past the edge on tablets */
   --backdrop-aspect: 5 / 1.6;
   --backdrop-ratio: 0.32;
+}
+.app-content[data-backdrop='full'] {
+  --backdrop-aspect: 5 / 2;
+  --backdrop-ratio: 0.4;
 }
 .app-content[data-backdrop='short'] {
   --backdrop-aspect: 5 / 1.4;
   --backdrop-ratio: 0.28;
+}
+/* On a phone a wide strip is too thin to see, so the print gets taller and crops its sides. */
+@media (max-width: 640px) {
+  .app-content[data-backdrop] { --backdrop-aspect: 5 / 2.5; --backdrop-ratio: 0.5; }
+  .app-content[data-backdrop='full'] { --backdrop-aspect: 5 / 3.75; --backdrop-ratio: 0.75; }
+  .app-content[data-backdrop='short'] { --backdrop-aspect: 5 / 2; --backdrop-ratio: 0.4; }
 }
 
 @utility has-backdrop {
@@ -747,34 +731,24 @@
   }
 }
 
-/* Backdrop crossfade between pages: the old print fades out while the next one fades in.
-   Opacity only, so the browser can run it on the compositor without per-frame blur passes. */
+/* The print carries itself across pages: the canvas starts from the last print and re-inks dot by dot.
+   So the old snapshot steps aside and the new, live one shows at once. */
 ::view-transition-group(page-backdrop) {
-  animation-duration: 650ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(page-backdrop),
-::view-transition-new(page-backdrop) {
-  height: 100%;
-  object-fit: cover;
-  animation-duration: 650ms;
+  animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 ::view-transition-old(page-backdrop) {
-  animation-name: backdrop-dissolve-out;
+  display: none;
 }
 ::view-transition-new(page-backdrop) {
-  animation-name: backdrop-ink-in;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation: none;
 }
-@keyframes backdrop-dissolve-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes backdrop-ink-in {
-  from {
-    opacity: 0;
-  }
+/* Titles fly from their row to the top of the article. */
+::view-transition-group(*) {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(page-backdrop),

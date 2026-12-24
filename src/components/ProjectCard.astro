@@ -1,4 +1,5 @@
 ---
+import Jali from './Jali.astro';
 import { getTagDotClass } from '../utils/tags';
 
 interface Props {
@@ -32,7 +33,7 @@ const text = summary || description;
 const dotClass = tags.length > 0 ? getTagDotClass(tags[0]) : 'bg-terra dark:bg-terra-light';
 const indexLabel = String(index + 1).padStart(2, '0');
 
-// Avoid repeating Indic script inside the title when already displayed as the carved corner watermark
+// Avoid repeating Indic script inside the title when already carved on the jali
 const cleanTitle = script
   ? title.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim()
   : title;
@@ -49,11 +50,13 @@ if (url.includes('huggingface.co')) {
 
 <article
   class:list={[
-    'group vav-cell flex flex-col justify-start p-4 sm:p-6 min-h-[132px] sm:min-h-[152px]',
+    'group vav-cell flex flex-col justify-start p-4 sm:p-5',
     className,
   ]}
 >
-  <div class="relative z-10 flex items-center justify-between gap-3 mb-3.5 sm:mb-5" data-pagefind-ignore>
+  <Jali index={index} script={script} />
+
+  <div class="relative z-10 flex items-center justify-between gap-3 mt-4 mb-3" data-pagefind-ignore>
     <span class="inline-flex items-center gap-2 font-mono text-[11px] text-ink-faint dark:text-silk-faint tabular-nums">
       <span class:list={['size-1.5 rounded-full shrink-0 opacity-85 group-hover:opacity-100 transition-opacity duration-150', dotClass]} aria-hidden="true" />
       <span>{indexLabel}</span>
@@ -87,10 +90,4 @@ if (url.includes('huggingface.co')) {
       {text}
     </p>
   </div>
-
-  {script ? (
-    <span class="lattice-glyph-wm" aria-hidden="true">{script}</span>
-  ) : (
-    <span class="lattice-bindu-wm" aria-hidden="true" />
-  )}
 </article>

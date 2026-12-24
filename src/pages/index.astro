@@ -39,16 +39,16 @@ function formatShortMonthYear(date: Date): string {
 }
 ---
 
-<BaseLayout jsonLdType="WebSite" backdrop={BACKDROPS.home} searchable={false}>
+<BaseLayout jsonLdType="WebSite" wide backdrop={BACKDROPS.home} searchable={false}>
   <!-- Editorial Hero with Bigger Halo Portrait -->
   <header class="reveal mb-12 sm:mb-14 pb-8 sm:pb-10 border-b border-terra/15 dark:border-gold/15" style="--index: 0;">
     <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-7">
       <div class="min-w-0 flex-1">
-        <h1 class="font-hand-display text-3xl sm:text-4xl text-ink dark:text-silk carved-heading leading-[1.15] tracking-normal text-balance">
+        <h1 class="[text-indent:0.16em] font-hand-display text-6xl sm:text-8xl xl:text-[8.5rem] whitespace-nowrap text-ink dark:text-silk carved-heading leading-[0.95] tracking-normal text-balance">
           Jay Shah
         </h1>
 
-        <p class="mt-5 font-body text-ink-light dark:text-silk-muted text-base sm:text-[17px] leading-relaxed max-w-[46ch]">
+        <p class="mt-5 font-body text-ink-light dark:text-silk-muted text-lg sm:text-xl leading-relaxed max-w-[42ch]">
           Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.
         </p>
       </div>
@@ -60,13 +60,13 @@ function formatShortMonthYear(date: Date): string {
         aria-label="About Jay Shah"
       >
         <PortraitHalo />
-        <div class="relative size-24 sm:size-28 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs group-hover/portrait:ring-terra/80 dark:group-hover/portrait:ring-terra-light/80 transition-colors duration-200">
+        <div class="relative size-28 sm:size-40 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs group-hover/portrait:ring-terra/80 dark:group-hover/portrait:ring-terra-light/80 transition-colors duration-200">
           <div class="relative size-full rounded-full overflow-hidden">
             <Image
               src={profileImage}
               alt="Jay Shah"
-              width={112}
-              height={112}
+              width={160}
+              height={160}
               densities={[1.5, 2]}
               quality={92}
               class="size-full object-cover object-top rounded-full portrait-hover-zoom"
@@ -94,6 +94,7 @@ function formatShortMonthYear(date: Date): string {
     </section>
   )}
 
+ <div class="lg:grid lg:grid-cols-2 lg:gap-14">
   <!-- Writing (Numbered Architectural Hairline Ledger) -->
   <section aria-labelledby="writing-heading" class="reveal mb-16 sm:mb-20" style="--index: 2;">
     <div class="flex items-baseline justify-between gap-4 mb-4">
@@ -156,7 +157,9 @@ function formatShortMonthYear(date: Date): string {
     </ul>
   </section>
 
-  <!-- Selected Projects (2x2 Architectural Hairline Lattice with Illuminated Hover) -->
+ </div>
+
+  <!-- Selected Projects: one jali wall, lit by one lamp -->
   <section aria-labelledby="projects-heading" class="reveal" style="--index: 4;">
     <div class="flex items-baseline justify-between gap-4 mb-5">
       <div class="flex items-center gap-3">
@@ -174,7 +177,7 @@ function formatShortMonthYear(date: Date): string {
       </a>
     </div>
 
-    <div class="vav-lattice grid grid-cols-1 sm:grid-cols-2">
+    <div class="vav-lattice grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4" data-jali-wall>
       {featuredProjects.map((project, i) => (
         <ProjectCard
           title={project.title}

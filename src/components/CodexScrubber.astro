@@ -18,9 +18,10 @@ const Container = inline ? 'details' : 'aside';
   {inline && <summary class="cursor-pointer font-medium">On this page</summary>}
   <nav class={inline ? 'mt-3' : 'sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto pr-2'} aria-label="Table of contents">
     {!inline && <p class="mb-3 font-medium">On this page</p>}
-    <ul class="space-y-2 text-sm text-ink-muted dark:text-silk-muted">
+    <ul class:list={['text-sm text-ink-muted dark:text-silk-muted', inline ? 'space-y-2' : 'codex-thread stepwell-spine pl-8 space-y-3']}>
       {headings.map(({ text, slug }) => (
-        <li>
+        <li class="relative group">
+          {!inline && <span class="codex-knot kolam-diamond-node -left-[27px] top-[4px] pointer-events-none" aria-hidden="true" />}
           <a href={`#${slug}`} class="hover:text-terra dark:hover:text-terra-light hover:underline focus-visible:text-terra dark:focus-visible:text-terra-light focus-visible:underline transition-colors duration-150">
             {text}
           </a>
@@ -29,3 +30,54 @@ const Container = inline ? 'details' : 'aside';
     </ul>
   </nav>
 </Container>
+
+<style>
+  /* A thread runs down the spine as you read and ties a knot at each section you reach. */
+  .codex-thread::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 10px;
+    width: 3px;
+    height: calc(100% - 1rem);
+    border-radius: 9999px;
+    background: linear-gradient(#a34824, #d4a843);
+    clip-path: inset(0 0 calc(100% - var(--read, 0px)) 0);
+    transition: clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(.dark) .codex-thread::after { background: linear-gradient(#e07a4f, #e8c462); }
+  .codex-knot { z-index: 1; }
+  .is-read .codex-knot { background-color: #a34824; border-color: #a34824; }
+  :global(.dark) .is-read .codex-knot { background-color: #e07a4f; border-color: #e07a4f; }
+  [aria-current] { color: #a34824; }
+  :global(.dark) [aria-current] { color: #e07a4f; }
+  @media (prefers-reduced-motion: reduce) {
+    .codex-thread::after { transition: none; }
+  }
+</style>
+
+<script>
+  let watch: IntersectionObserver | undefined;
+  document.addEventListener('astro:page-load', () => {
+    watch?.disconnect();
+    const list = document.querySelector<HTMLElement>('.codex-thread');
+    if (!list) return;
+    const rows = [...list.querySelectorAll<HTMLElement>('li')];
+    const heads = rows.map((li) => document.getElementById(decodeURIComponent(li.querySelector('a')!.hash.slice(1))));
+    const mark = () => {
+      let here = -1;
+      heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < innerHeight * 0.35) here = i; });
+      rows.forEach((li, i) => {
+        li.classList.toggle('is-read', i <= here);
+        const a = li.querySelector('a')!;
+        if (i === here) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      list.style.setProperty('--read', here < 0 ? '0px' : here === rows.length - 1 ? '100%' : `${rows[here].offsetTop}px`);
+    };
+    // Fires when a heading crosses the line 35% down the window, in either direction.
+    watch = new IntersectionObserver(mark, { rootMargin: '0px 0px -65% 0px' });
+    heads.forEach((h) => h && watch!.observe(h));
+    mark();
+  });
+</script>

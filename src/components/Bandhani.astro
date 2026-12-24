@@ -1,0 +1,229 @@
+---
+// Every read as one tied knot on a bandhani cloth, the tie-dye of Gujarat. One lozenge a month, oldest at the left,
+// first read at its centre. Knot colour is the topic family from utils/tags. The list below holds the same links,
+// so the cloth is a pointer shortcut and is hidden from assistive technology.
+import type { CollectionEntry } from 'astro:content';
+import { getTagCategory } from '../utils/tags';
+
+interface Props {
+  /** Same order as the read cards on the page. */
+  entries: CollectionEntry<'reads'>[];
+}
+const domain = (url: string) => {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
+const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const knots = Astro.props.entries.map(({ data }) => ({
+  title: data.title,
+  from: domain(data.url),
+  day: day(data.date),
+  month: data.date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+  key: data.date.toISOString().slice(0, 7),
+  kind: getTagCategory(data.tags[0] ?? ''),
+}));
+---
+
+<figure class="bandhani" aria-hidden="true" data-knots={JSON.stringify(knots)}>
+  <canvas></canvas>
+  <figcaption class="mt-3 flex flex-wrap items-baseline gap-x-3 font-body text-[15px] text-ink dark:text-silk">
+    <span class="bandhani-title line-clamp-1">{knots[0]?.title}</span>
+    <span class="bandhani-meta font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">{knots[0]?.from} {knots[0]?.day}</span>
+  </figcaption>
+</figure>
+<noscript><style is:inline>.bandhani { display: none; }</style></noscript>
+
+<style>
+  .bandhani canvas { display: block; width: 100%; height: 292px; touch-action: pan-y; }
+  .bandhani figcaption { min-height: 1.5rem; }
+  @media print { .bandhani { display: none; } }
+</style>
+
+<script>
+  interface Knot { title: string; from: string; day: string; month: string; key: string; kind: string }
+  interface Tied extends Knot { i: number; hx: number; hy: number; x: number; y: number; vx: number; vy: number; turn: number; born: number; dim: number }
+
+  const DYES = {
+    light: { cloth: '#9c1f1f', deep: '#741414', band: '#5a0f16', kinds: { ai: '#fff3d6', ml: '#f3b72f', dev: '#8fc79a', personal: '#f79a86', default: '#fff3d6' } },
+    dark: { cloth: '#6a1420', deep: '#420b17', band: '#2b0812', kinds: { ai: '#f6e6c4', ml: '#e8ab2c', dev: '#6fbf95', personal: '#f0806c', default: '#f6e6c4' } },
+  };
+  let stop = () => {};
+
+  function weave(fig: HTMLElement) {
+    const canvas = fig.querySelector('canvas')!, g = canvas.getContext('2d')!;
+    const title = fig.querySelector('.bandhani-title')!, meta = fig.querySelector('.bandhani-meta')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('.read-card-item')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, off = new AbortController(), on = { signal: off.signal, passive: true };
+    const knots: Tied[] = (JSON.parse(fig.dataset.knots!) as Knot[]).map((k, i) => ({
+      ...k, i, hx: 0, hy: 0, x: 0, y: 0, vx: 0, vy: 0, turn: ((i * 7919) % 100) / 100 - 0.5, born: 0, dim: 0,
+    }));
+    const months = [...new Set(knots.map((k) => k.key))].sort();
+    let W = 0, H = 0, s = 16, labels: { x: number; y: number; text: string }[] = [], halo: [number, number][] = [];
+    let ground = document.createElement('canvas'), px = -999, py = -999, hot: Tied | null = null, frame = 0, start = performance.now();
+
+    // Lozenge points on a square grid turned 45 degrees by |x| + |y|, from the centre out.
+    const spots = Array.from({ length: 23 * 23 }, (_, n) => [(n % 23) - 11, Math.floor(n / 23) - 11])
+      .sort((a, b) => Math.abs(a[0]) + Math.abs(a[1]) - Math.abs(b[0]) - Math.abs(b[1]) || Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+
+    function lay() {
+      W = canvas.clientWidth;
+      const sets = months.map((key) => {
+        const own = knots.filter((k) => k.key === key).reverse();
+        const [x, y] = spots[own.length - 1];
+        return { own, r: Math.abs(x) + Math.abs(y) };
+      });
+      // Fill one row on a wide cloth. On a phone the months wrap to more rows.
+      const units = sets.reduce((n, m) => n + 2 * m.r + 3, 0);
+      s = Math.min(17, Math.max(11.5, (W - 36) / units));
+      const rows: (typeof sets)[] = [[]];
+      let used = 0;
+      for (const m of sets) {
+        const w = (2 * m.r + 3) * s;
+        if (used + w > W - 20 && rows.at(-1)!.length) { rows.push([]); used = 0; }
+        rows.at(-1)!.push(m);
+        used += w;
+      }
+      labels = []; halo = [];
+      let top = 34;
+      for (const row of rows) {
+        const tall = Math.max(...row.map((m) => m.r)), wide = row.reduce((n, m) => n + (2 * m.r + 3) * s, 0), mid = top + (tall + 1) * s;
+        let x = (W - wide) / 2;
+        for (const m of row) {
+          const cx = x + (m.r + 1.5) * s;
+          m.own.forEach((k, i) => { k.hx = k.x = cx + spots[i][0] * s; k.hy = k.y = mid + spots[i][1] * s; });
+          for (let e = 0; e < 4 * (m.r + 1); e++) {
+            const q = e / (m.r + 1), f = (q % 1) * (m.r + 1), n = m.r + 1;
+            const [a, b] = [[f, f - n], [n - f, f], [-f, n - f], [f - n, -f]][Math.floor(q)];
+            halo.push([cx + a * s, mid + b * s]);
+          }
+          labels.push({ x: cx, y: mid + (tall + 1) * s + 15, text: m.own[0].month });
+          x += (2 * m.r + 3) * s;
+        }
+        top = mid + (tall + 1) * s + 26;
+      }
+      H = top + 22;
+      canvas.style.height = `${H}px`;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = ground.width = W * dpr;
+      canvas.height = ground.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dye(dpr);
+    }
+
+    const dyes = () => DYES[document.documentElement.classList.contains('dark') ? 'dark' : 'light'];
+
+    // The cloth itself changes only with size and theme, so it is painted once.
+    function dye(dpr: number) {
+      const c = ground.getContext('2d')!, d = dyes();
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.fillStyle = d.cloth;
+      c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9; i++) {           // soft folds, where dye pools
+        const x = (W * (i + 0.5)) / 9 + Math.sin(i * 5) * 30, f = c.createLinearGradient(x - 60, 0, x + 60, 14);
+        f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(0.5, `${d.deep}99`); f.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = f;
+        c.fillRect(0, 0, W, H);
+      }
+      for (const [y, dir] of [[0, 1], [H, -1]]) {
+        c.fillStyle = d.band;
+        c.fillRect(0, Math.min(y, y + dir * 18), W, 18);
+        c.fillStyle = d.kinds.ml;
+        c.fillRect(0, y + dir * 19.5 - 0.75, W, 1.5);
+        for (let x = 7; x < W; x += 9) tie(c, x, y + dir * 9 + (Math.round(x / 9) % 2 ? 3 : -3), 2.1, Math.round(x / 9) % 4 ? d.kinds.ai : d.kinds.dev, d.band, x);
+      }
+      for (const [x, y] of halo) tie(c, x, y, 1.5, d.kinds.ai, d.cloth, x);
+      c.fillStyle = d.kinds.ml;
+      c.font = "12px 'Fira Code', monospace";
+      c.textAlign = 'center';
+      for (const l of labels) c.fillText(l.text, l.x, l.y);
+    }
+
+    // A tied knot leaves a small uneven square of undyed cloth with a dyed point at its centre.
+    function tie(c: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, hole: string, seed: number) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(Math.sin(seed * 12.9) * 0.4);
+      c.fillStyle = color;
+      c.beginPath();
+      c.roundRect(-r, -r * 0.92, r * 2, r * 1.84, r * 0.7);
+      c.fill();
+      if (r > 1.8) {
+        c.fillStyle = hole;
+        c.beginPath();
+        c.arc(r * 0.08, 0, r * 0.36, 0, 7);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function paint(time: number) {
+      frame = 0;
+      const d = dyes();
+      let busy = false;
+      g.drawImage(ground, 0, 0, W, H);
+      for (const k of knots) {
+        const grow = calm ? 1 : Math.max(0, Math.min(1, (time - start - (k.hx / W) * 700 - k.turn * 120) / 260));
+        if (grow < 1) busy = true;
+        // The cloth puckers away from the finger and springs back.
+        const dx = k.hx - px, dy = k.hy - py, l = Math.hypot(dx, dy) || 1, push = calm ? 0 : 7 * Math.exp(-(l * l) / 2600) * Math.min(1, l / 12);
+        k.vx = (k.vx + (k.hx + (dx / l) * push - k.x) * 0.16) * 0.78;
+        k.vy = (k.vy + (k.hy + (dy / l) * push - k.y) * 0.16) * 0.78;
+        k.x += k.vx; k.y += k.vy;
+        if (Math.abs(k.vx) + Math.abs(k.vy) > 0.02) busy = true;
+        const out = cards[k.i]?.classList.contains('hidden') ? 1 : 0;
+        k.dim += (out - k.dim) * (calm ? 1 : 0.2);
+        if (Math.abs(out - k.dim) > 0.01) busy = true;
+        const r = s * (k === hot ? 0.52 : 0.36) * grow * (1 - k.dim * 0.45);
+        if (r < 0.2) continue;
+        g.globalAlpha = 1 - k.dim * 0.72;
+        tie(g, k.x + 0.8, k.y + 1.4, r * 1.06, d.deep, d.deep, k.i);
+        tie(g, k.x, k.y, r, d.kinds[k.kind as keyof typeof d.kinds] ?? d.kinds.default, k === hot ? d.band : d.cloth, k.i);
+        g.globalAlpha = 1;
+      }
+      if (busy) wake();
+    }
+    const wake = () => { if (!frame) frame = requestAnimationFrame(paint); };
+
+    function say(k: Tied) {
+      title.textContent = k.title;
+      meta.textContent = `${k.from} ${k.day}`;
+    }
+    canvas.addEventListener('pointermove', (e) => {
+      const b = canvas.getBoundingClientRect();
+      px = e.clientX - b.left; py = e.clientY - b.top;
+      let best = s * 1.1, near: Tied | null = null;
+      for (const k of knots) {
+        const l = Math.hypot(k.hx - px, k.hy - py);
+        if (l < best && !cards[k.i]?.classList.contains('hidden')) { best = l; near = k; }
+      }
+      if (near && near !== hot) say(near);
+      hot = near;
+      canvas.style.cursor = near ? 'pointer' : '';
+      wake();
+    }, on);
+    canvas.addEventListener('pointerleave', () => { px = py = -999; hot = null; wake(); }, on);
+    canvas.addEventListener('click', () => {
+      const card = hot && cards[hot.i];
+      if (!card) return;
+      const month = card.closest('.timeline-month-branch')?.querySelector<HTMLButtonElement>('.month-accordion-header');
+      if (month?.getAttribute('aria-expanded') === 'false') month.click();
+      card.classList.add('is-visible');
+      card.closest('.year-section')?.classList.add('is-visible');
+      if (card.dataset.expanded !== 'true') card.querySelector<HTMLButtonElement>('.read-card-toggle')?.click();
+      card.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      card.querySelector<HTMLAnchorElement>('h3 a')?.focus({ preventScroll: true });
+    }, { signal: off.signal });
+    document.addEventListener('reads:filter', wake, on);
+    const theme = new MutationObserver(() => { dye(ground.width / W); wake(); });
+    theme.observe(document.documentElement, { attributeFilter: ['class'] });
+    const size = new ResizeObserver(() => { if (canvas.clientWidth !== W) { lay(); wake(); } });
+    size.observe(fig);
+    stop = () => { off.abort(); theme.disconnect(); size.disconnect(); cancelAnimationFrame(frame); };
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    stop();
+    stop = () => {};
+    const fig = document.querySelector<HTMLElement>('.bandhani');
+    if (fig) weave(fig);
+  });
+</script>

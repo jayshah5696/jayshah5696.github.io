@@ -26,6 +26,9 @@ const {
   borderless = spineNode,
   class: className = '',
 } = Astro.props;
+
+// Post titles keep one name across pages, so the row's title flies to the article heading.
+const post = href.match(/^\/posts\/([\w-]+)\/$/)?.[1];
 ---
 
 <li class:list={['relative group', className]}>
@@ -58,7 +61,7 @@ const {
           {dotClass && (
             <span class:list={['size-1.5 rounded-full shrink-0 self-center opacity-80 group-hover:opacity-100 transition-opacity', dotClass]} aria-hidden="true" />
           )}
-          <span class="index-row-title font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk group-hover:text-terra dark:group-hover:text-terra-light group-has-[:focus-visible]:text-terra dark:group-has-[:focus-visible]:text-terra-light transition-colors leading-snug">
+          <span style={post && `view-transition-name: post-${post}`} class="index-row-title font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk group-hover:text-terra dark:group-hover:text-terra-light group-has-[:focus-visible]:text-terra dark:group-has-[:focus-visible]:text-terra-light transition-colors leading-snug">
             {title}
           </span>
           {interactive && <span class="text-xs text-ink-muted dark:text-silk-muted">Interactive</span>}
