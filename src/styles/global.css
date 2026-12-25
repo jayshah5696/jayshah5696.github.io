@@ -1314,6 +1314,27 @@
   }
 }
 
+/* A row of facts with a middot between neighbours. Every fact carries a dot on its left, and the row is clipped there,
+   so a line that wraps never starts or ends with one. Wrap each fact in one element. */
+.dot-line {
+  --lead: 1.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--lead));
+  /* Leaves room for the focus ring of a link in the row. */
+  clip-path: inset(-0.5rem -0.5rem -0.5rem calc(var(--lead) - 5px));
+}
+.dot-line > * { position: relative; margin-left: var(--lead); }
+.dot-line > *::before {
+  content: '·';
+  content: '·' / '';
+  position: absolute;
+  left: calc(-1 * var(--lead));
+  width: var(--lead);
+  text-align: center;
+  pointer-events: none;
+}
+
 @utility app-sidebar {
   /* ═══════════════════════════════════════
      APP CENTERING — ultra-wide layout
@@ -1340,6 +1361,10 @@
 }
 
 @utility app-progress {
+  /* The sides live here alone: left-0 or right-0 in the markup would win over the offsets below. */
+  left: 0;
+  right: 0;
+
   @media (min-width: 1024px) {
     left: 260px;
   }

@@ -71,19 +71,24 @@ const knots = Astro.props.entries.map(({ data }) => ({
         const [x, y] = spots[own.length - 1];
         return { own, r: Math.abs(x) + Math.abs(y) };
       });
-      // Fill one row on a wide cloth. On a phone the months wrap to more rows.
+      // Fill one row on a wide cloth. On a phone the knots shrink until the months fit two rows.
       const units = sets.reduce((n, m) => n + 2 * m.r + 3, 0);
+      const pack = () => {
+        const rows: (typeof sets)[] = [[]];
+        let used = 0;
+        for (const m of sets) {
+          const w = (2 * m.r + 3) * s;
+          if (used + w > W - 8 && rows.at(-1)!.length) { rows.push([]); used = 0; }
+          rows.at(-1)!.push(m);
+          used += w;
+        }
+        return rows;
+      };
       s = Math.min(17, Math.max(11.5, (W - 36) / units));
-      const rows: (typeof sets)[] = [[]];
-      let used = 0;
-      for (const m of sets) {
-        const w = (2 * m.r + 3) * s;
-        if (used + w > W - 20 && rows.at(-1)!.length) { rows.push([]); used = 0; }
-        rows.at(-1)!.push(m);
-        used += w;
-      }
+      let rows = pack();
+      while (rows.length > 2 && s > 8) { s -= 0.25; rows = pack(); }
       labels = []; halo = [];
-      let top = 34;
+      let top = 28;
       for (const row of rows) {
         const tall = Math.max(...row.map((m) => m.r)), wide = row.reduce((n, m) => n + (2 * m.r + 3) * s, 0), mid = top + (tall + 1) * s;
         let x = (W - wide) / 2;
@@ -98,9 +103,9 @@ const knots = Astro.props.entries.map(({ data }) => ({
           labels.push({ x: cx, y: mid + (tall + 1) * s + 15, text: m.own[0].month });
           x += (2 * m.r + 3) * s;
         }
-        top = mid + (tall + 1) * s + 26;
+        top = mid + (tall + 1) * s + 24;
       }
-      H = top + 22;
+      H = top + 20;
       canvas.style.height = `${H}px`;
       const dpr = Math.min(devicePixelRatio || 1, 2);
       canvas.width = ground.width = W * dpr;
@@ -128,7 +133,12 @@ const knots = Astro.props.entries.map(({ data }) => ({
         c.fillRect(0, Math.min(y, y + dir * 18), W, 18);
         c.fillStyle = d.kinds.ml;
         c.fillRect(0, y + dir * 19.5 - 0.75, W, 1.5);
-        for (let x = 7; x < W; x += 9) tie(c, x, y + dir * 9 + (Math.round(x / 9) % 2 ? 3 : -3), 2.1, Math.round(x / 9) % 4 ? d.kinds.ai : d.kinds.dev, d.band, x);
+        // About 9px apart, spread so that the first and last dots sit 7px inside the cloth.
+        const gaps = Math.max(1, Math.round((W - 14) / 9));
+        for (let n = 0; n <= gaps; n++) {
+          const x = 7 + (n * (W - 14)) / gaps;
+          tie(c, x, y + dir * 9 + (n % 2 ? -3 : 3), 2.1, (n + 1) % 4 ? d.kinds.ai : d.kinds.dev, d.band, x);
+        }
       }
       for (const [x, y] of halo) tie(c, x, y, 1.5, d.kinds.ai, d.cloth, x);
       c.fillStyle = d.kinds.ml;

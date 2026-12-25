@@ -48,7 +48,7 @@ const slug = Astro.url.pathname.split('/')[2];
 
 <CraftLayout title={title} description={description} image={image} class="post" faces={['yeseva', 'italic']} jsonLdType="BlogPosting" date={date} tags={tags}>
   <!-- Reading progress bar -->
-  <div id="reading-progress" class="fixed top-0 left-0 right-0 z-50 h-1 app-progress" aria-hidden="true">
+  <div id="reading-progress" class="fixed top-0 z-50 h-1 app-progress" aria-hidden="true">
     <div id="reading-progress-bar" class="h-full w-0 bg-terra dark:bg-terra-light"></div>
   </div>
 

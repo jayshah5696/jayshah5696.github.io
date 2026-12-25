@@ -36,7 +36,7 @@ const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); r
     <h2 id="latest" class="sr">Latest essay</h2>
     <a class="plate" href={`/posts/${latest.id}/`} tabindex="-1" aria-hidden="true"><img class="card-hover-zoom" src={latest.data.image} alt="" width="1200" height="675" /></a>
     <div>
-      <p class="mono"><FormattedDate date={latest.data.date} /> <span aria-hidden="true">·</span> {readingTime(latest.body ?? '').text} {latest.data.interactive && <><span aria-hidden="true">·</span> Interactive article</>}</p>
+      <p class="mono dot-line"><span><FormattedDate date={latest.data.date} /></span> <span>{readingTime(latest.body ?? '').text}</span> {latest.data.interactive && <span>Interactive article</span>}</p>
       <h3 style={`view-transition-name: post-${latest.id}`}><a href={`/posts/${latest.id}/`}>{latest.data.title}</a></h3>
       <p>{latest.data.description}</p>
     </div>
@@ -52,7 +52,7 @@ const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); r
     <section aria-labelledby="reads">
       <div class="head"><h2 id="reads">Reads</h2><a class="mono" href="/reads/">All {reads.length}</a></div>
       <ul>
-        {reads.slice(0, 3).map((r) => <li class="vav-row-hover"><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono">{domainOf(r.data.url)} <br />{monthYear(r.data.date)}</span></li>)}
+        {reads.slice(0, 3).map((r) => <li class="vav-row-hover"><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono from">{domainOf(r.data.url)}</span> <span class="mono">{monthYear(r.data.date)}</span></li>)}
       </ul>
     </section>
   </div>
@@ -88,9 +88,11 @@ const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); r
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .pair { display: grid; gap: 4rem; margin-top: 5.5rem; }
   ul { list-style: none; }
-  .pair li { position: relative; display: grid; gap: 0.25rem 1.25rem; align-items: baseline; padding: 0.8rem 0.5rem; margin-inline: -0.5rem; font-size: 1.0625rem; line-height: 1.4; }
+  .pair li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; padding: 0.8rem 0.5rem; margin-inline: -0.5rem; font-size: 1.0625rem; line-height: 1.4; }
   .pair li a::after { content: ''; position: absolute; inset: 0; } /* the whole row is the link */
-  .pair li br { display: none; }
+  .pair li a { grid-column: 1 / -1; }
+  .pair li .mono { white-space: nowrap; }
+  .from { overflow: hidden; text-overflow: ellipsis; }
   .works { margin-top: 5.5rem; }
   .works ul { display: grid; gap: 2.5rem 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
   .works li { position: relative; }
@@ -105,8 +107,9 @@ const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); r
     .floor { grid-row: auto; }
     .latest { grid-template-columns: 7fr 5fr; gap: 2rem; align-items: center; }
     .pair li { grid-template-columns: 1fr auto; }
-    .pair li .mono { text-align: right; }
-    .pair li br { display: inline; }
+    /* The date keeps the right edge in both lists. A domain, however long, goes under its title. */
+    .pair li a { grid-column: 1; }
+    .pair li .from { grid-area: 2 / 1 / auto / -1; }
     .works ul { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 900px) {

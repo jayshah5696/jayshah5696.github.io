@@ -14,9 +14,9 @@ const cells = [
 ];
 // The same three drawings again, thicker, cut down to the loop under the pointer.
 const drawings = [
-  { class: 'wide', cols: 3, rows: 6, has: (c: number, r: number) => r < 5 || c === 1, cell: 340, cellY: 300, seed: 'fifteen-projects', turn: 0.42 },
-  { class: 'mid', cols: 2, rows: 8, cell: 330, cellY: 290, seed: 'projects-2', turn: 0.4 },
-  { class: 'thin', cols: 1, rows: 16, cell: 350, cellY: 280, seed: 'projects-1', turn: 0.2 },
+  { class: 'wide', cols: 3, rows: 6, has: (c: number, r: number) => r < 5 || c === 1, cell: 340, cellY: 370, seed: 'fifteen-projects', turn: 0.42 },
+  { class: 'mid', cols: 2, rows: 8, cell: 330, cellY: 350, seed: 'projects-2', turn: 0.4 },
+  { class: 'thin', cols: 1, rows: 16, cell: 350, cellY: 340, seed: 'projects-1', turn: 0.2 },
 ];
 const pick = cells.map((_, i) => `.loops:has(li:nth-child(${i + 1}) a:is(:hover, :focus-visible)) { --n: ${i}; --on: 1; }`).join('');
 ---
@@ -33,7 +33,7 @@ const pick = cells.map((_, i) => `.loops:has(li:nth-child(${i + 1}) a:is(:hover,
       {cells.map((p) => (
         <li>
           {p.script && <span class="script" aria-hidden="true">{p.script}</span>}
-          <h2><a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a></h2>
+          <h2><a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}<span class="out" aria-hidden="true">&nbsp;↗</span></a></h2>
           {p.gloss && <p class="mono"><span class="sr">, meaning </span>{p.gloss}</p>}
           <p>{p.text}</p>
           {p.where && <p class="mono">{p.where}</p>}
@@ -65,20 +65,23 @@ const pick = cells.map((_, i) => `.loops:has(li:nth-child(${i + 1}) a:is(:hover,
   /* The whole loop is the link. */
   h2 a::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; }
   h2 a:is(:hover, :focus-visible) { color: var(--terra); }
-  ul { list-style: none; display: grid; position: relative; grid-auto-rows: 1fr; aspect-ratio: 350 / 4480; }
-  li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 21%; gap: 0.3rem; min-width: 0; }
-  li > p:not(.mono) { font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
-  h2 { font: 700 1.2rem / 1.2 var(--font-body); }
-  .script { color: var(--terra); font: 400 1.5rem / 1.2 var(--font-hand-display); }
+  ul { list-style: none; display: grid; position: relative; grid-auto-rows: 1fr; aspect-ratio: 350 / 5440; }
+  /* The type scales with the loop, so the words keep clear of the line at every width. */
+  li { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 21%; gap: 0.3rem; min-width: 0; }
+  li > p:not(.mono) { font-size: clamp(0.8rem, 7.1cqi, 0.9rem); line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+  h2 { align-self: stretch; padding-inline: 0.3rem; text-wrap: balance; font: 700 clamp(1rem, 9.4cqi, 1.2rem) / 1.2 var(--font-body); }
+  /* Every loop opens a new tab. The arrow takes no room, so the title stays centred. */
+  .out { margin-right: -1.2em; font: 400 0.75rem / 1 var(--font-mono); color: var(--ink-3); }
+  .script { color: var(--terra); font: 400 clamp(1.3rem, 11.8cqi, 1.5rem) / 1.2 var(--font-hand-display); }
   @media (min-width: 720px) {
     section { width: min(100%, 700px); }
     :global(.oneline) .loops :global(.thin) { display: none; } :global(.oneline) .loops :global(.mid) { display: block; }
-    ul { grid-template-columns: 1fr 1fr; aspect-ratio: 660 / 2320; }
+    ul { grid-template-columns: 1fr 1fr; aspect-ratio: 660 / 2800; }
   }
   @media (min-width: 1240px) {
     section { width: 100%; max-width: 1068px; }
     :global(.oneline) .loops :global(.mid) { display: none; } :global(.oneline) .loops :global(.wide) { display: block; }
-    ul { grid-template-columns: repeat(3, 1fr); aspect-ratio: 1020 / 1800; }
+    ul { grid-template-columns: repeat(3, 1fr); aspect-ratio: 1020 / 2220; }
     li:last-child { grid-column: 2; }
   }
 </style>

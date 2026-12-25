@@ -1,5 +1,5 @@
 ---
-// A reading note: the title on one green cloth beside the living print, then the note. Its first words are by hand,
+// A reading note: the title on one green cloth beside the living print, then the note. A short opening is by hand,
 // the rest is in print, and a brush line in the same dye joins them.
 import CraftLayout from '../../layouts/CraftLayout.astro';
 import Print from '../../components/Print.astro';
@@ -26,6 +26,9 @@ const { entry } = Astro.props;
 const { title, url, date, tags } = entry.data;
 const { Content } = await render(entry);
 const domain = domainOf(url);
+// Handwriting is for a line or two. A note that opens with a long paragraph is all in print.
+const opening = entry.body?.trim().split(/\n\s*\n/)[0] ?? '';
+const byHand = opening.length <= 160;
 ---
 
 <CraftLayout title={title} description={`Recommended read: ${title} from ${domain}`} class="read" faces={['yeseva']}>
@@ -40,7 +43,7 @@ const domain = domainOf(url);
     </div>
     <div class="note">
       <div class="stroke inks"><Ink seed={entry.id} length={520} weight={9} bristles={12} vertical /></div>
-      <div class="hand">
+      <div class:list={['words', { hand: byHand }]}>
         {entry.body?.trim()
           ? <Content />
           : <p>No commentary has been written for this link. You can view the original article at <a class="domain" href={url} target="_blank" rel="noopener noreferrer">{domain}</a>.</p>}
@@ -63,12 +66,12 @@ const domain = domainOf(url);
   .stroke { position: relative; }
   .stroke :global(.ink) { position: absolute; inset: 0; height: 100%; width: 100%; }
   .stroke :global(.ink path) { stroke: var(--mor); }
-  .hand { font-size: 1.125rem; line-height: 1.65; max-width: 42rem; padding-block: 0.5rem; }
-  .hand > :global(p:first-child) { font: 400 clamp(1.3rem, 1.9vw, 1.625rem) / 1.5 var(--font-hand); }
-  .hand > :global(p) { margin-bottom: 1.25rem; }
-  .hand > :global(ul) { list-style: none; margin-bottom: 2rem; }
-  .hand > :global(ul li) { padding-left: 1.4rem; margin-bottom: 0.75rem; position: relative; }
-  .hand > :global(ul li)::before { content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 0.38em; height: 0.38em; border-radius: 50%; background: var(--mor); }
+  .words { font-size: 1.125rem; line-height: 1.65; max-width: 42rem; padding-block: 0.5rem; }
+  .hand > :global(p:first-child) { font: 400 clamp(1.18rem, 1.65vw, 1.45rem) / 1.5 var(--font-hand); }
+  .words > :global(p) { margin-bottom: 1.25rem; }
+  .words > :global(ul) { list-style: none; margin-bottom: 2rem; }
+  .words > :global(ul li) { padding-left: 1.4rem; margin-bottom: 0.75rem; position: relative; }
+  .words > :global(ul li)::before { content: ''; position: absolute; left: 0.1rem; top: 0.62em; width: 0.38em; height: 0.38em; border-radius: 50%; background: var(--mor); }
   .end { margin: 4rem var(--gutter) 0; }
   @media (min-width: 1024px) {
     .top { grid-template-columns: 7fr 5fr; }

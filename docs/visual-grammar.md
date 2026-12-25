@@ -12,7 +12,7 @@ The motifs come from two crafts. **Kolam** is a line drawn with rice flour round
 | **Double rail** (vav, the stepwell): `stepwell-spine` | Descent through time, one step at a time. | Sidebar edge, archives, reads, the reading thread in posts |
 | **Rosette**: emblem `destination-mark`, 4 to 12 petals | Each section has its own flower. | For 850ms inside the emblem |
 | **Ink stroke**: `Ink.astro` | A hand signing its name, then going over it again. | Under a post title, beside a read, under the line on About |
-| **Handwriting**: Kavivanar | Jay speaking, not the site. | The line on About, the first words of a read |
+| **Handwriting**: Kavivanar | Jay speaking, not the site. | The line on About, the opening of a read when it is short (160 characters or fewer) |
 | **Bandhani**: `Bandhani.astro` | Many small ties make one cloth. | The reads list |
 | **Jali**: `Jali.astro` | Light through a pierced wall. | Projects on home and tag pages |
 | **Halftone print**: `Print.astro`, page headers | A picture that has been through a press. | One per page, from `src/utils/backdrops.ts` |
