@@ -1,0 +1,17 @@
+---
+// The posts before and after this one, and the way back to all of them.
+interface PostLink { slug: string; title: string }
+interface Props { newer?: PostLink | null; older?: PostLink | null }
+const { newer, older } = Astro.props;
+---
+<nav class="post-nav" aria-label="Post navigation" data-pagefind-ignore>
+  {newer && <a href={`/posts/${newer.slug}/`}><span class="mono">Newer</span><span>{newer.title}</span></a>}
+  {older && <a href={`/posts/${older.slug}/`}><span class="mono">Older</span><span>{older.title}</span></a>}
+  <a class="mono all" href="/blog/">All posts</a>
+</nav>
+<style is:global>
+  .post-nav { display: grid; gap: 1.5rem 3rem; }
+  .post-nav a { display: grid; gap: 0.35rem; line-height: 1.4; font-size: 1.0625rem; }
+  .post-nav .mono { color: var(--ink-3); }
+  @media (min-width: 700px) { .post-nav { grid-template-columns: 1fr 1fr; } }
+</style>

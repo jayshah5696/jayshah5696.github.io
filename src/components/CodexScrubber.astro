@@ -14,7 +14,7 @@ const inline = variant === 'inline';
 const Container = inline ? 'details' : 'aside';
 ---
 
-<Container class={inline ? 'xl:hidden mb-8 border-y border-cream-200 dark:border-night-700 py-3' : 'hidden xl:block w-[240px] shrink-0'}>
+<Container class={inline ? 'xl:hidden mb-8 border-y border-cream-200 dark:border-night-700 py-3' : 'hidden xl:block w-[240px] shrink-0'} data-pagefind-ignore>
   {inline && <summary class="cursor-pointer font-medium">On this page</summary>}
   <nav class={inline ? 'mt-3' : 'sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto pr-2'} aria-label="Table of contents">
     {!inline && <p class="mb-3 font-medium">On this page</p>}

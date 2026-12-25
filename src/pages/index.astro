@@ -1,199 +1,119 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { BACKDROPS } from '../utils/backdrops';
-import PostCard from '../components/PostCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import IndexRow from '../components/IndexRow.astro';
+// One dyed block (the name), one line (round the portrait), then paper. Print, jali lamp and photo zoom as on the real page.
+import CraftLayout from '../layouts/CraftLayout.astro';
+import Print from '../components/Print.astro';
+import Kolam from '../components/Kolam.astro';
+import Portrait from '../components/Portrait.astro';
+import Jali from '../components/Jali.astro';
 import KolamDivider from '../components/KolamDivider.astro';
-import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import { BACKDROPS } from '../utils/backdrops';
+import { domainOf, monthYear, plainTitle } from '../utils/format';
 import { projects } from '../data/projects';
-import { Image } from 'astro:assets';
-import PortraitHalo from '../components/PortraitHalo.astro';
-import profileImage from '../../public/assets/images/profile.webp';
+import { getCollection } from 'astro:content';
+import readingTime from 'reading-time';
 
-const posts = (await getCollection('blog'))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const totalPosts = posts.length;
-const latestPost = posts[0];
-const recentPosts = posts.slice(1, 5);
-const featuredProjects = projects.slice(0, 4);
-
-const reads = (await getCollection('reads'))
-  .filter((read) => !read.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const totalReads = reads.length;
-const recentReads = reads.slice(0, 3);
-
-function readDomain(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
-function formatShortMonthYear(date: Date): string {
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-}
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const reads = (await getCollection('reads', (r) => !r.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = posts[0];
+// One ring of dots, just wide enough to hold the portrait.
+const ring = (x: number, y: number) => { const far = Math.hypot(x - 5, y - 5); return far > 4 && far < 5.4; };
 ---
-
-<BaseLayout jsonLdType="WebSite" wide backdrop={BACKDROPS.home} searchable={false}>
-  <!-- Editorial Hero with Bigger Halo Portrait -->
-  <header class="reveal mb-12 sm:mb-14 pb-8 sm:pb-10 border-b border-terra/15 dark:border-gold/15" style="--index: 0;">
-    <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-7">
-      <div class="min-w-0 flex-1">
-        <h1 class="[text-indent:0.16em] font-hand-display text-6xl sm:text-8xl xl:text-[8.5rem] whitespace-nowrap text-ink dark:text-silk carved-heading leading-[0.95] tracking-normal text-balance">
-          Jay Shah
-        </h1>
-
-        <p class="mt-5 font-body text-ink-light dark:text-silk-muted text-lg sm:text-xl leading-relaxed max-w-[42ch]">
-          Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.
-        </p>
-      </div>
-
-      <!-- Larger Signature Portrait with Delicate Kolam Halo -->
-      <a
-        href="/about/"
-        class="group/portrait relative shrink-0 self-start sm:self-center"
-        aria-label="About Jay Shah"
-      >
-        <PortraitHalo />
-        <div class="relative size-28 sm:size-40 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs group-hover/portrait:ring-terra/80 dark:group-hover/portrait:ring-terra-light/80 transition-colors duration-200">
-          <div class="relative size-full rounded-full overflow-hidden">
-            <Image
-              src={profileImage}
-              alt="Jay Shah"
-              width={160}
-              height={160}
-              densities={[1.5, 2]}
-              quality={92}
-              class="size-full object-cover object-top rounded-full portrait-hover-zoom"
-            />
-          </div>
-        </div>
-      </a>
+<CraftLayout class="home" faces={['yatra']} wide searchable={false}>
+  <div class="top">
+    <header>
+      <h1>Jay Shah</h1>
+      <p>Machine learning engineer in San Francisco. Notes on what I'm building and what I'm reading.</p>
+    </header>
+    <div class="floor draws">
+      <Kolam cols={11} rows={11} has={ring} seed="jay-shah" turn={0.3} stroke={3} dot={2.6} />
+      <a class="group/portrait" href="/about/" aria-label="About Jay Shah"><Portrait size={190} class="portrait-hover-zoom" /></a>
     </div>
-  </header>
+    <Print print={BACKDROPS.home} as="tile" class="view" />
+  </div>
 
-  <!-- Featured Essay Architectural Plate -->
-  {latestPost && (
-    <section aria-labelledby="featured-heading" class="mb-16 sm:mb-20" style="--index: 1;">
-      <h2 id="featured-heading" class="sr-only">Latest essay</h2>
-      <PostCard
-        title={latestPost.data.title}
-        date={latestPost.data.date}
-        description={latestPost.data.description}
-        slug={latestPost.id}
-        body={latestPost.body ?? ''}
-        image={latestPost.data.image}
-        interactive={latestPost.data.interactive}
-        headingTag="h3"
-      />
+  <section class="latest group" aria-labelledby="latest">
+    <h2 id="latest" class="sr">Latest essay</h2>
+    <a class="plate" href={`/posts/${latest.id}/`} tabindex="-1" aria-hidden="true"><img class="card-hover-zoom" src={latest.data.image} alt="" width="1200" height="675" /></a>
+    <div>
+      <p class="mono"><FormattedDate date={latest.data.date} /> <span aria-hidden="true">·</span> {readingTime(latest.body ?? '').text} {latest.data.interactive && <><span aria-hidden="true">·</span> Interactive article</>}</p>
+      <h3 style={`view-transition-name: post-${latest.id}`}><a href={`/posts/${latest.id}/`}>{latest.data.title}</a></h3>
+      <p>{latest.data.description}</p>
+    </div>
+  </section>
+
+  <div class="pair">
+    <section aria-labelledby="writing">
+      <div class="head"><h2 id="writing">Writing</h2><a class="mono" href="/blog/">All {posts.length}</a></div>
+      <ul>
+        {posts.slice(1, 5).map((p) => <li class="vav-row-hover"><a href={`/posts/${p.id}/`} style={`view-transition-name: post-${p.id}`}>{p.data.title}</a><span class="mono">{monthYear(p.data.date)}</span></li>)}
+      </ul>
     </section>
-  )}
+    <section aria-labelledby="reads">
+      <div class="head"><h2 id="reads">Reads</h2><a class="mono" href="/reads/">All {reads.length}</a></div>
+      <ul>
+        {reads.slice(0, 3).map((r) => <li class="vav-row-hover"><a href={`/reads/${r.id}/`}>{r.data.title}</a><span class="mono">{domainOf(r.data.url)} <br />{monthYear(r.data.date)}</span></li>)}
+      </ul>
+    </section>
+  </div>
 
- <div class="lg:grid lg:grid-cols-2 lg:gap-14">
-  <!-- Writing (Numbered Architectural Hairline Ledger) -->
-  <section aria-labelledby="writing-heading" class="reveal mb-16 sm:mb-20" style="--index: 2;">
-    <div class="flex items-baseline justify-between gap-4 mb-4">
-      <div class="flex items-center gap-3">
-        <div class="kolam-diamond-node relative static! size-3 shrink-0" aria-hidden="true" />
-        <h2 id="writing-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          Writing
-        </h2>
-      </div>
-      <a
-        href="/blog/"
-        class="group/more inline-flex items-center gap-1 font-mono text-xs text-ink-faint dark:text-silk-faint hover:text-terra dark:hover:text-terra-light transition-colors duration-150 whitespace-nowrap"
-      >
-        <span>All {totalPosts}</span>
-        <span class="inline-block group-hover/more:translate-x-0.5 transition-transform duration-150" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-
-    <ul class="border-t border-terra/15 dark:border-gold/15">
-      {recentPosts.map((post, i) => (
-        <IndexRow
-          href={`/posts/${post.id}/`}
-          indexNum={String(i + 1).padStart(2, '0')}
-          title={post.data.title}
-          meta={formatShortMonthYear(post.data.date)}
-          interactive={post.data.interactive}
-        />
-      ))}
+  <section class="works" aria-labelledby="projects" data-jali-wall>
+    <div class="head"><h2 id="projects">Projects</h2><a class="mono" href="/projects/">All {projects.length}</a></div>
+    <ul>
+      {projects.slice(0, 4).map((p, i) => <li><Jali index={i} script={p.script} /><h3><a href={p.url} target="_blank" rel="noopener noreferrer">{plainTitle(p)}</a> {p.gloss && <span class="mono"><span class="sr">, meaning </span>{p.gloss}</span>}</h3><p>{p.summary}</p></li>)}
     </ul>
   </section>
+  <div class="end"><KolamDivider /></div>
+</CraftLayout>
 
-  <!-- Reads (latest notes, same hairline ledger as Writing) -->
-  <section aria-labelledby="reads-heading" class="reveal mb-16 sm:mb-20" style="--index: 3;">
-    <div class="flex items-baseline justify-between gap-4 mb-4">
-      <div class="flex items-center gap-3">
-        <div class="kolam-diamond-node relative static! size-3 shrink-0" aria-hidden="true" />
-        <h2 id="reads-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          Reads
-        </h2>
-      </div>
-      <a
-        href="/reads/"
-        class="group/more inline-flex items-center gap-1 font-mono text-xs text-ink-faint dark:text-silk-faint hover:text-terra dark:hover:text-terra-light transition-colors duration-150 whitespace-nowrap"
-      >
-        <span>All {totalReads}</span>
-        <span class="inline-block group-hover/more:translate-x-0.5 transition-transform duration-150" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
+<style>
+  .top { display: grid; grid-template-columns: 2fr 3fr; }
+  header { grid-column: 1 / -1; background: var(--dye-terra); color: var(--on-dye); display: flex; flex-direction: column; justify-content: flex-end; padding: 2.25rem var(--gutter); }
+  h1 { font: 400 clamp(4rem, 10.5vw, 9rem) / 0.88 var(--font-hand-display); margin-left: 0.06em; }
+  header p { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 34ch; }
+  .floor { position: relative; width: min(84%, 17rem); margin: 1rem auto; align-self: center; }
+  .floor > a { position: absolute; inset: 0; margin: auto; width: 66%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+  .floor :global(.portrait) { width: 100%; height: 100%; }
 
-    <ul class="border-t border-terra/15 dark:border-gold/15">
-      {recentReads.map((read, i) => (
-        <IndexRow
-          href={`/reads/${read.id}/`}
-          indexNum={String(i + 1).padStart(2, '0')}
-          title={read.data.title}
-          subtitle={readDomain(read.data.url)}
-          meta={formatShortMonthYear(read.data.date)}
-        />
-      ))}
-    </ul>
-  </section>
+  .mono { color: var(--ink-3); }
+  .latest, .pair, .works, .end { margin-inline: var(--gutter); }
+  .top :global(.view) { height: auto; min-height: 9.5rem; }
+  .latest { display: grid; gap: 1.5rem; margin-top: 3rem; }
+  .plate { overflow: hidden; display: block; }
+  .latest img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .latest h3 { font: 400 clamp(1.75rem, 3.2vw, 2.6rem) / 1.12 var(--font-display); margin-block: 0.75rem 1rem; }
+  .latest div > p:last-child { color: var(--ink-2); line-height: 1.6; max-width: 46ch; }
 
- </div>
-
-  <!-- Selected Projects: one jali wall, lit by one lamp -->
-  <section aria-labelledby="projects-heading" class="reveal" style="--index: 4;">
-    <div class="flex items-baseline justify-between gap-4 mb-5">
-      <div class="flex items-center gap-3">
-        <div class="kolam-diamond-node relative static! size-3 shrink-0" aria-hidden="true" />
-        <h2 id="projects-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          Projects
-        </h2>
-      </div>
-      <a
-        href="/projects/"
-        class="group/more inline-flex items-center gap-1 font-mono text-xs text-ink-faint dark:text-silk-faint hover:text-terra dark:hover:text-terra-light transition-colors duration-150 whitespace-nowrap"
-      >
-        <span>All {projects.length}</span>
-        <span class="inline-block group-hover/more:translate-x-0.5 transition-transform duration-150" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-
-    <div class="vav-lattice grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4" data-jali-wall>
-      {featuredProjects.map((project, i) => (
-        <ProjectCard
-          title={project.title}
-          script={project.script}
-          gloss={project.gloss}
-          summary={project.summary}
-          description={project.description}
-          url={project.url}
-          tags={project.tags}
-          index={i}
-          headingTag="h3"
-        />
-      ))}
-    </div>
-  </section>
-
-  <KolamDivider class="mt-20" />
-</BaseLayout>
-
+  h2 { font: 400 1.75rem / 1.1 var(--font-hand-display); color: var(--terra); }
+  .head a { padding-block: 0.4rem; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .pair { display: grid; gap: 4rem; margin-top: 5.5rem; }
+  ul { list-style: none; }
+  .pair li { position: relative; display: grid; gap: 0.25rem 1.25rem; align-items: baseline; padding: 0.8rem 0.5rem; margin-inline: -0.5rem; font-size: 1.0625rem; line-height: 1.4; }
+  .pair li a::after { content: ''; position: absolute; inset: 0; } /* the whole row is the link */
+  .pair li br { display: none; }
+  .works { margin-top: 5.5rem; }
+  .works ul { display: grid; gap: 2.5rem 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .works li { position: relative; }
+  .works h3 a::after { content: ''; position: absolute; inset: 0; } /* the arch is part of the link */
+  .works h3 { font: 700 1.125rem / 1.3 var(--font-body); margin-top: 1.1rem; }
+  .works li p { margin-top: 0.4rem; color: var(--ink-2); line-height: 1.55; font-size: 0.9375rem; }
+  .end { margin-top: 5rem; }
+  @media (min-width: 600px) {
+    .top { grid-template-columns: 8fr 4fr; }
+    header { grid-column: auto; }
+    .top :global(.view) { grid-column: 1 / -1; height: clamp(150px, 24vw, 320px); }
+    .latest { grid-template-columns: 7fr 5fr; gap: 2rem; align-items: center; }
+    .pair li { grid-template-columns: 1fr auto; }
+    .pair li .mono { text-align: right; }
+    .pair li br { display: inline; }
+    .works ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    header { min-height: 22rem; }
+    .floor { width: min(74%, 17rem); margin: auto; }
+    .latest { gap: 3rem; margin-top: 4rem; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  }
+  @media (min-width: 1100px) { .works ul { grid-template-columns: repeat(4, 1fr); } }
+</style>

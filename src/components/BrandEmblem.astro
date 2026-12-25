@@ -1,5 +1,4 @@
 ---
-import { navPath } from '../utils/lab';
 
 interface Props {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | number;
@@ -27,7 +26,7 @@ const dimensionClass = typeof size === 'string' ? sizeMap[size] : '';
 const inlineStyle = typeof size === 'number' ? `width: ${size}px; height: ${size}px;` : undefined;
 
 // Each destination briefly stamps a different rosette during the ink draw.
-const section = navPath(Astro.url.pathname).split('/')[1];
+const section = Astro.url.pathname.split('/')[1];
 const petals = ({ blog: 6, posts: 6, projects: 8, reads: 10, about: 12 } as Record<string, number>)[section] ?? 4;
 const uid = Math.random().toString(36).substring(2, 7);
 const jFlowId = `emblem-j-${uid}`;

@@ -6,7 +6,6 @@ import MobileNav from '../components/MobileNav.astro';
 import SearchModal from '../components/SearchModal.astro';
 import JsonLd from '../components/JsonLd.astro';
 import type { Backdrop } from '../utils/backdrops';
-import { studyOf } from '../utils/lab';
 import { SITE_TITLE, SITE_HOME_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_AUTHOR, SOCIAL_LINKS } from '../consts';
 
 interface Props {
@@ -50,13 +49,10 @@ const isArticle = jsonLdType === 'BlogPosting';
 // Social cards: posts use their own hero image; every other page shares one 1200x630 card.
 // The card is a JPEG because several link-preview crawlers still skip WebP.
 const socialImage = new URL(image || '/assets/images/og/default.jpg', SITE_URL);
-// Studies under /lab point search engines at the page they study and stay out of the index.
-const isLab = Astro.url.pathname.startsWith('/lab/');
-const pagePath = studyOf(Astro.url.pathname) ?? Astro.url.pathname;
-const canonicalURL = new URL(pagePath, SITE_URL);
-const markdownURL = pagePath === '/' || pagePath === ''
+const canonicalURL = new URL(Astro.url.pathname, SITE_URL);
+const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
   ? new URL('/index.md', SITE_URL)
-  : new URL(`${pagePath.replace(/\/$/, '')}/index.md`, SITE_URL);
+  : new URL(`${Astro.url.pathname.replace(/\/$/, '')}/index.md`, SITE_URL);
 ---
 
 <!doctype html>
@@ -67,7 +63,7 @@ const markdownURL = pagePath === '/' || pagePath === ''
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
-    <meta name="robots" content={isLab ? 'noindex, follow' : 'index, follow'} />
+    <meta name="robots" content="index, follow" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />

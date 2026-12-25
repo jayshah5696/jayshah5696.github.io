@@ -4,7 +4,7 @@ const port = process.env.PORT || '4321';
 
 test.describe('PostCard Component', () => {
   test('renders grounded featured spotlight card linking to latest essay', async ({ page }) => {
-    await page.goto(`http://localhost:${port}/`);
+    await page.goto(`http://localhost:${port}/blog/`);
 
     const featuredCard = page.locator('article.featured-card').first();
     await expect(featuredCard).toBeVisible();

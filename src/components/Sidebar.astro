@@ -3,9 +3,8 @@ import { SITE_TITLE, SOCIAL_LINKS, NAV_ITEMS } from '../consts';
 import SocialIcon from './SocialIcon.astro';
 import Search from './Search.astro';
 import BrandEmblem from './BrandEmblem.astro';
-import { navPath } from '../utils/lab';
 
-const currentPath = navPath(Astro.url.pathname);
+const currentPath = Astro.url.pathname;
 
 function isNavActive(href: string): boolean {
   if (href.startsWith('http')) return false;

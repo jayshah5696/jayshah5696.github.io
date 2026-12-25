@@ -1,9 +1,0 @@
----
-import Bandhani from '../Bandhani.astro';
-const { id, title, i } = Astro.props;
-const dyes = ['mor', 'gold', 'kumkum', 'night', 'terra'];
----
-<div class={`band dye-${dyes[i % dyes.length]}`}>
-  <div class="tied"><Bandhani seed={title} width={620} height={260} pitch={30} knot={6} waves={3} centre={[0.5, 0.5]} /></div>
-  <h2 id={id}><a href={`#${id}`} set:html={title} /></h2>
-</div>

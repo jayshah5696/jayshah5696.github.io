@@ -108,8 +108,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Tag listings only repeat links to pages that are already in the sitemap.
-      // Studies under /lab are not published pages.
-      filter: (page) => !/\/tags\/[^/]+\/$|\/lab\//.test(page),
+      filter: (page) => !/\/tags\/[^/]+\/$/.test(page),
       serialize(item) {
         const date = CONTENT_DATES.get(decodeURIComponent(new URL(item.url).pathname));
         return date ? { ...item, lastmod: new Date(date).toISOString() } : item;
