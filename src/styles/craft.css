@@ -16,13 +16,9 @@
   --mor: #116d60;
   --kumkum: #b32d21;
 
-  /* Dyes: solid grounds that carry --on-dye text at AA in both themes */
+  /* The green cloth behind a read title. It carries --on-dye text at AA in both themes. */
   --on-dye: #fdf9f1;
-  --dye-terra: #a34824;
   --dye-mor: #116d60;
-  --dye-gold: #7d5e15;
-  --dye-kumkum: #b32d21;
-  --dye-night: #2a2438;
 
   /* Motion: a line being drawn, and words coming to rest */
   --t-draw: 2600ms;
@@ -50,7 +46,6 @@
   --gold-text: #e8c462;
   --mor: #2ec4b6;
   --kumkum: #f06a5c;
-  --dye-terra: #873a1b;
 }
 
 .craft a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -93,8 +88,9 @@
   .dark .print .backdrop-print { background-image: var(--night-small); }
 }
 .print .living-print { display: block; width: 100%; height: 100%; }
+/* The print opens the page and fades into the paper. What follows rises out of the fade. */
 .print-ground { height: clamp(150px, 25vw, 330px); mask-image: linear-gradient(#000 50%, transparent); }
+.print-ground + :is(article, .top) { margin-top: calc(-1 * clamp(28px, 5vw, 72px)); }
 .print-tile { height: clamp(150px, 24vw, 320px); }
-.print-swath { height: clamp(130px, 24vw, 330px); mask: var(--brush) 0 0 / 100% 100% no-repeat; }
 
 .craft .vav-row-hover { transition: none; }

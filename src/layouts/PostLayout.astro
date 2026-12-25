@@ -1,5 +1,5 @@
 ---
-// A post: a large title over one brush stroke, the print of the post through a second, and the reading thread in the margin.
+// A post: a large title over one brush stroke, and the reading thread in the margin.
 import CraftLayout from './CraftLayout.astro';
 import Print from '../components/Print.astro';
 import Ink from '../components/Ink.astro';
@@ -52,15 +52,17 @@ const slug = Astro.url.pathname.split('/')[2];
     <div id="reading-progress-bar" class="h-full w-0 bg-terra dark:bg-terra-light"></div>
   </div>
 
+  <Print print={pickBackdrop(title)} as="ground" />
   <article data-pagefind-meta="kind:Essay">
     <header>
-      <p class="mono" data-pagefind-ignore><FormattedDate date={date} /> <span aria-hidden="true">·</span> {stats.text}</p>
       <h1 style={`view-transition-name: post-${slug}`} data-pagefind-weight="10">{title}</h1>
       <div class="inks brush"><Ink seed={slug} length={1000} weight={18} bristles={18} /></div>
       <p class="lead" data-pagefind-weight="6">{description}</p>
-      {tags.length > 0 && <TagList tags={tags} />}
+      <div class="facts">
+        <p class="mono" data-pagefind-ignore><FormattedDate date={date} /> <span aria-hidden="true">·</span> {stats.text}</p>
+        {tags.length > 0 && <TagList tags={tags} />}
+      </div>
     </header>
-    <Print print={pickBackdrop(title)} as="swath" class="wash" />
 
     {seriesPosts.length > 0 && seriesName && (
       <nav class="mb-10 p-4 rounded-lg border border-cream-200 dark:border-night-700 bg-cream-50/50 dark:bg-night-800/50" aria-label="Post series">
@@ -135,13 +137,14 @@ const slug = Astro.url.pathname.split('/')[2];
 </CraftLayout>
 
 <style>
-  article { padding: 2rem var(--gutter) 0; }
+  article { padding: 0 var(--gutter); position: relative; }
+  header { margin-bottom: 2.5rem; }
   .mono { color: var(--ink-3); }
-  h1 { font: 400 clamp(2.3rem, 4.9vw, 4.4rem) / 1.02 var(--font-display); letter-spacing: -0.012em; margin-top: 1rem; text-wrap: balance; }
+  h1 { font: 400 clamp(2.3rem, 4.9vw, 4.4rem) / 1.02 var(--font-display); letter-spacing: -0.012em; text-wrap: balance; }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
   .brush { margin: 0.75rem calc(-1 * var(--gutter)) 1.25rem; }
   .brush :global(.ink) { height: clamp(20px, 2.8vw, 38px); }
   .lead { font: italic 400 clamp(1.25rem, 1.9vw, 1.5rem) / 1.45 var(--font-body); margin-bottom: 1rem; max-width: 40em; }
-  article > :global(.wash) { margin: 1.75rem 0; height: clamp(110px, 14vw, 185px); }
   article > nav { max-width: 43rem; }
   .text { max-width: 43rem; min-width: 0; }
   .text :global(.prose :is(p, li) a) { color: var(--terra); }

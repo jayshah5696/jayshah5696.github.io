@@ -21,9 +21,9 @@ The motifs come from two crafts. **Kolam** is a line drawn with rice flour round
 
 Home, About, Projects, posts and reads use `CraftLayout.astro` and `src/styles/craft.css`.
 
-- **One dye per page.** Home and posts use terracotta, reads use green. About shows its four inks one at a time.
+- **One dye per page.** Home, projects and posts use terracotta, reads use green. About shows its four inks one at a time.
 - **One signature per page.** Home draws a ring round the portrait. Projects draws one line round everything. A post has a brush stroke and the reading thread. A read has a stroke down the side. About changes its line.
-- **The print hangs in one of three ways**: `ground` fades into the paper, `tile` is a printed block, `swath` shows through a brush stroke.
+- **The picture opens the page.** It fades into the paper and the title rises out of it (`ground`). On a read it stands beside the title, or above it on a phone (`tile`). Never put it between a title and its text: there it interrupts.
 
 ## Motion
 

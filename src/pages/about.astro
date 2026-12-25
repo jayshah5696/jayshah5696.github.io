@@ -11,6 +11,7 @@ import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../data/about';
 import { SOCIAL_LINKS } from '../consts';
 ---
 <CraftLayout title="About" description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations." class="about" faces={['yatra', 'kavivanar']} wide jsonLdType="ProfilePage">
+  <Print print={BACKDROPS.about} as="ground" />
   <article>
     <header>
       <div class="sign">
@@ -22,7 +23,6 @@ import { SOCIAL_LINKS } from '../consts';
         {SELVES.map((s, i) => <span class={`self s${i}`} style={`--turn:${i * 3}s`}><span class="words">{s}</span> <span class="stroke"><Ink seed={s} length={800} weight={11} bristles={9} /></span></span>)}
       </span></p>
     </header>
-    <Print print={BACKDROPS.about} as="swath" class="wash" />
     <div class="bio">{BIO.map((p) => <p set:html={p} />)}</div>
     <section aria-labelledby="exp">
       <h2 id="exp">Experience</h2>
@@ -43,7 +43,7 @@ import { SOCIAL_LINKS } from '../consts';
 </CraftLayout>
 
 <style>
-  article { padding: 2.5rem var(--gutter) 0; }
+  article { padding: 0 var(--gutter); position: relative; }
   header { container-type: inline-size; }
   .sign { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
   .face { position: relative; width: 104px; height: 104px; margin: 8px; }
@@ -88,7 +88,6 @@ import { SOCIAL_LINKS } from '../consts';
   @keyframes window { 0%, 18% { transform: translateX(-100%); } to { transform: none; } }
   @keyframes still { 0%, 18% { transform: translateX(100%); } to { transform: none; } }
 
-  article > :global(.wash) { margin-top: 2rem; }
   .bio { margin-top: clamp(3rem, 6vw, 5rem); display: grid; gap: 1.5rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.65; }
   .bio :global(a) { color: var(--terra); text-decoration: underline; }
   section { margin-top: 4.5rem; display: grid; gap: 1.25rem 2rem; }

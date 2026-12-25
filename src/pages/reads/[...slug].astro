@@ -53,6 +53,7 @@ const domain = domainOf(url);
 
 <style>
   .top { display: grid; }
+  .top :global(.view) { order: -1; } /* above the title on small screens, beside it on large ones */
   header { background: var(--dye-mor); color: var(--on-dye); padding: 1.75rem var(--gutter) 2.5rem; display: flex; flex-direction: column; align-items: flex-start; }
   header :global(a:focus-visible) { outline-color: var(--on-dye); }
   .back { padding-block: 0.4rem; }
@@ -71,7 +72,7 @@ const domain = domainOf(url);
   .end { margin: 4rem var(--gutter) 0; }
   @media (min-width: 1024px) {
     .top { grid-template-columns: 7fr 5fr; }
-    .top :global(.view) { height: auto; min-height: 26rem; }
+    .top :global(.view) { order: 0; height: auto; min-height: 26rem; }
     .note { grid-template-columns: 34px minmax(0, 1fr); column-gap: 2.25rem; padding-left: calc(var(--gutter) + 8%); }
   }
 </style>
