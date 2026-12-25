@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import profileImage from '../../public/assets/images/profile.webp';
+interface Props { size: number; class?: string }
+const { size, class: className } = Astro.props;
+---
+<Image src={profileImage} alt="Jay Shah" width={size} height={size} densities={[1.5, 2]} quality={90} loading="eager" class:list={['portrait', className]} />
+<style is:global>
+  .craft .portrait { border-radius: 50%; object-fit: cover; object-position: top; aspect-ratio: 1; display: block; }
+</style>

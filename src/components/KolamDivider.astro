@@ -87,41 +87,9 @@ const gradId = `kolam-grad-${uid}`;
 </div>
 
 <style>
-  .wave-terra-strand {
-    animation: kolamBreathTerra 7s ease-in-out infinite;
-  }
-
+  /* Two still threads. They move only when a pointer crosses them: see src/scripts/pluck.ts. */
+  .wave-terra-strand,
   .wave-gold-strand {
-    animation: kolamBreathGold 7s ease-in-out infinite;
-  }
-
-  @keyframes kolamBreathTerra {
-    0%, 100% {
-      opacity: 0.34;
-      stroke-width: 0.9px;
-    }
-    50% {
-      opacity: 0.78;
-      stroke-width: 1.35px;
-    }
-  }
-
-  @keyframes kolamBreathGold {
-    0%, 100% {
-      opacity: 0.78;
-      stroke-width: 1.35px;
-    }
-    50% {
-      opacity: 0.34;
-      stroke-width: 0.9px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wave-terra-strand,
-    .wave-gold-strand {
-      animation: none !important;
-      opacity: 0.55;
-    }
+    opacity: 0.55;
   }
 </style>

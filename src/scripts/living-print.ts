@@ -1,5 +1,6 @@
 // Brings the halftone print behind a page header to life: wind in the leaves, moving water, drifting mist,
 // lamps at night. Theme changes and page changes re-ink the print dot by dot.
+// It moves for a few seconds, comes to rest, and wakes when a pointer moves over it. At rest it draws no frames.
 // The CSS background stays underneath, so no JavaScript, no WebGL2 and reduced motion all show the still print.
 import type { Life } from '../utils/backdrops';
 
@@ -107,6 +108,9 @@ let recipe: Life = {};
 let now: Print | null = null, was: Print | null = null;
 let inkStart = -1e9, onScreen = true, frame = 0, turn = 0, seen: IntersectionObserver, shape: ResizeObserver;
 let press: [number, number] = [0, 0];
+// Its own clock: `left` is the ms of motion still to play, `pace` eases between rest (0) and full speed (1).
+const MOVE = 3400, EASE = 1300;
+let clock = 0, left = 0, pace = 0, before = 0;
 const textures = new Map<string, Promise<WebGLTexture>>();
 const gusts = Array.from({ length: 8 }, () => ({ x: 0, y: 0, px: 0, py: 0, born: -1e9 }));
 
@@ -216,12 +220,12 @@ function draw() {
   gl.uniform1f(at.focus, now.focus);
   gl.uniform1f(at.wasFocus, old.focus);
   gl.uniform1f(at.same, old.key === now.key ? 1 : 0);
-  gl.uniform1f(at.t, (time / 1000) % 3600);
+  gl.uniform1f(at.t, clock % 3600);
   const ink = Math.min(1, (time - inkStart) / 1100);
   gl.uniform1f(at.ink, was ? 1 - (1 - ink) ** 2 : 1);
   gl.uniform1f(at.night, document.documentElement.classList.contains('dark') ? 1 : 0);
   gl.uniform1f(at.mist, r.mist ?? 0);
-  const [mx, my, hw, hh, dx, dy] = r.mover ?? [0, 0, 0, 0, 0, 0], s = time / 1000;
+  const [mx, my, hw, hh, dx, dy] = r.mover ?? [0, 0, 0, 0, 0, 0], s = clock;
   gl.uniform4f(at.mover, mx, my, hw, hh);
   gl.uniform2f(at.sail, dx * Math.sin(s * 0.22), dy * Math.sin(s * 0.9));
   gl.uniform4fv(at.lamps, Array.from({ length: 4 }, (_, i) => [...(r.lamps?.[i] ?? [0, 0, 0]), 0]).flat());
@@ -235,10 +239,18 @@ function draw() {
 function loop() {
   frame = 0;
   if (!onScreen || document.hidden || !canvas.isConnected) return;
+  const time = performance.now(), dt = before ? time - before : 0;
+  before = time;
+  left = Math.max(0, left - dt);
+  pace = Math.min(1, Math.max(0, pace + (left ? dt : -dt) / EASE));
+  clock += (dt / 1000) * pace * pace * (3 - 2 * pace);
   draw();
-  frame = requestAnimationFrame(loop);
+  if (left || pace || was || gusts.some((g) => time - g.born < 2500)) frame = requestAnimationFrame(loop);
 }
-function wake() { if (!frame && host && now) frame = requestAnimationFrame(loop); }
+/** Draw at least one frame, and go on while anything still moves. */
+function wake() { if (!frame && host && now) { before = 0; frame = requestAnimationFrame(loop); } }
+/** Set the picture moving for a few seconds. */
+function stir() { left = MOVE; wake(); }
 
 function wanted(el: HTMLElement) {
   const { day, night, focus } = el.dataset;
@@ -263,7 +275,7 @@ async function show() {
   if (!el.contains(canvas)) el.append(canvas);
   resize();
   draw();
-  wake();
+  stir();
 }
 
 function mount() {
@@ -277,6 +289,7 @@ function mount() {
   if (now) { el.append(canvas); resize(); }
   seen.observe(el);
   shape.observe(el);
+  stir();
   void show();
 }
 
@@ -287,9 +300,10 @@ function touch(e: PointerEvent, poke = 0) {
   if (poke) press = [x, y];
   const dx = x - last.x, dy = y - last.y, far = Math.hypot(dx, dy);
   if (!poke && (far < 26 || time - last.t < 40)) return;
-  if (y < box.height && x > -40) {
+  if (x > -40 && x < box.width + 40 && y > -40 && y < box.height + 40) {
     const push = Math.min(11, far * 0.16) + poke, n = Math.max(far, 1);
     gusts[slot++ % 8] = { x, y, px: (dx / n) * push, py: (dy / n) * push, born: time };
+    stir();
   }
   last = { x, y, t: time };
 }

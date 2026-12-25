@@ -1,0 +1,18 @@
+---
+// The living print of a page (src/scripts/living-print.ts). `ground` opens the page and fades into the paper, and the title
+// rises out of it. `tile` is a printed block beside a title. Never put a print between a title and its text.
+// One per page: the script brings the first print it finds to life. Without it the still print shows.
+import type { Backdrop } from '../utils/backdrops';
+interface Props { print: Backdrop; as: 'ground' | 'tile'; class?: string }
+const { print, as, class: className } = Astro.props;
+const small = (src: string) => src.replace('.webp', '-640.webp');
+---
+<div class:list={['print', `print-${as}`, className]} aria-hidden="true">
+  <div class="backdrop-print" style={{
+    '--day': `url(${print.src})`,
+    '--day-small': `url(${small(print.src)})`,
+    '--night': `url(${print.night})`,
+    '--night-small': `url(${small(print.night)})`,
+    '--focus': `${print.focus}%`,
+  }} data-day={print.src} data-night={print.night} data-focus={print.focus} data-life={JSON.stringify(print.life)} />
+</div>

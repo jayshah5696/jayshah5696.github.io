@@ -24,6 +24,8 @@ interface Props {
   wide?: boolean;
   /** Index this page in site search. Turn off on listing pages, whose entries have their own pages. */
   searchable?: boolean;
+  /** Let main run to the edges of the content area. The footer keeps the column that `wide` gives it. */
+  bleed?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   backdrop,
   wide = false,
   searchable = true,
+  bleed = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_HOME_TITLE;
@@ -121,6 +124,8 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
       gtag('config', 'G-ZQ651N672F');
     </script>
 
+    <slot name="head" />
+
     <ClientRouter />
 
     <script is:inline>
@@ -156,11 +161,18 @@ const markdownURL = Astro.url.pathname === '/' || Astro.url.pathname === ''
           }} data-day={backdrop.src} data-night={backdrop.night} data-focus={backdrop.focus} data-life={JSON.stringify(backdrop.life)} />
         </div>
       )}
-      <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14 py-10 sm:py-14 lg:py-20 flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
+      {bleed && (
+        <main id="main-content" data-pagefind-body={searchable ? '' : undefined}>
+          <slot />
+        </main>
+      )}
+      <div class:list={['relative w-full max-w-[1152px] px-5 sm:px-6 lg:px-14', bleed ? 'pb-10 sm:pb-14 lg:pb-20' : 'py-10 sm:py-14 lg:py-20', 'flex justify-between xl:gap-16', { 'has-backdrop': backdrop }]}>
         <div class:list={['w-full min-w-0 flex flex-col', wide ? 'max-w-[1040px]' : 'max-w-[700px]']}>
-          <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body={searchable ? '' : undefined}>
-            <slot />
-          </main>
+          {!bleed && (
+            <main id="main-content" class="w-full min-w-0 flex-1" data-pagefind-body={searchable ? '' : undefined}>
+              <slot />
+            </main>
+          )}
           <footer
             class="mt-20 sm:mt-24 pt-6 border-t border-terra/15 dark:border-gold/15 flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-xs text-ink-faint dark:text-silk-faint"
             data-pagefind-ignore

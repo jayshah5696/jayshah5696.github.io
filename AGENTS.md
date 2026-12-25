@@ -10,6 +10,7 @@
 - Historical Bug Log: Archived in `docs/historical-learnings.md`.
 
 ## Design System & Visual Perspective ("Vav")
+- **Art-directed pages:** Home, About, Projects, posts and reads use `CraftLayout.astro` and `src/styles/craft.css`. Read `docs/visual-grammar.md` first. One dye per page, and motion comes to rest.
 - **Themes:** Light (Kolam: warm cream paper `#fdf9f1`, dark brown ink `#2c2416`, terra/gold) & Dark (Rangoli: indigo night `#15111e`, cream silk `#e8e0d4`).
 - **Typography:** Top-level main page headings use `font-hand-display` (Yatra One). Editorial post and read detail headings use `font-display` (Yeseva One). Personal identity rotators use `font-hand` (Kavivanar). Reading body uses `font-body` (Libron / Outfit). Technical meta, dates, and tags use `font-mono` (Fira Code).
 - **Cards & Structure:** Grounded `.featured-card` with rangoli corners and 150ms border shifts. NO floaty vertical translations (`hover:-translate-y-*`), NO scaling on dense lists (`scale-125`), and NO synthetic telemetry spec grids (`DuckDB`, `LangGraph`).

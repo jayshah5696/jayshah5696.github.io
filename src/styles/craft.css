@@ -1,0 +1,96 @@
+/* Shared ground for the art-directed pages (home, about, projects, a post, a read): semantic colour names
+   over the site tokens, one motion scale, and the line, ink and print classes. Use it through CraftLayout.
+   One dye per page. */
+
+.craft {
+  /* Paper and ink */
+  --paper: #fdf9f1;
+  --paper-2: #f5edd8;
+  --rule: #d4c4a0;
+  --ink: #2c2416;
+  --ink-2: #524735;
+  --ink-3: #665c4b;
+  --terra: #a34824;
+  --gold: #d4a843;
+  --gold-text: #7d5e15;
+  --mor: #116d60;
+  --kumkum: #b32d21;
+
+  /* The green cloth behind a read title. It carries --on-dye text at AA in both themes. */
+  --on-dye: #fdf9f1;
+  --dye-mor: #116d60;
+
+  /* Motion: a line being drawn, and words coming to rest */
+  --t-draw: 2600ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Same gutters as BaseLayout, so these pages line up with the footer */
+  --gutter: 1.25rem;
+  color: var(--ink);
+  max-width: 1536px;
+  overflow-x: clip;
+}
+@media (min-width: 640px) { .craft { --gutter: 1.5rem; } }
+@media (min-width: 1024px) { .craft { --gutter: 3.5rem; } }
+
+.dark .craft {
+  --paper: #15111e;
+  --paper-2: #1e1928;
+  --rule: #3a3348;
+  --ink: #e8e0d4;
+  --ink-2: #a89e8e;
+  --ink-3: #a89e8e;
+  --terra: #e07a4f;
+  --gold: #e8c462;
+  --gold-text: #e8c462;
+  --mor: #2ec4b6;
+  --kumkum: #f06a5c;
+}
+
+.craft a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+@media (hover: hover) and (pointer: fine) {
+  .craft a:hover { text-decoration-line: underline; }
+}
+.craft .mono { font-family: var(--font-mono); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.craft .mono time { color: inherit; }
+.craft .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Line */
+.kolam, .ink { display: block; }
+.kolam { width: 100%; height: auto; overflow: visible; }
+.kolam-pulli { stroke: var(--gold); }
+.kolam-strand { stroke: var(--terra); }
+
+/* Ink */
+.ink { width: 100%; }
+.ink path { stroke: var(--terra); stroke-dasharray: 1 1; }
+
+/* The post body */
+.craft .prose { max-width: none; }
+.craft .prose :is(h2, h3) a { color: inherit; text-decoration: none; }
+.craft .prose img { height: auto; }
+
+/* ── Signatures ── one per page, applied by class. Without motion, and on paper, the finished state is what you see. */
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .draws .kolam-strand { stroke-dasharray: 1 1; animation: draw-line var(--t-draw) var(--ease-draw) both; }
+  .inks .ink path { animation: draw-line calc(var(--t-draw) * 0.4) var(--ease-draw) var(--wait, 0ms) both; }
+}
+
+/* ── The living print ── */
+.print { overflow: hidden; pointer-events: none; }
+.print .backdrop-print { height: 100%; background: var(--day) 50% var(--focus) / cover no-repeat; }
+.dark .print .backdrop-print { background-image: var(--night); }
+@media (max-width: 640px) {
+  .print .backdrop-print { background-image: var(--day-small); }
+  .dark .print .backdrop-print { background-image: var(--night-small); }
+}
+.print .living-print { display: block; width: 100%; height: 100%; }
+/* The print opens the page and fades into the paper. What follows rises out of the fade. */
+.print-ground { height: clamp(150px, 25vw, 330px); mask-image: linear-gradient(#000 50%, transparent); }
+.print-ground + :is(article, .top) { margin-top: calc(-1 * clamp(28px, 5vw, 72px)); }
+.print-tile { height: clamp(150px, 24vw, 320px); }
+
+.craft .vav-row-hover { transition: none; }

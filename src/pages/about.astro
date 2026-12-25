@@ -1,268 +1,105 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { BACKDROPS } from '../utils/backdrops';
-import StepwellTimeline, { type TimelineItem } from '../components/StepwellTimeline.astro';
-import KolamDivider from '../components/KolamDivider.astro';
-import { SOCIAL_LINKS } from '../consts';
-import { Image } from 'astro:assets';
+// Four written lines take turns on one line, once. Then the first comes back and stays. The brush redraws under each.
+import CraftLayout from '../layouts/CraftLayout.astro';
+import Print from '../components/Print.astro';
+import Ink from '../components/Ink.astro';
+import Portrait from '../components/Portrait.astro';
 import PortraitHalo from '../components/PortraitHalo.astro';
-import profileImage from '../../public/assets/images/profile.webp';
-
-const CAREER_ITEMS: TimelineItem[] = [
-  {
-    period: '2026 - Present',
-    role: 'Senior Machine Learning Engineer',
-    organization: '6sense',
-    orgUrl: 'https://6sense.com',
-    current: true,
-    description: 'Leading Forward-Deployed Engineering (FDE) for predictive ML, working with customers on model health and custom workflows and bringing feedback into product decisions. Also working on model explainability, account embeddings, knowledge-graph prototyping, and AI agent evaluations.',
-  },
-  {
-    period: '2019 - 2026',
-    role: 'Data Scientist III',
-    organization: 'Avathon',
-    orgUrl: 'https://avathon.com',
-    description: 'Industrial forecasting, anomaly detection, MLOps, and MCP agent workflows.',
-  },
-  {
-    period: '2017 - 2019',
-    role: 'Graduate Research Assistant',
-    organization: 'Texas A&M University',
-    orgUrl: 'https://www.tamu.edu',
-    description: 'M.S. Industrial Engineering (Applied Statistics). Wind-turbine failure prediction.',
-  },
-];
-
-interface LedgerItem {
-  title: string;
-  meta: string;
-  url?: string;
-}
-
-// Both ledgers run newest first.
-const RECOGNITION: LedgerItem[] = [
-  {
-    title: 'Winner, Ragathon by LlamaIndex (StreamLens)',
-    meta: '2024',
-    url: 'https://github.com/rohrao/llamaindex_RAGathon',
-  },
-  {
-    title: 'Outstanding Master of Science Student, Texas A&M',
-    meta: '2019',
-  },
-  {
-    title: '2nd Runner-up, Texas Datathon by Citadel',
-    meta: '2018',
-  },
-];
-
-const PATENTS: LedgerItem[] = [
-  {
-    title: 'Calculating energy loss during an outage',
-    meta: 'US12066472B2 · Granted 2024',
-    url: 'https://patents.google.com/patent/US12066472B2/en',
-  },
-  {
-    title: 'Predicting energy production for energy generating assets',
-    meta: 'US20230214703A1 · Published 2023',
-    url: 'https://patents.google.com/patent/US20230214703A1/en',
-  },
-  {
-    title: 'Dimension measurement using image processing for defect separation',
-    meta: 'IN201721044402 · Filed 2017',
-    url: 'https://patents.google.com/patent/IN201721044402A/en',
-  },
-];
-
-const LEDGERS = [
-  { id: 'recognition-heading', heading: 'Recognition', items: RECOGNITION },
-  { id: 'patents-heading', heading: 'Patents', items: PATENTS },
-];
+import KolamDivider from '../components/KolamDivider.astro';
+import { BACKDROPS } from '../utils/backdrops';
+import { SELVES, EXPERIENCE, LEDGERS, BIO } from '../data/about';
+import { SOCIAL_LINKS } from '../consts';
 ---
-
-<BaseLayout
-  title="About"
-  backdrop={BACKDROPS.about}
-  description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations."
-  wide
-  jsonLdType="ProfilePage"
->
+<CraftLayout title="About" description="About Jay Shah, a Senior Machine Learning Engineer in San Francisco leading forward-deployed predictive ML, model explainability, embeddings, and AI agent evaluations." class="about" faces={['yatra', 'kavivanar']} wide jsonLdType="ProfilePage">
+  <Print print={BACKDROPS.about} as="ground" />
   <article>
-    <!-- Warm Editorial Header with Larger Portrait & Kinetic Identity Line -->
-    <header class="reveal mb-14" style="--index: 0;">
-      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-7">
-        <div class="min-w-0 flex-1">
-          <h1 class="font-hand-display text-5xl sm:text-6xl text-ink dark:text-silk carved-heading leading-[1.05] tracking-normal">
-            About
-          </h1>
-
-          <p class="mt-5 font-body text-base sm:text-[17px] text-ink dark:text-silk leading-relaxed">
-            I am<span class="about-rotator font-hand inline-grid align-baseline overflow-hidden ml-[0.28em] pr-1" aria-label="an ML engineer, a tool builder, a tea drinker, a quiet meditator">
-              <span class="about-slot about-slot-1 text-terra dark:text-terra-light">an ML engineer.</span>
-              <span class="about-slot about-slot-2 text-mor dark:text-mor-light" aria-hidden="true">a tool builder.</span>
-              <span class="about-slot about-slot-3 text-gold-dark dark:text-gold-light" aria-hidden="true">a tea drinker, never coffee.</span>
-              <span class="about-slot about-slot-4 text-kumkum dark:text-kumkum-light" aria-hidden="true">a quiet meditator.</span>
-            </span>
-          </p>
-
-          <p class="mt-3.5 font-mono text-xs text-ink-faint dark:text-silk-faint flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span>San Francisco</span>
-            <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
-            <a
-              href={SOCIAL_LINKS.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group/cv inline-flex items-center gap-0.5 text-terra dark:text-terra-light hover:underline underline-offset-2 transition-colors duration-150"
-            >
-              <span>Resume</span>
-              <span class="inline-block group-hover/cv:translate-x-0.5 group-hover/cv:-translate-y-0.5 transition-transform duration-150" aria-hidden="true">&nearr;</span>
-            </a>
-            <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
-            <a
-              href={SOCIAL_LINKS.email}
-              class="hover:text-terra dark:hover:text-terra-light transition-colors duration-150"
-            >
-              Email
-            </a>
-          </p>
-        </div>
-
-        <!-- Bigger Portrait with Delicate Kolam Halo -->
-        <div class="relative shrink-0 self-start sm:self-center">
-          <PortraitHalo />
-          <div class="relative size-28 sm:size-40 rounded-full overflow-hidden ring-1 ring-gold/70 dark:ring-gold-light/65 bg-cream-100 dark:bg-night-800 p-1 shadow-xs">
-            <div class="relative size-full rounded-full overflow-hidden">
-              <Image
-                src={profileImage}
-                alt="Jay Shah"
-                width={160}
-                height={160}
-                densities={[1.5, 2]}
-                quality={92}
-                class="size-full object-cover object-top rounded-full"
-              />
-            </div>
-          </div>
-        </div>
+    <header>
+      <div class="sign">
+        <div class="face group/portrait"><PortraitHalo /><div><Portrait size={112} class="portrait-hover-zoom" /></div></div>
+        <h1>About</h1>
+        <p class="mono">San Francisco <a href={SOCIAL_LINKS.cv} target="_blank" rel="noopener noreferrer">Resume</a> <a href={SOCIAL_LINKS.email}>Email</a></p>
       </div>
+      <p class="say"><span class="am">I am</span> <span class="turns">
+        {SELVES.map((s, i) => <span class={`self s${i}`} style={`--turn:${i * 3}s`}><span class="words">{s}</span> <span class="stroke"><Ink seed={s} length={800} weight={11} bristles={9} /></span></span>)}
+      </span></p>
     </header>
-
-    <!-- Soulful, Tight Editorial Bio (Zero Career-Timeline Repetition) -->
-    <section class="reveal prose prose-kolam dark:prose-invert max-w-[60ch]" style="--index: 1;">
-      <p>
-        Originally from Gujarat, now in San Francisco. My path into machine learning ran through mechanical engineering and applied statistics, and I still care most about what actually holds up once messy real-world data hits a model.
-      </p>
-      <p>
-        On the side, I build small tools and run my own experiments instead of taking benchmarks at face value: extensions for the Pi coding agent, text watermarking labs, and <a href="https://huggingface.co/jayshah5696/Gujarati-Llama-7b-Base" target="_blank" rel="noopener noreferrer">Gujarati Llama</a>, a model I fine-tuned on 60k English-Gujarati pairs because Indic languages are still poorly served by modern AI.
-      </p>
-      <p>
-        Outside work, I follow cricket closely, drink tea (never coffee), and keep a daily yoga and meditation practice that even survived a newborn's sleep schedule. Most of my non-ML reading leans toward systems thinking, philosophy, and energy policy.
-      </p>
-    </section>
-
-    <section aria-labelledby="experience-heading" class="reveal mt-16" style="--index: 2;">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="kolam-diamond-node relative static! ml-[5.5px] size-3 shrink-0" aria-hidden="true" />
-        <h2 id="experience-heading" class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          Experience
-        </h2>
-      </div>
-
-      <StepwellTimeline items={CAREER_ITEMS} />
-    </section>
-
-    <div class="lg:grid lg:grid-cols-2 lg:gap-14">
-    {LEDGERS.map((ledger, ledgerIndex) => (
-    <section aria-labelledby={ledger.id} class="reveal mt-16" style={`--index: ${3 + ledgerIndex};`}>
-      <div class="flex items-center gap-3 mb-4">
-        <div class="kolam-diamond-node relative static! ml-[5.5px] size-3 shrink-0" aria-hidden="true" />
-        <h2 id={ledger.id} class="font-body font-medium text-sm tracking-wide text-ink-muted dark:text-silk-muted">
-          {ledger.heading}
-        </h2>
-      </div>
-
-      <ul class="border-t border-terra/15 dark:border-gold/15">
-        {ledger.items.map((item, i) => (
-          <li class="vav-row-hover py-4 px-2 -mx-2 border-b border-terra/15 dark:border-gold/15 last:border-b-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
-            <div class="flex items-baseline gap-3.5 min-w-0">
-              <span class="font-mono text-[11px] text-ink-faint/80 dark:text-silk-faint/75 tabular-nums shrink-0 w-5">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              {item.url ? (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group/rec font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk hover:text-terra dark:hover:text-terra-light transition-colors duration-150 leading-snug"
-                >
-                  {item.title} <span class="inline-block font-mono text-xs text-ink-faint/80 dark:text-silk-faint/80 group-hover/rec:text-terra dark:group-hover/rec:text-terra-light group-hover/rec:translate-x-0.5 group-hover/rec:-translate-y-0.5 transition-[color,transform] duration-150" aria-hidden="true">&nearr;</span>
-                </a>
-              ) : (
-                <span class="font-body font-medium text-[16px] sm:text-[17px] text-ink dark:text-silk leading-snug">
-                  {item.title}
-                </span>
-              )}
-            </div>
-            <span class="font-mono text-xs text-ink-faint dark:text-silk-faint shrink-0 tabular-nums pl-[34px] sm:pl-0">
-              {item.meta}
-            </span>
-          </li>
+    <div class="bio">{BIO.map((p) => <p set:html={p} />)}</div>
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <ol>
+        {EXPERIENCE.map((e) => (
+          <li><span class="mono">{e.period}</span><div><h3>{e.role} at <a href={e.url} target="_blank" rel="noopener noreferrer">{e.organization}</a></h3><p>{e.description}</p></div></li>
         ))}
-      </ul>
+      </ol>
     </section>
+    {LEDGERS.map((g, k) => (
+      <section aria-labelledby={`g${k}`}>
+        <h2 id={`g${k}`}>{g.heading}</h2>
+        <ul>{g.items.map((it) => <li><span class="mono">{it.meta}</span><div>{it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}</a> : it.title}</div></li>)}</ul>
+      </section>
     ))}
-    </div>
-
     <KolamDivider class="mt-20" />
   </article>
-</BaseLayout>
+</CraftLayout>
 
 <style>
-  .about-rotator {
-    position: relative;
-    line-height: inherit;
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
+  article { padding: 0 var(--gutter); position: relative; }
+  header { container-type: inline-size; }
+  .sign { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .face { position: relative; width: 104px; height: 104px; margin: 8px; }
+  .face > div { border-radius: 50%; overflow: hidden; }
+  .face :global(.portrait) { width: 104px; height: 104px; }
+  h1 { font: 400 clamp(2.25rem, 4vw, 3rem) / 1 var(--font-hand-display); }
+  .mono { color: var(--ink-3); }
+  .sign .mono { display: flex; align-items: baseline; gap: 1.25rem; }
+  .sign .mono a, li a { text-decoration: underline; }
+  .sign .mono a { padding-block: 0.4rem; }
+
+  .say { margin-top: clamp(1.75rem, 3.5vw, 3rem); font: 400 clamp(1.5rem, 8cqi, 5rem) / 1.15 var(--font-hand); }
+  .am { display: block; }
+  .turns { display: grid; }
+  .self { display: grid; justify-self: start; color: var(--c); }
+  .stroke { display: block; overflow: hidden; width: 0; min-width: 100%; height: clamp(12px, 1.9vw, 24px); }
+  .self :global(.ink) { height: 100%; }
+  .self :global(.ink path) { stroke: var(--c); }
+  .s0 { --c: var(--terra); } .s1 { --c: var(--mor); } .s2 { --c: var(--gold-text); } .s3 { --c: var(--kumkum); }
+  @media (min-width: 800px) {
+    .say { display: flex; gap: 0.28em; font-size: clamp(2.5rem, 6.9cqi, 5.4rem); }
   }
-
-  .about-slot {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(55%);
-    animation: aboutRoleCycle 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  /* Each line has 3s. Then the first line returns and everything stops. Without motion, and on paper, all four lines show, one under the other. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .self { grid-area: 1 / 1; }
+    .words { animation: turn 12s var(--ease-settle) var(--turn) both; }
+    /* A window slides over the stroke while the stroke stays put, so the line is drawn by transforms alone.
+       Drawing it by stroke-dashoffset repaints on the main thread and skipped frames during a scroll. */
+    .stroke { animation: stay 12s linear var(--turn) both, window 1320ms var(--ease-draw) var(--turn) both; }
+    .self :global(.ink) { animation: still 1320ms var(--ease-draw) var(--turn) both; }
+    .s0 .words { animation: turn 12s var(--ease-settle), arrive 600ms var(--ease-settle) 12s; }
+    .s0 .stroke { animation: stay 12s linear, window 1320ms var(--ease-draw) backwards, window 1320ms var(--ease-draw) 12s; }
+    .s0 :global(.ink) { animation: still 1320ms var(--ease-draw) backwards, still 1320ms var(--ease-draw) 12s; }
   }
-
-  .about-slot-1 { animation-delay: 0s; }
-  .about-slot-2 { animation-delay: 3s; }
-  .about-slot-3 { animation-delay: 6s; }
-  .about-slot-4 { animation-delay: 9s; }
-
-  @keyframes aboutRoleCycle {
-    0% {
-      opacity: 0;
-      transform: translateY(55%);
-    }
-    /* Each slot owns 25% of the cycle (3s of 12s) and leaves over 25-30%, while the next
-       slot enters over its own 0-5%, so the line is never empty between phrases. */
-    5%, 25% {
-      opacity: 1;
-      transform: translateY(0%);
-    }
-    30%, 100% {
-      opacity: 0;
-      transform: translateY(-55%);
-    }
+  @keyframes turn {
+    0% { opacity: 0; transform: translateY(55%); }
+    5%, 22% { opacity: 1; transform: none; }
+    25%, 100% { opacity: 0; transform: translateY(-55%); }
   }
+  @keyframes arrive { from { opacity: 0; transform: translateY(55%); } }
+  @keyframes stay { 0%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+  @keyframes window { 0%, 18% { transform: translateX(-100%); } to { transform: none; } }
+  @keyframes still { 0%, 18% { transform: translateX(100%); } to { transform: none; } }
 
-  @media (prefers-reduced-motion: reduce) {
-    .about-slot {
-      animation: none !important;
-      opacity: 0;
-      transform: none;
-    }
-    .about-slot-1 {
-      opacity: 1;
-    }
+  .bio { margin-top: clamp(3rem, 6vw, 5rem); display: grid; gap: 1.5rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.65; }
+  .bio :global(a) { color: var(--terra); text-decoration: underline; }
+  section { margin-top: 4.5rem; display: grid; gap: 1.25rem 2rem; }
+  h2 { font: 400 1.6rem / 1.1 var(--font-hand-display); color: var(--terra); }
+  ol, ul { list-style: none; display: grid; gap: 1.5rem; }
+  li { display: grid; gap: 0.25rem 2rem; line-height: 1.5; }
+  h3 { font: 700 1.0625rem / 1.4 var(--font-body); }
+  h3 a { color: var(--terra); }
+  li p { color: var(--ink-2); line-height: 1.6; margin-top: 0.3rem; }
+  @media (min-width: 1400px) { .bio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; max-width: none; } }
+  @media (min-width: 1024px) {
+    section { grid-template-columns: 2fr 10fr; }
+    li { grid-template-columns: 13.5rem minmax(0, 40rem); align-items: baseline; }
   }
 </style>

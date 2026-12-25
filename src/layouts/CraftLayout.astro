@@ -1,0 +1,24 @@
+---
+// The art-directed pages. Content runs to the edges of the column and draws on src/styles/craft.css.
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import '../styles/craft.css';
+import yeseva from '@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2?url';
+import yatra from '@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2?url';
+import kavivanar from '@fontsource/kavivanar/files/kavivanar-latin-400-normal.woff2?url';
+
+const files = { yeseva, yatra, kavivanar, italic: '/fonts/libron/Libron-Italic.woff2' };
+interface Props extends Omit<ComponentProps<typeof BaseLayout>, 'bleed' | 'backdrop' | 'rightSidebar'> {
+  /** The faces set large on the first screen. They are preloaded with the body face, so big type does not swap in late
+      and move the page. Each one delays the first paint on a slow phone, so name only what is needed. */
+  faces: (keyof typeof files)[];
+  class: string;
+}
+const { faces, class: className, ...page } = Astro.props;
+---
+<BaseLayout {...page} bleed>
+  <Fragment slot="head">
+    {['/fonts/libron/Libron-Regular.woff2', ...faces.map((f) => files[f])].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+  </Fragment>
+  <div class:list={['craft', className]}><slot /></div>
+</BaseLayout>

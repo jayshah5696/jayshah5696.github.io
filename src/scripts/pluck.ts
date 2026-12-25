@@ -7,7 +7,7 @@ function ring(svg: SVGElement, at: number, force: number) {
   live.add(svg);
   const { width: w, height: h } = (svg as SVGSVGElement).viewBox.baseVal, mid = h / 2;
   const strings = [...svg.querySelectorAll<SVGPathElement>('path')], rest = strings.map((p) => p.getAttribute('d')!);
-  const waves = rest.map((_, i) => (i ? 1 : -1) * (mid - 2)), step = w / 160, half = w / (rest[0].length > 300 ? 8 : 4);
+  const waves = rest.map((_, i) => (i ? 1 : -1) * (mid - 2)), step = w / 160, half = w / (w > 300 ? 8 : 4);
   const start = performance.now();
   const tick = (time: number) => {
     const t = (time - start) / 1000;
