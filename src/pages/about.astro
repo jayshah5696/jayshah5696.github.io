@@ -95,11 +95,14 @@ import { SOCIAL_LINKS } from '../consts';
   ol, ul { list-style: none; display: grid; gap: 1.5rem; }
   li { display: grid; gap: 0.25rem 2rem; line-height: 1.5; }
   h3 { font: 700 1.0625rem / 1.4 var(--font-body); }
-  h3 a { color: var(--terra); }
+  li a { color: var(--terra); }
   li p { color: var(--ink-2); line-height: 1.6; margin-top: 0.3rem; }
   @media (min-width: 1400px) { .bio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; max-width: none; } }
   @media (min-width: 1024px) {
     section { grid-template-columns: 2fr 10fr; }
-    li { grid-template-columns: 13.5rem minmax(0, 40rem); align-items: baseline; }
+    /* Each ledger sizes its own meta column: years stay close to their text, and patent numbers stay on one line. */
+    ol, ul { grid-template-columns: minmax(9.5rem, max-content) minmax(0, 40rem); column-gap: 2rem; }
+    li { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+    li .mono { white-space: nowrap; }
   }
 </style>

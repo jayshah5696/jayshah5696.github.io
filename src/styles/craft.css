@@ -44,7 +44,9 @@
   --terra: #e07a4f;
   --gold: #e8c462;
   --gold-text: #e8c462;
-  --mor: #2ec4b6;
+  /* One peacock dye: the cloth and the brush share a hue, and the brush is the lighter of the two. */
+  --mor: #43b09f;
+  --dye-mor: #127a6d;
   --kumkum: #f06a5c;
 }
 

@@ -63,45 +63,41 @@ const shortDate = date.toLocaleDateString('en-US', {
     </h3>
 
     <!-- Meta row: domain · date · generous note toggle -->
-    <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
+    <div class="dot-line mt-1.5 items-center gap-y-1 font-mono text-xs text-ink-faint dark:text-silk-faint tabular-nums">
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-terra dark:hover:text-terra-light transition-colors duration-150"
+        class="min-w-0 break-words hover:text-terra dark:hover:text-terra-light transition-colors duration-150"
         onclick="event.stopPropagation();"
       >
         {domain}
       </a>
-      <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
       <span>{shortDate}</span>
       {hasNotes && (
-        <>
-          <span class="opacity-40 select-none" aria-hidden="true">&middot;</span>
-          <button
-            type="button"
-            class="read-card-toggle inline-flex items-center gap-1 text-terra dark:text-terra-light hover:underline focus-visible:underline transition-colors duration-150 cursor-pointer py-0.5 -my-0.5"
-            aria-expanded={expanded ? 'true' : 'false'}
+        <button
+          type="button"
+          class="read-card-toggle inline-flex items-center gap-1 text-terra dark:text-terra-light hover:underline focus-visible:underline transition-colors duration-150 cursor-pointer py-0.5 -my-0.5"
+          aria-expanded={expanded ? 'true' : 'false'}
+        >
+          {/* The accessible name starts with the visible label, then names the article for screen readers. */}
+          <span class="read-card-toggle-label">{expanded ? 'hide note' : 'read note'}</span><span class="sr-only"> for {title}</span>
+          <svg
+            class:list={[
+              'read-card-chevron size-3 transition-transform duration-150',
+              expanded && 'rotate-180',
+            ]}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            {/* The accessible name starts with the visible label, then names the article for screen readers. */}
-            <span class="read-card-toggle-label">{expanded ? 'hide note' : 'read note'}</span><span class="sr-only"> for {title}</span>
-            <svg
-              class:list={[
-                'read-card-chevron size-3 transition-transform duration-150',
-                expanded && 'rotate-180',
-              ]}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </button>
-        </>
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
       )}
     </div>
   </div>
